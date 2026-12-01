@@ -67,7 +67,71 @@
       "conditions": ""
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Greater Destruction",
+      "img": "icons/equipment/finger/ring-band-engraved-scrolls-gold.webp",
+      "_id": "ZTjentWtpzSf1kMJ",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.msak.attack",
+            "value": "2",
+            "priority": null,
+            "type": "add",
+            "phase": "initial",
+            "_id": "PKXskKVZX3CtdMef"
+          },
+          {
+            "key": "system.bonuses.rsak.attack",
+            "value": "2",
+            "priority": null,
+            "type": "add",
+            "phase": "initial",
+            "_id": "cdm5ujiwLp4rNNPH"
+          },
+          {
+            "key": "system.bonuses.spell.dc",
+            "value": "2",
+            "priority": null,
+            "type": "add",
+            "phase": "initial",
+            "_id": "SyMbqrlWi3vrM6jI"
+          }
+        ],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "createdTime": 1796083200000,
+        "modifiedTime": 1796083200000,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ],
   "ownership": {
     "default": 0
   },

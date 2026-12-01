@@ -64,7 +64,7 @@ async function toggleVisible(id) {
 async function confirmDelete(id) {
   const shop = getShop(id);
   if (!shop) return;
-  const ok = await DialogV2.confirm({ window: { title: 'Supprimer la boutique' }, content: `<p>Supprimer <strong>${escape(shop.name)}</strong> et son stock ?</p>` });
+  const ok = await DialogV2.confirm({ classes: ['owidyn-shop-dialog'], window: { title: 'Supprimer la boutique', icon: 'fa-solid fa-store' }, content: `<p>Supprimer <strong>${escape(shop.name)}</strong> et son stock ?</p>` });
   if (!ok) return;
   for (const app of windows) if (app.shopId === id) app.close();
   await deleteShop(id);
@@ -224,6 +224,7 @@ class ShopWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     return Object.assign(context, {
       isGM, shop,
       template: SHOPS[shop.template]?.label ?? '',
+      icon: SHOPS[shop.template]?.icon ?? 'fa-solid fa-store',
       description: shop.description ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(shop.description.replace(/\n/g, '<br>')) : '',
       buyers: buyers.map(actor => ({ id: actor.id, name: actor.name, selected: actor.id === this.buyerId })),
       lines: shop.lines.map(line => ({
@@ -294,7 +295,7 @@ class ShopWindow extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #onRestock() {
     const shop = getShop(this.shopId);
-    const ok = await DialogV2.confirm({ window: { title: 'Nouveau stock' }, content: `<p>Remplacer le stock de <strong>${escape(shop?.name)}</strong> par un nouveau tirage, avec les mêmes réglages ?</p>` });
+    const ok = await DialogV2.confirm({ classes: ['owidyn-shop-dialog'], window: { title: 'Nouveau stock', icon: 'fa-solid fa-dice' }, content: `<p>Remplacer le stock de <strong>${escape(shop?.name)}</strong> par un nouveau tirage, avec les mêmes réglages ?</p>` });
     if (ok) await restock(this.shopId);
   }
 
@@ -304,6 +305,7 @@ class ShopWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     const shop = getShop(this.shopId);
     if (!shop) return;
     const result = await DialogV2.input({
+      classes: ['owidyn-shop-dialog'],
       window: { title: 'Modifier la boutique', icon: 'fa-solid fa-pen' },
       content: `<div class="form-group"><label>Nom</label><input type="text" name="name" value="${escape(shop.name)}"></div>`
         + `<div class="form-group stacked"><label>Description</label><textarea name="description" rows="5">${escape(shop.description)}</textarea></div>`,

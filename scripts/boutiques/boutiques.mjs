@@ -362,7 +362,8 @@ async function processPurchase({ shopId, lineId, actorUuid }, userId) {
   const name = line.uuid && (line.kind !== 'scroll') ? `@UUID[${line.uuid}]{${escape(line.name)}}` : escape(line.name);
   await ChatMessage.implementation.create({
     speaker: ChatMessage.implementation.getSpeaker({ actor }),
-    content: `<p><strong>${escape(actor.name)}</strong> ${verb} <strong>${name}</strong> pour <strong>${escape(formatPrice(line.price))}</strong> (${escape(shop.name)}).</p>`
+    content: `<div class="owidyn-shop-receipt"><header class="owidyn-shop-receipt-title"><i class="fa-solid fa-coins"></i>${escape(shop.name)}</header>`
+      + `<p><strong>${escape(actor.name)}</strong> ${verb} <strong>${name}</strong> pour <strong>${escape(formatPrice(line.price))}</strong>.</p></div>`
   });
   return { ok: true, message: `${actor.name} ${verb} ${line.name} pour ${formatPrice(line.price)}.` };
 }

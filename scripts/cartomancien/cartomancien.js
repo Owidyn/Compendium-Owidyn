@@ -72,28 +72,28 @@ function refreshManagers(actorId) {
 }
 
 const ARCANA = [
-  { index: 0,  roman: "0",    name: "Le Fou",              unlock: 1,  spellLevel: 1 },
-  { index: 1,  roman: "I",    name: "Le Magicien",         unlock: 1,  spellLevel: 1 },
-  { index: 2,  roman: "II",   name: "La Papesse",          unlock: 2,  spellLevel: 1 },
-  { index: 3,  roman: "III",  name: "L'Impératrice",       unlock: 3,  spellLevel: 1 },
-  { index: 4,  roman: "IV",   name: "L'Empereur",          unlock: 3,  spellLevel: 2 },
-  { index: 5,  roman: "V",    name: "Le Hiérophante",      unlock: 3,  spellLevel: 2 },
-  { index: 6,  roman: "VI",   name: "L'Amoureux",          unlock: 4,  spellLevel: 2 },
-  { index: 7,  roman: "VII",  name: "Le Chariot",          unlock: 5,  spellLevel: 3 },
-  { index: 8,  roman: "VIII", name: "La Force",            unlock: 5,  spellLevel: 3 },
-  { index: 9,  roman: "IX",   name: "L'Hermite",           unlock: 6,  spellLevel: 3 },
-  { index: 10, roman: "X",    name: "La Roue de Fortune",  unlock: 7,  spellLevel: 4 },
-  { index: 11, roman: "XI",   name: "La Justice",          unlock: 8,  spellLevel: 4 },
-  { index: 12, roman: "XII",  name: "Le Pendu",            unlock: 9,  spellLevel: 4 },
-  { index: 13, roman: "XIII", name: "La Mort",             unlock: 9,  spellLevel: 5 },
-  { index: 14, roman: "XIV",  name: "Tempérance",          unlock: 10, spellLevel: 5 },
-  { index: 15, roman: "XV",   name: "Le Diable",           unlock: 18, spellLevel: 5 },
-  { index: 16, roman: "XVI",  name: "La Tour",             unlock: 11, spellLevel: 6 },
-  { index: 17, roman: "XVII", name: "L'Étoile",            unlock: 19, spellLevel: 6 },
-  { index: 18, roman: "XVIII",name: "La Lune",             unlock: 13, spellLevel: 7 },
-  { index: 19, roman: "XIX",  name: "Le Soleil",           unlock: 20, spellLevel: 7 },
-  { index: 20, roman: "XX",   name: "Le Jugement",         unlock: 15, spellLevel: 8 },
-  { index: 21, roman: "XXI",  name: "Le Monde",            unlock: 17, spellLevel: 9 }
+  { index: 0,  roman: "0",    name: "Le Fou",              unlock: 1,  spellLevel: 1, icon: "dog" },
+  { index: 1,  roman: "I",    name: "Le Magicien",         unlock: 1,  spellLevel: 1, icon: "wand-magic-sparkles" },
+  { index: 2,  roman: "II",   name: "La Papesse",          unlock: 2,  spellLevel: 1, icon: "book-open" },
+  { index: 3,  roman: "III",  name: "L'Impératrice",       unlock: 3,  spellLevel: 1, icon: "crown" },
+  { index: 4,  roman: "IV",   name: "L'Empereur",          unlock: 3,  spellLevel: 2, icon: "chess-king" },
+  { index: 5,  roman: "V",    name: "Le Hiérophante",      unlock: 3,  spellLevel: 2, icon: "key" },
+  { index: 6,  roman: "VI",   name: "L'Amoureux",          unlock: 4,  spellLevel: 2, icon: "heart" },
+  { index: 7,  roman: "VII",  name: "Le Chariot",          unlock: 5,  spellLevel: 3, icon: "horse" },
+  { index: 8,  roman: "VIII", name: "La Force",            unlock: 5,  spellLevel: 3, icon: "hand-fist" },
+  { index: 9,  roman: "IX",   name: "L'Hermite",           unlock: 6,  spellLevel: 3, icon: "lightbulb" },
+  { index: 10, roman: "X",    name: "La Roue de Fortune",  unlock: 7,  spellLevel: 4, icon: "dharmachakra" },
+  { index: 11, roman: "XI",   name: "La Justice",          unlock: 8,  spellLevel: 4, icon: "scale-balanced" },
+  { index: 12, roman: "XII",  name: "Le Pendu",            unlock: 9,  spellLevel: 4, icon: "person-falling" },
+  { index: 13, roman: "XIII", name: "La Mort",             unlock: 9,  spellLevel: 5, icon: "skull" },
+  { index: 14, roman: "XIV",  name: "Tempérance",          unlock: 10, spellLevel: 5, icon: "glass-water" },
+  { index: 15, roman: "XV",   name: "Le Diable",           unlock: 18, spellLevel: 5, icon: "fire-flame-curved" },
+  { index: 16, roman: "XVI",  name: "La Tour",             unlock: 11, spellLevel: 6, icon: "chess-rook" },
+  { index: 17, roman: "XVII", name: "L'Étoile",            unlock: 19, spellLevel: 6, icon: "star" },
+  { index: 18, roman: "XVIII",name: "La Lune",             unlock: 13, spellLevel: 7, icon: "moon" },
+  { index: 19, roman: "XIX",  name: "Le Soleil",           unlock: 20, spellLevel: 7, icon: "sun" },
+  { index: 20, roman: "XX",   name: "Le Jugement",         unlock: 15, spellLevel: 8, icon: "bullhorn" },
+  { index: 21, roman: "XXI",  name: "Le Monde",            unlock: 17, spellLevel: 9, icon: "earth-europe" }
 ];
 
 const normalize = (value = "") => String(value)
@@ -352,7 +352,7 @@ async function chooseSpellForCard(actor, deck, arcanaIndex, { consumeCredit = fa
     : "";
 
   const result = await foundry.applications.api.DialogV2.input({
-    window: { title: `${cardLabel(def)} — choisir le sort` },
+    classes: ["cartomancien-dialog"], window: { title: `${cardLabel(def)} — choisir le sort` },
     content: `
       <div class="form-group">
         <label>Sort de niveau ${def.spellLevel}</label>
@@ -388,7 +388,7 @@ async function chooseSpellForCard(actor, deck, arcanaIndex, { consumeCredit = fa
 
 /** Bring the deck in line with the class level; `quiet` skips the summary notice (the reset gives its own). */
 async function synchronize(actor, { promptAssignments = true, quiet = false } = {}) {
-  if (!actor.isOwner) return ui.notifications.warn("Tu dois contrôler ce personnage pour synchroniser son deck.");
+  if (!actor.isOwner) return ui.notifications.warn("Vous devez contrôler ce personnage pour synchroniser son deck.");
   const level = getCartomancerLevel(actor);
   if (!level) {
     ui.notifications.warn("Classe Cartomancien introuvable sur cette fiche.");
@@ -443,7 +443,7 @@ async function synchronize(actor, { promptAssignments = true, quiet = false } = 
       const result = await chooseSpellForCard(actor, stacks.deck, index, { consumeCredit: false, quiet: true });
       if (result === "none") unbound.add(getCardDef(index).spellLevel);
     }
-    if (unbound.size) ui.notifications.warn(`Cartes sans sort : aucun sort de niveau ${[...unbound].sort((a, b) => a - b).join(", ")} n'est disponible, ni sur la fiche, ni dans la Spell List du Cartomancien. Ajoute-en à la fiche, puis lie-les depuis le gestionnaire.`);
+    if (unbound.size) ui.notifications.warn(`Cartes sans sort : aucun sort de niveau ${[...unbound].sort((a, b) => a - b).join(", ")} n'est disponible, ni sur la fiche, ni dans la Spell List du Cartomancien. Ajoutez-en à la fiche, puis liez-les depuis le gestionnaire.`);
   }
 
   if (firstSetup && stacks.hand.cards.size === 0) {
@@ -468,12 +468,12 @@ const syncActor = withActorLock(synchronize);
 const resetDeck = withActorLock(async function (actor) {
   if (!actor.isOwner) return null;
   const { deck, hand, discard } = await getStacks(actor);
-  if (!deck || !hand || !discard) return ui.notifications.warn("Initialise d'abord le deck du Cartomancien.");
+  if (!deck || !hand || !discard) return ui.notifications.warn("Initialisez d'abord le deck du Cartomancien.");
   const unbindOption = game.user.isGM
-    ? `<label style="display:block;margin-top:6px"><input type="checkbox" name="unbind"> Délier aussi tous les sorts des cartes (MJ)</label>`
+    ? `<label class="cartomancien-option"><input type="checkbox" name="unbind"> Délier aussi tous les sorts des cartes (MJ)</label>`
     : "";
   const choice = await foundry.applications.api.DialogV2.wait({
-    window: { title: "Réinitialiser le deck" },
+    classes: ["cartomancien-dialog"], window: { title: "Réinitialiser le deck" },
     content: `<p>Les cartes de la main et de la défausse reviennent dans le deck, qui est mélangé, puis une nouvelle main de ${getPB(actor)} carte(s) est piochée. Les opérations de main en attente sont annulées.</p><p>Les sorts liés aux cartes et les changements de sort disponibles sont conservés.</p>${unbindOption}`,
     buttons: [
       { action: "reset", label: "Réinitialiser", default: true,
@@ -558,7 +558,7 @@ async function removeCartomancien(actor, userId, { deck, hand, discard }, spells
   const remaining = spells.filter(spell => actor.items.has(spell.id));
   if (!remaining.length) return;
   const confirmed = await foundry.applications.api.DialogV2.confirm({
-    window: { title: "Sorts du Cartomancien" },
+    classes: ["cartomancien-dialog"], window: { title: "Sorts du Cartomancien" },
     content: `<p>Supprimer aussi de la fiche les ${remaining.length} sort(s) du Cartomancien ?</p><ul>${remaining.map(spell => `<li>${foundry.utils.escapeHTML(spell.name)}</li>`).join("")}</ul><p>Les sorts d'une autre classe du personnage ne sont pas concernés.</p>`,
     rejectClose: false,
     modal: true
@@ -568,21 +568,21 @@ async function removeCartomancien(actor, userId, { deck, hand, discard }, spells
 
 const drawOne = withActorLock(async function (actor) {
   if (!actor.isOwner) return false;
-  if (actor.getFlag(MODULE_ID, "cartomancien.redrawPending")) return ui.notifications.warn("Remets d'abord les trois cartes de Recomposer la main.");
+  if (actor.getFlag(MODULE_ID, "cartomancien.redrawPending")) return ui.notifications.warn("Remettez d'abord les trois cartes de Recomposer la main.");
   const { deck, hand } = await getStacks(actor);
-  if (!deck || !hand) return ui.notifications.warn("Initialise d'abord le deck du Cartomancien.");
+  if (!deck || !hand) return ui.notifications.warn("Initialisez d'abord le deck du Cartomancien.");
   const pb = getPB(actor);
-  if (getHandCount(actor, hand) >= pb) return ui.notifications.warn(`Ta main contient déjà ${getHandCount(actor, hand)} carte(s), soit au moins ton bonus de maîtrise (${pb}).`);
+  if (getHandCount(actor, hand) >= pb) return ui.notifications.warn(`Votre main contient déjà ${getHandCount(actor, hand)} carte(s), soit au moins votre bonus de maîtrise (${pb}).`);
   if (!deck.availableCards.length) return ui.notifications.warn("Aucune carte disponible dans le deck.");
 
   if (game.combat?.started) {
     if (game.combat.combatant?.actor?.id !== actor.id) {
-      ui.notifications.warn("La pioche gratuite n'est possible que pendant ton tour.");
+      ui.notifications.warn("La pioche gratuite n'est possible que pendant votre tour.");
       return false;
     }
     const turnKey = `${game.combat.id}:${game.combat.round}:${game.combat.turn}`;
     const last = actor.getFlag(MODULE_ID, "cartomancien.lastCombatDraw");
-    if (last === turnKey) return ui.notifications.warn("Tu as déjà utilisé ta pioche gratuite pendant ce tour.");
+    if (last === turnKey) return ui.notifications.warn("Vous avez déjà utilisé votre pioche gratuite pendant ce tour.");
   }
 
   await deck.deal([hand], 1, { chatNotification: false });
@@ -593,7 +593,7 @@ const drawOne = withActorLock(async function (actor) {
 
 const castFromCard = withActorLock(async function (actor, handCardId, { spellLevel: forcedLevel } = {}) {
   if (!actor.isOwner) return null;
-  if (actor.getFlag(MODULE_ID, "cartomancien.redrawPending")) return ui.notifications.warn("Remets d'abord les trois cartes de Recomposer la main.");
+  if (actor.getFlag(MODULE_ID, "cartomancien.redrawPending")) return ui.notifications.warn("Remettez d'abord les trois cartes de Recomposer la main.");
   const { deck, hand, discard } = await getStacks(actor);
   if (!deck || !hand || !discard) return ui.notifications.warn("Deck du Cartomancien incomplet.");
   const handCard = hand.cards.get(handCardId);
@@ -609,7 +609,7 @@ const castFromCard = withActorLock(async function (actor, handCardId, { spellLev
   let spell = choices.find(s => s.uuid === sourceCard?.getFlag(MODULE_ID, "cartomancien.spellUuid")) ?? choices[0];
   if (choices.length > 1) {
     const result = await foundry.applications.api.DialogV2.input({
-      window: { title: `${cardLabel(def)} — sort préparé` },
+      classes: ["cartomancien-dialog"], window: { title: `${cardLabel(def)} — sort préparé` },
       content: `<div class="form-group"><label>Sort</label><select name="spellUuid">${choices.map(s => `<option value="${s.uuid}" ${s.uuid === spell.uuid ? "selected" : ""}>${foundry.utils.escapeHTML(s.name)}</option>`).join("")}</select></div>`,
       ok: { label: "Choisir" }, rejectClose: false, modal: true
     });
@@ -620,7 +620,7 @@ const castFromCard = withActorLock(async function (actor, handCardId, { spellLev
   let castLevel = forcedLevel ?? ((divine || handCard.getFlag(MODULE_ID, "cartomancien.coupEclat")) ? 9 : baseLevel);
   if (!forcedLevel && castLevel !== 9 && influxLevel(getCartomancerLevel(actor), baseLevel) > baseLevel) {
     const choice = await foundry.applications.api.DialogV2.wait({
-      window: { title: "Pouvoir d'influx" },
+      classes: ["cartomancien-dialog"], window: { title: "Pouvoir d'influx" },
       content: `<p>Lancer ${foundry.utils.escapeHTML(spell.name)} au niveau ${influxLevel(getCartomancerLevel(actor), baseLevel)} ?</p>`,
       buttons: [
         { action: "influx", label: "Avec influx", default: true, callback: () => influxLevel(getCartomancerLevel(actor), baseLevel) },
@@ -637,7 +637,7 @@ const castFromCard = withActorLock(async function (actor, handCardId, { spellLev
   let activity = activities[0];
   if (activities.length > 1) {
     const choice = await foundry.applications.api.DialogV2.input({
-      window: { title: "Choisir l'activité du sort" },
+      classes: ["cartomancien-dialog"], window: { title: "Choisir l'activité du sort" },
       content: `<select name="activityId">${activities.map(a => `<option value="${a.id}">${foundry.utils.escapeHTML(a.name)}</option>`).join("")}</select>`,
       ok: { label: "Lancer" }, rejectClose: false, modal: true
     });
@@ -682,14 +682,14 @@ async function learnCantrips(actor) {
   const choices = available.filter(entry => !known.some(item => normalize(item.name) === normalize(entry.name)));
   if (!choices.length) return ui.notifications.warn("Aucun sort mineur de la liste n'est disponible. Active son compendium ou ajoute son Spell Item.");
   const result = await foundry.applications.api.DialogV2.wait({
-    window: { title: "Sorts mineurs du Cartomancien" },
-    content: `<p>Choisis jusqu'à ${remaining} sort(s) mineur(s). Mage Hand offert par le Parieur est appris séparément.</p>${choices.map(entry => `<label style="display:block"><input type="checkbox" name="cantrip" value="${entry.uuid}"> ${foundry.utils.escapeHTML(entry.name)}</label>`).join("")}`,
+    classes: ["cartomancien-dialog"], window: { title: "Sorts mineurs du Cartomancien" },
+    content: `<p>Choisissez jusqu'à ${remaining} sort(s) mineur(s). Mage Hand offert par le Parieur est appris séparément.</p><div class="cartomancien-picks">${choices.map(entry => `<label class="cartomancien-pick"><input type="checkbox" name="cantrip" value="${entry.uuid}"><i class="fa-solid fa-wand-sparkles"></i><span>${foundry.utils.escapeHTML(entry.name)}</span></label>`).join("")}</div>`,
     buttons: [{ action: "learn", label: "Apprendre", default: true,
       callback: (event, button) => [...button.form.querySelectorAll('input[name="cantrip"]:checked')].map(el => el.value) }],
     rejectClose: false, modal: true
   });
   if (!Array.isArray(result) || !result.length) return;
-  if (result.length > remaining) return ui.notifications.warn(`Tu peux encore apprendre ${remaining} sort(s) mineur(s).`);
+  if (result.length > remaining) return ui.notifications.warn(`Vous pouvez encore apprendre ${remaining} sort(s) mineur(s).`);
   for (const uuid of new Set(result)) {
     if (!choices.some(entry => entry.uuid === uuid)) continue;
     const spell = await importSpellToActor(actor, uuid);
@@ -701,7 +701,7 @@ async function learnCantrips(actor) {
 const longRest = withActorLock(async function (actor) {
   if (!actor.isOwner) return null;
   const { deck, hand, discard } = await getStacks(actor);
-  if (!deck || !hand || !discard) return ui.notifications.warn("Initialise d'abord le deck du Cartomancien.");
+  if (!deck || !hand || !discard) return ui.notifications.warn("Initialisez d'abord le deck du Cartomancien.");
   await actor.update({ [`flags.${MODULE_ID}.cartomancien.jackpotMystery`]: false, [`flags.${MODULE_ID}.cartomancien.restPending`]: true });
   await actor.unsetFlag(MODULE_ID, "cartomancien.redrawPending");
   for (const stack of [deck, hand, discard]) {
@@ -713,12 +713,12 @@ const longRest = withActorLock(async function (actor) {
   const handCards = [...hand.cards];
   let discardIds = [];
   if (handCards.length) {
-    const content = `<p>Choisis les cartes de ta main à défausser avant le mélange.</p>` + handCards.map(c => {
+    const content = `<p>Choisissez les cartes de votre main à défausser avant le mélange.</p>` + handCards.map(c => {
       const def = getCardDef(getArcanaIndex(c));
-      return `<label style="display:block;margin:4px 0"><input type="checkbox" name="discard" value="${c.id}"> ${foundry.utils.escapeHTML(cardLabel(def))}</label>`;
+      return `<label class="cartomancien-pick"><input type="checkbox" name="discard" value="${c.id}"><i class="fa-solid fa-${def.icon}"></i><span>${foundry.utils.escapeHTML(cardLabel(def))}</span></label>`;
     }).join("");
     const choice = await foundry.applications.api.DialogV2.wait({
-      window: { title: "Long Rest — Main magique" },
+      classes: ["cartomancien-dialog"], window: { title: "Long Rest — Main magique" },
       content,
       buttons: [
         {
@@ -751,8 +751,8 @@ const longRest = withActorLock(async function (actor) {
   const world = getSourceCard(deck, 21);
   if (getCartomancerLevel(actor) >= 20 && world && !world.drawn && drawn.length) {
     const choice = await foundry.applications.api.DialogV2.input({
-      window: { title: "Carte divine" },
-      content: `<p>Remplacer une carte que tu viens de piocher par XXI — Le Monde ?</p><select name="cardId"><option value="">Garder le tirage</option>${drawn.map(c => `<option value="${c.id}">${foundry.utils.escapeHTML(c.name)}</option>`).join("")}</select>`,
+      classes: ["cartomancien-dialog"], window: { title: "Carte divine" },
+      content: `<p>Remplacer une carte que vous venez de piocher par XXI — Le Monde ?</p><select name="cardId"><option value="">Garder le tirage</option>${drawn.map(c => `<option value="${c.id}">${foundry.utils.escapeHTML(c.name)}</option>`).join("")}</select>`,
       ok: { label: "Valider" }, rejectClose: false, modal: true
     });
     const replaced = drawn.find(c => c.id === choice?.cardId);
@@ -765,8 +765,8 @@ const longRest = withActorLock(async function (actor) {
   const jackpot = actor.items.find(i => i.system?.identifier === "hit-the-jackpot");
   if (jackpot) {
     const mystery = await foundry.applications.api.DialogV2.confirm({
-      window: { title: "HIT THE JACKPOT — Carte Mystère" },
-      content: "<p>Faire apparaître la Carte Mystère de ce repos long dans ta main ? Elle disparaît au prochain repos long.</p>",
+      classes: ["cartomancien-dialog"], window: { title: "HIT THE JACKPOT — Carte Mystère" },
+      content: "<p>Faire apparaître la Carte Mystère de ce repos long dans votre main ? Elle disparaît au prochain repos long.</p>",
       rejectClose: false, modal: true
     });
     await actor.setFlag(MODULE_ID, "cartomancien.jackpotMystery", mystery === true);
@@ -806,6 +806,9 @@ function buildCardVM(deck, card) {
     id: card.id,
     index,
     name: def ? cardLabel(def) : card.name,
+    roman: def?.roman ?? "?",
+    title: def?.name ?? card.name,
+    icon: def?.icon ?? "star",
     spellLevel: def?.spellLevel ?? "?",
     spellName: spellNameFromUuid(spellUuid),
     hasSpell: Boolean(spellUuid) || [...deck.cards].some(c => getCardDef(getArcanaIndex(c))?.spellLevel === def?.spellLevel && c.getFlag(MODULE_ID, "cartomancien.spellUuid")),
@@ -885,6 +888,9 @@ class CartomancienManager extends HandlebarsApplicationMixin(ApplicationV2) {
       redrawPending: Boolean(this.actor.getFlag(MODULE_ID, "cartomancien.redrawPending")),
       restPending: Boolean(this.actor.getFlag(MODULE_ID, "cartomancien.restPending")),
       discardCount: discardCards.length,
+      // Empty places of the hand, and a pile of card backs for the discard (at most three are drawn).
+      emptySlots: Array.from({ length: Math.max(0, pb - getHandCount(this.actor, hand)) }),
+      discardPile: Array.from({ length: Math.min(3, discardCards.length) }),
       canDraw: initialized && getHandCount(this.actor, hand) < pb && (deck?.availableCards?.length ?? 0) > 0
     });
   }
@@ -962,7 +968,7 @@ Hooks.on("dnd5e.restCompleted", (actor, result, config) => {
       || !actor.getFlag(MODULE_ID, "cartomancien.initialized")) return;
   longRest(actor).catch(error => {
     console.error(`${MODULE_ID} | repos long`, error);
-    ui.notifications.error("Le repos est terminé, mais la main n'a pas pu être renouvelée. Ouvre le gestionnaire.");
+    ui.notifications.error("Le repos est terminé, mais la main n'a pas pu être renouvelée. Ouvrez le gestionnaire.");
   });
 });
 
@@ -1091,5 +1097,5 @@ Hooks.on("updateItem", async (item, changes, options, userId) => {
   if (!foundry.utils.hasProperty(changes, "system.levels")) return;
   const actor = item.parent;
   if (!actor.getFlag(MODULE_ID, "cartomancien.initialized")) return;
-  ui.notifications.info("Niveau de Cartomancien modifié : ouvre le gestionnaire et clique sur Synchroniser pour ajouter les nouvelles cartes et obtenir ton changement de sort.");
+  ui.notifications.info("Niveau de Cartomancien modifié : ouvrez le gestionnaire et cliquez sur Synchroniser pour ajouter les nouvelles cartes et obtenir votre changement de sort.");
 });

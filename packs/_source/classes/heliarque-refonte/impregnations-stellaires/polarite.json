@@ -1,0 +1,215 @@
+{
+  "_id": "Mp1eT3VLcFclgQDl",
+  "name": "Polarité",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-imp-polarite.svg",
+  "folder": "eon1Kenl89dsELAQ",
+  "sort": 900,
+  "system": {
+    "description": {
+      "value": "<p><strong>Objet : Weapon</strong></p><p><em>Prérequis : niveau 5 d'Héliarque</em></p><p>Une fois pendant chacun des tours du porteur, lorsqu'il touche une créature Large ou plus petite avec cette arme, il peut déplacer la cible de <strong>5 ft</strong> directement vers lui ou directement à l'opposé de lui.</p><section class=\"secret\" id=\"secret-pD9ynFZSBdbBHo0n\"><p><strong>Note Foundry</strong></p><p>L'enchantement indique l'Imprégnation sur l'objet ; son effet se joue à la main.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-impregnation-polarite",
+    "type": {
+      "value": "class",
+      "subtype": "impregnation"
+    },
+    "requirements": "Héliarque (refonte) 5",
+    "prerequisites": {
+      "level": 5,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "NiqBk2pvjvyFH1TD": {
+        "_id": "NiqBk2pvjvyFH1TD",
+        "type": "enchant",
+        "name": "Imprégner",
+        "img": "modules/compendium-owidyn/assets/heliarque/refonte-imp-polarite.svg",
+        "sort": 100000,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:refonte-orbitals",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "spec",
+          "special": "Tant que l'Orbital reste engagé",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "uOdHAz2oBtiqZsUy",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          }
+        ],
+        "range": {
+          "value": "",
+          "units": "touch",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "enchant": {
+          "identifier": ""
+        },
+        "restrictions": {
+          "allowMagical": true,
+          "categories": [],
+          "properties": [],
+          "type": "weapon"
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "uOdHAz2oBtiqZsUy",
+      "name": "Imprégnation : Polarité",
+      "img": "modules/compendium-owidyn/assets/heliarque/refonte-imp-polarite.svg",
+      "type": "enchantment",
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "value": "{} (Polarité)",
+            "type": "override",
+            "phase": "initial",
+            "priority": null
+          },
+          {
+            "key": "system.description.value",
+            "value": "{}<p><strong>Imprégnation stellaire : Polarité.</strong> Une fois pendant chacun des tours du porteur, lorsqu'il touche une créature Large ou plus petite avec cette arme, il peut déplacer la cible de <strong>5 ft</strong> directement vers lui ou directement à l'opposé de lui.</p>",
+            "type": "override",
+            "phase": "initial",
+            "priority": null
+          }
+        ]
+      },
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "compendium-owidyn": {
+          "heliarque": {
+            "key": "refonte-impregnation:polarite"
+          }
+        }
+      },
+      "start": null,
+      "showIcon": 1
+    }
+  ],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-impregnation-polarite"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

@@ -4,7 +4,7 @@ Contenu homebrew d'Owidyn pour **Foundry VTT 14** et **D&D5e 6.0.6** : les class
 
 Depuis la 2.0.0, ce module remplace les anciens modules **Héliarque — Soothing Star** (`Heliarque`) et **Cartomancien — Deck de Tarot** (`cartomancien-deck`), avec toutes leurs automatisations.
 
-[Installation](#installation) · [Compendiums](#compendiums) · [Bestiaire](#bestiaire) · [Cuisine d'Aldraine](#cuisine-daldraine) · [Boutiques](#boutiques) · [Mettre à jour un monde](#mettre-à-jour-un-monde) · [Développement](#développement)
+[Installation](#installation) · [Compendiums](#compendiums) · [Bestiaire](#bestiaire) · [Cuisine d'Aldraine](#cuisine-daldraine) · [Gardien des ombres](#gardien-des-ombres) · [Serment vivant](#serment-vivant) · [Boutiques](#boutiques) · [Mettre à jour un monde](#mettre-à-jour-un-monde) · [Développement](#développement)
 
 ## Installation
 
@@ -39,10 +39,10 @@ Un contenu que dnd5e a déjà à l'identique n'est pas recopié : on utilise cel
 | --- | --- | --- |
 | **Classes** | Objets | Artificer (Eberron: Forge of the Artificer) et ses 6 sous-classes ; les sous-classes 2024 absentes de dnd5e, dans le dossier de leur classe (Barbarian à Wizard), et les 16 sous-classes de Tasha's Cauldron of Everything adaptées aux règles 2024 (dont le Genie Patron) ; Warlock › Eldritch Invocations (invocations de World of Warcraft) ; Cartomancien › Deck du Parieur ; Héliarque › Soothing Star ; Monk › La Voie de l'Aiguille |
 | **Items** | Objets | Objets magiques et équipement absents de dnd5e ou corrigés, par catégorie puis par rareté ; installations de Bastion (*Bastion Facilities*, par niveau) ; ingrédients, recettes et livres de cuisine dans *Cuisine* |
-| **Species** | Objets | Les species 2024 absentes de dnd5e (Aasimar, Eberron, Lorwyn, Ravenloft, World of Warcraft…), *Kitsune, Air*, *Primordian, Salamander* et *Thri-kreen*, avec leurs aptitudes |
+| **Species** | Objets | Les species 2024 absentes de dnd5e (Aasimar, Eberron, Lorwyn, Ravenloft, World of Warcraft…), *Kitsune, Air*, *Kenku* (et sa variante *Silent One*), *Primordian, Salamander* et *Thri-kreen*, avec leurs aptitudes |
 | **Creatures** | Acteurs | Créatures absentes de dnd5e ou corrigées, par type (voir le [Bestiaire](#bestiaire)), dont les Formes orbitales de l'Héliarque et des véhicules |
 | **Creature Features** | Objets | Aptitudes de créatures à glisser sur un profil, comme les Monster Features de dnd5e, mais seulement celles qu'elles n'ont pas : chacune une seule fois, avec un texte qui nomme la créature qui la reçoit |
-| **Backgrounds & Feats** | Objets | Les historiques 2024 absents de dnd5e (Player's Handbook, Eberron, Forgotten Realms, Ravenloft, Arcana Unleashed, Project Lamordia…) Sujet de Confinement Runique et Automate cuisinier ; dons d'origine (dont Dragonmarks, Planar Pacts et Dark Gifts) et dons généraux (dont Cuisinier et Master Chef) |
+| **Backgrounds & Feats** | Objets | Les historiques 2024 absents de dnd5e (Player's Handbook, Eberron, Forgotten Realms, Ravenloft, Arcana Unleashed, Project Lamordia…) Sujet de Confinement Runique et Automate cuisinier ; dons d'origine (dont Dragonmarks, Planar Pacts, Dark Gifts et Gardien des ombres) et dons généraux (dont Cuisinier, Master Chef et Serment vivant) |
 | **Spells** | Objets | Sorts absents de dnd5e, par niveau |
 | **Summons** | Acteurs | Créatures des sorts d'invocation (Bestial Spirit, Fey Spirit, Undead Spirit…), un dossier par sort, et compagnons des sous-classes (Steel Defender, Eldritch Cannon, Reanimated Companion, Primal Companion, Vestige Companion) |
 | **Journals** | Journaux | *Compendium Owidyn*, le guide du module (présentation de tout le contenu et Changelog) ; *Règles optionnelles* (Bastions, Renown, magie de cercle, professions, compagnons, objets évolutifs, artefacts, fabrication) ; listes de sorts, une classe par dossier : les sorts Owidyn de chaque classe (et des sous-classes et espèces qui en ont), que dnd5e fusionne avec ses listes, et la liste du Cartomancien |
@@ -244,6 +244,26 @@ Chaque recette est le plat qu'on copie à la cuisson : son effet et sa descripti
 
 Les boutiques vendent les ingrédients : les vivres à l'Équipement, les herbes aussi à l'Apothicaire, et les Baies de Sunilda seulement à La Hutte Enchantée.
 
+## Gardien des ombres
+
+Le don d'origine **Gardien des ombres** fait se relever l'ombre des créatures que le personnage abat. Un MJ doit être connecté pour extraire, invoquer, échanger, renvoyer ou libérer une ombre.
+
+- **Extraction** : quand les dégâts d'une carte de chat du personnage réduisent une créature non-joueur à 0 Hit Points, une carte *Extraire l'ombre* apparaît ; son bouton lance 1d20 + Proficiency Bonus contre DD 10 + le Challenge Rating de la créature (arrondi à l'inférieur). Une seule tentative par créature. Pour des dégâts appliqués à la main, ciblez la créature tombée et utilisez l'activité *Extraire une ombre*.
+- **Réserve** : au plus Proficiency Bonus + 1 ombres. Réserve pleine, une fenêtre propose de libérer une ombre pour accueillir la nouvelle. Chaque ombre est un acteur du monde dans le dossier *Ombres › <personnage>*, appartenant aux joueurs du personnage : une copie de la créature à pleins Hit Points, avec un jeton lié et amical.
+- **Fenêtre « Réserve d'ombres »** (activité du don) : l'ombre en jeu et la réserve, présentées comme la fiche de groupe de dnd5e. Pour chaque ombre : portrait sur le fond de son type de créature, FP, type et taille, Hit Points et dés de vie, AC et Speed, Perception, Stealth et Survival (un clic lance le jet), modificateurs de caractéristique (un clic lance le test), sens et autres vitesses. Boutons : *Invoquer* (action ; placez ensuite le jeton), *Échanger* l'ombre en jeu contre une autre, à la même place (Bonus Action), *Renvoyer*, *Libérer*, *Fiche*. Invoquer et échanger dépensent chacun une utilisation du don (Proficiency Bonus + 1 par Long Rest). Une seule ombre à la fois ; si le personnage est en combat, l'ombre y entre et lance sa propre Initiative. La description du don résume la réserve.
+- **Lien télépathique** (Bonus Action) : le jeton de l'ombre n'a pas de vision à lui ; le lien la lui donne jusqu'au début du prochain tour du personnage (un effet sur le personnage ; hors combat, supprimez-le pour couper le lien).
+- **Blessures** : chaque ombre a ses propres Hit Points et les garde d'une invocation à l'autre. Le Long Rest du personnage lui fait faire un Long Rest. À 0 Hit Points, elle est détruite : son acteur et son jeton sont supprimés.
+
+## Serment vivant
+
+Le don général **Serment vivant** (niveau 4+, Paladin) fait renouveler son serment au paladin chaque jour. L'activité *Serment vivant* ouvre sa fenêtre : la jauge de Ferveur, les vœux du jour, les dépenses et les hauts faits.
+
+- **Vœux** : à la fin de chaque Long Rest, quatre vœux sont tirés au hasard dans la liste du serment (douze pour l'Oath of the Ancients, rangés par principe ; le *Code du paladin* pour les autres serments) et la fenêtre s'ouvre chez le joueur. Il en prononce 1, 2 à partir du niveau 5 de paladin, 3 à partir du niveau 11 ; une carte de chat les annonce. Il les déclare ensuite *Tenu* (+1 Ferveur pour un vœu mineur, +2 pour un majeur) ou *Rompu* (effet *Lumière ternie* : dépenses refusées jusqu'au prochain Long Rest). Le MJ voit un bouton *Annuler* sur chaque vœu résolu et sur sa carte de chat : le vœu redevient en attente et sa Ferveur est retirée.
+- **Ferveur** : ce sont les utilisations du don, sans récupération, au plus 2 × Proficiency Bonus (+2 avec *Parole donnée*). Le don arrive à 0. Quand le maximum change, les utilisations dépensées suivent, si bien que la Ferveur acquise reste la même.
+- **Dépenses** : des activités du don qui consomment leur coût en Ferveur. Les boutons *Utiliser* de la fenêtre sont grisés quand la Ferveur manque ou que la lumière est ternie. *Foi renouvelée* rend une utilisation de Channel Divinity ; *Ronces de l'aube* et *Abri de lumière* appliquent leur effet depuis la carte.
+- **Hauts faits** : les compteurs avancent quand dégâts, soins et effets sont appliqués depuis les cartes du chat. Vœux tenus ; Hit Points rendus avec Lay on Hands ; alliés relevés de 0 Hit Points par un soin du paladin ; Undead et Fiends qu'il réduit à 0 Hit Points ; créatures sur lesquelles l'effet de sa Nature's Wrath est appliqué. Le MJ a des boutons + et − sur chaque compteur ; c'est ainsi qu'il accorde les hauts faits libres de *Lumière des Anciens*. Un titre débloqué est annoncé dans le chat la première fois.
+- **Titres** : un titre porté (deux à partir du niveau 11), changé après un Long Rest et avant de prononcer les vœux du jour. *Parole donnée* change le maximum de Ferveur. *Main secourable* ajoute le Proficiency Bonus aux soins de Lay on Hands. *Fléau du crépuscule* ajoute 2 dégâts radiants aux jets de dégâts quand toutes les cibles sont des Undead ou des Fiends. *Cœur de ronce* : au début du tour d'une créature entravée par la Nature's Wrath du paladin, le client du MJ lance 1d6 et applique les dégâts perforants. *Rempart des vivants* et *Lumière des Anciens* sont des activités du don, une fois par Long Rest, refusées si le titre n'est pas porté ; *Lumière des Anciens* lance Nature's Wrath sans dépenser de Channel Divinity.
+
 ## Boutiques
 
 L'onglet **Boutiques** de la barre latérale (icône de boutique, juste après le Journal) liste les boutiques de la campagne. Le MJ les voit toutes ; les joueurs, seulement celles qui leur sont montrées.
@@ -359,22 +379,26 @@ compendium-owidyn/
 ├─ scripts/
 │  ├─ owidyn.mjs            point d'entrée : charge les deux classes, la cuisine, les boutiques et les aides communes
 │  ├─ owidyn/               aides du contenu Owidyn : effets activables, effets à formule, Familiar Friend, Sceau de Confinement,
-│  │                        Kitsune (sorts kitsune, formes, griffes, Surcharge et Débordement spirituels, langue Keotal) ;
+│  │                        Kitsune (sorts kitsune, formes, griffes, Surcharge et Débordement spirituels, langue Keotal),
+│  │                        Gardien des ombres (règles : ombres-regles.mjs ; extraction, réserve et invocations : ombres.mjs),
+│  │                        Serment vivant (règles : serment-regles.mjs ; vœux, Ferveur, hauts faits et titres : serment.mjs) ;
 │  │                        compendiums du module et mise à jour des mondes faits avec les anciens (compendiums.mjs, migration.mjs)
 │  ├─ boutiques/            boutiques : règles et paiement (catalogue.mjs), stocks et achats (boutiques.mjs),
 │  │                        onglet, formulaire et fenêtre (shop-ui.mjs)
 │  ├─ cuisine/              cuisine d'Aldraine : règles (regles.mjs), fenêtre « Cuisiner », repas et livres
 │  ├─ heliarque/            automatisations de l'Héliarque
 │  └─ cartomancien/         deck, gestionnaire et automatisations du Cartomancien
-├─ styles/                  heliarque.css, cartomancien.css, cuisine.css, boutiques.css
+├─ styles/                  heliarque.css, cartomancien.css, cuisine.css, boutiques.css, ombres.css, serment.css
 ├─ templates/
 │  ├─ boutiques/            onglet Boutiques, formulaire de création et fenêtre d'une boutique
 │  ├─ cartomancien/         fenêtre du gestionnaire de deck
-│  └─ cuisine/              fenêtre « Cuisiner »
+│  ├─ cuisine/              fenêtre « Cuisiner »
+│  ├─ ombres/               fenêtre « Réserve d'ombres »
+│  └─ serment/              fenêtre « Serment vivant »
 ├─ assets/
 │  ├─ heliarque/            icônes SVG
 │  └─ cartomancien/         icônes SVG
-├─ image/                   images du contenu Owidyn manuel
+├─ image/                   images du contenu Owidyn manuel ; creatures/ et species/ : jetons et portraits des créatures et species
 ├─ packs/                   compendiums LevelDB ; _source/<compendium>/ = leurs sources JSON, rangées comme celles de dnd5e
 ├─ reference/               règles d'origine et documentation par classe
 ├─ tools/

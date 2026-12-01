@@ -1,28 +1,103 @@
-.heliarque-dialog {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  max-height: 60vh;
-  overflow-y: auto;
-}
-.heliarque-choice {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.25rem 0.4rem;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.heliarque-choice:hover { background: rgba(245, 185, 66, 0.15); }
-.heliarque-choice img { width: 32px; height: 32px; border: none; object-fit: contain; }
-.heliarque-choice span { display: flex; flex-direction: column; }
-.heliarque-choice small { opacity: 0.75; }
+/* Héliarque — choice dialogs (Forms, Orbitals, targets), confirmations and chat cards, in the colours of its badges. */
 
-.heliarque-card h3 { margin: 0 0 0.25rem; }
-.heliarque-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
+.heliarque-window,
+.heliarque-card,
+.chat-message .heliarque-card {
+  --hl-night: #101522;
+  --hl-dusk: #28374b;
+  --hl-sun: #ffb347;
+  --hl-gold: #ffc65c;
+  --hl-ember: #e0782f;
+  --hl-pale: #fff4d6;
 }
-.heliarque-buttons button { flex: 1 1 45%; }
-[data-heliarque-move] { margin-top: 0.25rem; }
+
+/* A small glowing orb, used where an option has no picture and in card titles. */
+.heliarque-orb {
+  display: inline-block; flex: 0 0 auto; width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 33% 28%, #fff4d6, #ffb347 45%, #e0782f);
+  box-shadow: 0 0 8px rgba(255, 179, 71, 0.7);
+}
+
+/* -------------------------------------------- */
+/*  Windows                                     */
+/* -------------------------------------------- */
+
+.heliarque-window .window-header {
+  background: linear-gradient(90deg, var(--hl-night), var(--hl-dusk) 60%, #4a3a35);
+  color: var(--hl-pale);
+  border-bottom: 1px solid var(--hl-ember);
+}
+.heliarque-window .window-header .window-icon { color: var(--hl-gold); }
+.heliarque-window .heliarque-prompt { margin: 0 0 8px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.heliarque-limit { opacity: 0.7; font-size: 0.8em; }
+.heliarque-window .form-footer button.default,
+.heliarque-window .form-footer button[data-action="yes"],
+.heliarque-window .form-footer button[data-action="ok"] {
+  background: linear-gradient(180deg, #ffcf73, var(--hl-sun));
+  border-color: var(--hl-ember);
+  color: #2b1a08;
+}
+
+.heliarque-dialog { display: flex; flex-direction: column; }
+.heliarque-choices { display: flex; flex-direction: column; gap: 6px; max-height: 60vh; overflow-y: auto; padding: 2px; }
+
+.heliarque-choice {
+  position: relative; display: flex; align-items: center; gap: 10px; margin: 0; padding: 6px 10px; cursor: pointer;
+  border-radius: 10px; border: 1px solid color-mix(in srgb, var(--hl-sun) 35%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--hl-sun) 8%, transparent), transparent 70%);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.heliarque-choice:hover { border-color: var(--hl-sun); box-shadow: 0 0 10px rgba(255, 179, 71, 0.3); }
+.heliarque-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.heliarque-choice img { width: 36px; height: 36px; border: none; border-radius: 8px; object-fit: contain; }
+.heliarque-choice-text { display: flex; flex-direction: column; min-width: 0; }
+.heliarque-choice-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.heliarque-choice-text small { opacity: 0.75; line-height: 1.2; }
+.heliarque-choice:has(input:checked) {
+  border-color: var(--hl-sun);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--hl-sun) 26%, transparent), color-mix(in srgb, var(--hl-ember) 8%, transparent));
+  box-shadow: 0 0 0 1px var(--hl-sun), 0 0 14px rgba(255, 179, 71, 0.4);
+}
+.heliarque-choice:has(input:checked)::after {
+  content: ""; position: absolute; top: 8px; right: 8px; width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle at 33% 28%, #fff4d6, #ffb347 45%, #e0782f); box-shadow: 0 0 8px #ffb347;
+}
+.heliarque-choice:has(input:focus-visible) { outline: 2px solid var(--hl-sun); outline-offset: 1px; }
+
+/* Tiles: a few options with a picture (Forms, Orbitals, bearers) */
+.heliarque-dialog.is-grid .heliarque-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.heliarque-dialog.is-grid .heliarque-choice { flex-direction: column; text-align: center; padding: 12px 8px 10px; gap: 8px; }
+.heliarque-dialog.is-grid .heliarque-choice img { width: 64px; height: 64px; border-radius: 14px; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4)); }
+.heliarque-dialog.is-grid .heliarque-choice:hover { transform: translateY(-2px); }
+.heliarque-dialog.is-grid .heliarque-choice-text { align-items: center; }
+.heliarque-dialog.is-grid .heliarque-choice-text strong { white-space: normal; }
+
+/* -------------------------------------------- */
+/*  Chat cards                                  */
+/* -------------------------------------------- */
+
+.heliarque-card {
+  position: relative; padding: 8px 10px 8px 12px; border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--hl-sun) 40%, transparent);
+  border-left: 3px solid var(--hl-sun);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--hl-sun) 12%, transparent), transparent 65%);
+}
+.heliarque-card-title {
+  display: flex; align-items: center; gap: 6px; margin: -2px 0 6px;
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75;
+}
+.heliarque-card h3 { margin: 0 0 6px; border: none; font-size: 1.05rem; }
+.heliarque-card p { margin: 0.3em 0; }
+.heliarque-card ul { margin: 0.3em 0; padding-left: 1.2em; }
+.heliarque-buttons { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.heliarque-buttons button,
+.heliarque-card button,
+[data-heliarque-move] {
+  flex: 1 1 45%; border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--hl-ember, #e0782f) 60%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, #ffb347 22%, transparent), color-mix(in srgb, #e0782f 12%, transparent));
+}
+.heliarque-buttons button:hover,
+.heliarque-card button:hover,
+[data-heliarque-move]:hover { border-color: #ffb347; box-shadow: 0 0 8px rgba(255, 179, 71, 0.45); }
+[data-heliarque-move] { margin-top: 0.25rem; width: 100%; }

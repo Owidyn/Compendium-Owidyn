@@ -7,7 +7,7 @@
   "sort": 300000,
   "system": {
     "description": {
-      "value": "<p>Votre héritage spirituel vous permet de soumettre les volontés plus faibles. Vous connaissez le spell @UUID[Compendium.dnd5e.spells24.Item.phbsplCommand000]{Command}. Vous pouvez le lancer sans spell slot un nombre de fois égal à votre nombre de queues, et récupérez toutes les utilisations dépensées à la fin d'un Long Rest. Vous pouvez aussi le lancer avec les spell slots que vous avez du niveau voulu.</p><p><strong>Sorts kitsune.</strong> Command, Misty Step et vos cantrips <em>Éclat</em> sont vos sorts kitsune. Intelligence, Wisdom ou Charisma est votre Spellcasting Ability pour ces sorts (choisie lorsque vous prenez cette species).</p><section class=\"secret\" id=\"secret-ALCbyb4tfErtgBbg\"><p><strong>Foundry Note</strong></p><p>Command et Misty Step sont ajoutés par la species, avec autant d'utilisations que de queues ; la caractéristique choisie à ce moment sert aussi à vos cantrips Éclat.</p></section>",
+      "value": "<p>Votre héritage spirituel vous permet de soumettre les volontés plus faibles. Vous connaissez le spell @UUID[Compendium.dnd5e.spells24.Item.phbsplCommand000]{Command}. Vous pouvez le lancer sans spell slot un nombre de fois égal à votre nombre de queues, et récupérez toutes les utilisations dépensées à la fin d'un Long Rest. Vous pouvez aussi le lancer avec les spell slots que vous avez du niveau voulu.</p><p><strong>Sorts kitsune.</strong> Command, Misty Step et vos cantrips <em>Éclat</em> sont vos sorts kitsune. Intelligence, Wisdom ou Charisma est votre Spellcasting Ability pour ces sorts (choisie lorsque vous prenez cette species).</p><section class=\"secret\" id=\"secret-ZREJxUXNtIXGlB9q\"><p><strong>Note Foundry</strong></p><p>Command est lancé par ce trait : il apparaît dans vos sorts, dans la section <em>Additional Spells</em> avec vos cantrips Éclat, avec autant d'utilisations que de queues. L'activité <em>Command (spell slot)</em> du trait le lance avec un spell slot (du niveau 1 ou plus). La caractéristique choisie dans <em>Sorts kitsune</em> sert à tous vos sorts kitsune.</p></section>",
       "chat": ""
     },
     "source": {
@@ -34,7 +34,193 @@
     },
     "properties": [],
     "requirements": "Kitsune",
-    "activities": {},
+    "activities": {
+      "gBAFKldARHbDr4LV": {
+        "type": "cast",
+        "_id": "gBAFKldARHbDr4LV",
+        "sort": 100000,
+        "name": "Command",
+        "img": null,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "self",
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "count": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "flags": {
+          "compendium-owidyn": {
+            "kitsuneSpell": true
+          }
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "value": "1",
+              "target": "",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "uses": {
+          "max": "min(10, floor((@details.level + 1) / 2))",
+          "spent": 0,
+          "recovery": [
+            {
+              "period": "lr",
+              "type": "recoverAll"
+            }
+          ]
+        },
+        "spell": {
+          "uuid": "Compendium.dnd5e.spells24.Item.phbsplCommand000",
+          "challenge": {
+            "attack": null,
+            "save": null,
+            "override": false
+          },
+          "level": null,
+          "properties": [],
+          "spellbook": true,
+          "ability": ""
+        }
+      },
+      "r3HVMMiyPETJKyWt": {
+        "type": "cast",
+        "_id": "r3HVMMiyPETJKyWt",
+        "sort": 200000,
+        "name": "Command (spell slot)",
+        "img": null,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "self",
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "count": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "flags": {
+          "compendium-owidyn": {
+            "kitsuneSpell": true
+          }
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": true,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "spellSlots",
+              "value": "1",
+              "target": "1",
+              "scaling": {
+                "mode": "level",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "spell": {
+          "uuid": "Compendium.dnd5e.spells24.Item.phbsplCommand000",
+          "challenge": {
+            "attack": null,
+            "save": null,
+            "override": false
+          },
+          "level": null,
+          "properties": [],
+          "spellbook": false,
+          "ability": ""
+        }
+      }
+    },
     "enchant": {},
     "identifier": "controle",
     "advancement": {},

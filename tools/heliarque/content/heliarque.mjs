@@ -30,7 +30,7 @@ const orbitals = classFeature('orbitals', 'Orbitals', 1, {
   description: `
 Votre noyau produit des unités condensées de matière stellaire appelées **Orbitals**. Ce compteur affiche les Orbitals de votre **Réserve**.
 
-Votre nombre maximum d'Orbitals est égal à **votre niveau de Héliarque + votre Proficiency Bonus + votre modificateur de Charisma**, avec un minimum de 4.
+Votre nombre maximum d'Orbitals est égal à **votre niveau d'Héliarque + votre Proficiency Bonus + votre modificateur de Charisma**, avec un minimum de 4.
 
 #### États d'un Orbital
 - **Réserve.** L'Orbital demeure contenu dans votre noyau. Il peut alimenter une Technique stellaire ou être Manifesté sous une Forme orbitale.
@@ -43,7 +43,7 @@ Lorsque vous terminez un Short Rest, lancez votre Dé de Fusion et ajoutez votre
 **Règle de table.** L'Orbital d'une Forme **détruite** (0 Hit Points, Rupture, Combustion de secours ou sacrifice) ne peut être récupéré qu'à la fin d'un Long Rest. Les Orbitals encore Manifestés ne sont jamais récupérés par un repos.
 
 #### Dé de Fusion
-Votre Dé de Fusion représente l'intensité des réactions produites par votre noyau. Sa taille est indiquée dans la table du Héliarque.
+Votre Dé de Fusion représente l'intensité des réactions produites par votre noyau. Sa taille est indiquée dans la table de l'Héliarque.
 
 **DD de Fusion** = 8 + votre modificateur de Charisma + votre Proficiency Bonus.
 **Modificateur d'attaque de Fusion** = votre modificateur de Charisma + votre Proficiency Bonus.`
@@ -84,7 +84,7 @@ Les Formes orbitales sont les manifestations physiques de vos Orbitals. Par une 
 Vous connaissez le **Satellite** et le **Bastion** au niveau 1, puis le **Halo** et l'**Ancre gravitationnelle** au niveau 2.
 
 #### Formes simultanées
-Chaque point de la colonne **Formes** de la table du Héliarque (2 au niveau 1, 3 au niveau 5, 4 au niveau 9, 5 au niveau 13 et 6 au niveau 17) est un **Orbital** : une entité persistante, avec ses propres Hit Points, qui peut prendre n'importe laquelle des Formes que vous connaissez. Le module crée ces Orbitals dans le dossier d'acteurs **Héliarque — Orbitals**.
+Chaque point de la colonne **Formes** de la table de l'Héliarque (2 au niveau 1, 3 au niveau 5, 4 au niveau 9, 5 au niveau 13 et 6 au niveau 17) est un **Orbital** : une entité persistante, avec ses propres Hit Points, qui peut prendre n'importe laquelle des Formes que vous connaissez. Le module crée ces Orbitals dans le dossier d'acteurs **Héliarque — Orbitals**.
 - **Manifestation.** Un Orbital libre apparaît sous la Forme choisie. S'ils n'ont pas tous les mêmes Hit Points, vous choisissez lequel.
 - **Rappel.** L'Orbital disparaît et redevient libre ; il **conserve ses Hit Points**.
 - **Changer de forme.** Le même Orbital prend une autre Forme sur place et conserve ses Hit Points.
@@ -99,7 +99,7 @@ Chaque Forme possède une **Présence** (effet passif tant qu'elle demeure Manif
 #### Intégrité
 Une Forme est un objet magique. Sauf indication contraire, elle possède :
 - **Armor Class.** 13 + votre modificateur de Charisma + votre Proficiency Bonus / 2 (arrondi à l'inférieur). Le Bastion a une base de 16.
-- **Hit Point Maximum.** 5 + quatre fois votre niveau de Héliarque + votre modificateur de Charisma.
+- **Hit Point Maximum.** 5 + quatre fois votre niveau d'Héliarque + votre modificateur de Charisma.
 
 Une Forme est immunisée aux Poison et Psychic damage. Lorsqu'une Forme tombe à 0 Hit Points, elle est détruite et son Orbital devient Dépensé ; une Forme détruite de cette manière ne peut pas utiliser sa Rupture.
 
@@ -135,9 +135,9 @@ const techniquesStellaires = classFeature('techniques-stellaires', 'Techniques s
   description: `
 Les Techniques stellaires sont des applications directes de votre noyau. La plupart exploitent la position de vos Formes, déplacent des créatures entre elles ou utilisent votre constellation comme géométrie d'effet.
 
-Vous connaissez le nombre de Techniques indiqué dans la colonne **Techniques** de la table du Héliarque. Lorsqu'une Technique possède un coût en Orbitals, les Orbitals utilisés quittent votre Réserve et deviennent Dépensés. Les Techniques n'utilisent jamais d'emplacements de sort.
+Vous connaissez le nombre de Techniques indiqué dans la colonne **Techniques** de la table de l'Héliarque. Lorsqu'une Technique possède un coût en Orbitals, les Orbitals utilisés quittent votre Réserve et deviennent Dépensés. Les Techniques n'utilisent jamais d'emplacements de sort.
 
-Lorsque vous gagnez un niveau de Héliarque, vous pouvez remplacer une Technique connue par une autre Technique pour laquelle vous remplissez les prérequis.
+Lorsque vous gagnez un niveau d'Héliarque, vous pouvez remplacer une Technique connue par une autre Technique pour laquelle vous remplissez les prérequis.
 
 #### Sur la fiche
 Les Techniques, ainsi que **Manifestation orbitale**, sont rangées dans l'onglet des sorts, section **Techniques stellaires**. Leur niveau de sort indique leur palier de prérequis :
@@ -252,7 +252,7 @@ const noyau = classFeature('noyau-supercritique', 'Noyau supercritique', 15, {
     })
   ],
   description: `
-Votre noyau produit des réactions qui dépassent les limites physiques ordinaires. Vous gagnez Resistance aux Fire et Force damage. Les Fire et Force damage infligés par vos aptitudes de Héliarque ignorent Resistance. Une Immunity reste une Immunity.
+Votre noyau produit des réactions qui dépassent les limites physiques ordinaires. Vous gagnez Resistance aux Fire et Force damage. Les Fire et Force damage infligés par vos aptitudes d'Héliarque ignorent Resistance. Une Immunity reste une Immunity.
 
 **Réaction supercritique.** Une fois pendant chacun de vos tours, lorsque vous dépensez au moins 2 Orbitals pour une Technique, choisissez un effet :
 - **Surchauffe.** Une cible affectée par la Technique subit **1 Dé de Fusion de Fire damage supplémentaire**.
@@ -277,7 +277,7 @@ Votre noyau génère de la matière stellaire pendant le combat. Après avoir la
 
 **Surplus critique.** Si Réacteur autonome ne peut pas récupérer ses 2 Orbitals parce que moins de 2 de vos Orbitals sont Dépensés, choisissez un bénéfice pour chaque Orbital qui n'a pas pu être récupéré :
 - une Forme récupère **1 Dé de Fusion + votre modificateur de Charisma Hit Points** ;
-- ou la prochaine fois avant la fin de ce tour qu'une de vos aptitudes de Héliarque inflige des dégâts, elle inflige **1 Dé de Fusion supplémentaire**.
+- ou la prochaine fois avant la fin de ce tour qu'une de vos aptitudes d'Héliarque inflige des dégâts, elle inflige **1 Dé de Fusion supplémentaire**.
 
 *La récupération est automatique au début de votre tour ; le module propose le Surplus critique dans la discussion.*`
 });
@@ -401,7 +401,7 @@ const byLevel = {
 const TECHNIQUES_GAINED = { 1: 2, 2: 2, 5: 1, 7: 1, 9: 1, 11: 1, 13: 1, 15: 1, 17: 1, 20: 1 };
 
 const techniqueChoice = {
-  _id: id('advancement:techniques'), type: 'ItemChoice', title: 'Techniques stellaires', hint: '',
+  _id: id('advancement:techniques'), type: 'ItemChoice', name: 'Techniques stellaires', hint: '',
   configuration: {
     choices: Object.fromEntries(Array.from({ length: 20 }, (_, i) => [String(i + 1),
       { count: TECHNIQUES_GAINED[i + 1] ?? null, replacement: i > 0 }])),
@@ -475,8 +475,8 @@ export const heliarqueClass = baseItem('heliarque', 'class', 'Héliarque', {
       equipmentEntry('gold', { type: 'currency', count: 10, key: 'gp' }, 700000)
     ],
     advancement: [
-      { _id: id('advancement:hp'), type: 'HitPoints', configuration: {}, value: {}, title: '', hint: '' },
-      trait('saves', 'Maîtrises des jets de sauvegarde', { grants: ['saves:con', 'saves:cha'], primary: true }),
+      { _id: id('advancement:hp'), type: 'HitPoints', configuration: {}, value: {}, name: '', hint: '' },
+      trait('saves', 'Maîtrises des Saving Throws', { grants: ['saves:con', 'saves:cha'], primary: true }),
       trait('skills', 'Maîtrises de compétences', {
         primary: true,
         choices: [{ count: 2, pool: ['skills:acr', 'skills:arc', 'skills:ath', 'skills:ins', 'skills:itm', 'skills:prc', 'skills:per', 'skills:sur'] }]
@@ -488,7 +488,7 @@ export const heliarqueClass = baseItem('heliarque', 'class', 'Héliarque', {
       }),
       ...Object.entries(byLevel).map(([level, keys]) => grant(`grant:${level}`, Number(level), keys.map(itemUuid))),
       grant('grant:manifestation', 1, [itemUuid('manifestation-orbitale')], 'Formes orbitales', { spell: TECHNIQUE_SPELL_CONFIG }),
-      { _id: id('advancement:subclass'), type: 'Subclass', level: 3, title: 'Discipline stellaire', hint: '', configuration: {}, value: { document: null, uuid: null } },
+      { _id: id('advancement:subclass'), type: 'Subclass', level: 3, name: 'Discipline stellaire', hint: '', configuration: {}, value: { document: null, uuid: null } },
       asi(4), asi(8), asi(12), asi(16),
       asi(19, { title: 'Epic Boon', recommendation: 'Compendium.dnd5e.feats24.Item.phbBoonofIrresis' }),
       techniqueChoice,

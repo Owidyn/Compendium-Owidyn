@@ -2,14 +2,14 @@
 
 Un Héliarque abrite un phénomène impossible : un noyau capable de produire et de condenser de la matière stellaire.
 
-Cette matière se manifeste sous la forme d'**Orbitals**. Le Héliarque peut les consumer pour alimenter ses Techniques stellaires ou les extérioriser sous des formes physiques : satellites autonomes, halos coronaires, remparts de matière condensée et ancres gravitationnelles.
+Cette matière se manifeste sous la forme d'**Orbitals**. L'Héliarque peut les consumer pour alimenter ses Techniques stellaires ou les extérioriser sous des formes physiques : satellites autonomes, halos coronaires, remparts de matière condensée et ancres gravitationnelles.
 
 À mesure que son noyau gagne en puissance, ses Formes deviennent des extensions de ses sens et de sa volonté. Elles protègent, attaquent, contrôlent l'espace et permettent au Héliarque d'exercer son influence depuis plusieurs endroits à la fois.
 
 Lorsque sa Réserve s'épuise, il lui reste encore un choix : consumer ses propres manifestations pour maintenir la réaction quelques instants de plus.
 
 {{classTable,frame,wide
-##### Le Héliarque
+##### L'Héliarque
 | Niveau | PB | Aptitudes | Dé de Fusion | Techniques | Formes Simultané|
 |:---:|:---:|:---|:---:|:---:|:---:|
 | 1 | +2 | Orbitals, Satellite, Bastion, Techniques stellaires | d4 | 2 | 2 |
@@ -38,15 +38,15 @@ Lorsque sa Réserve s'épuise, il lui reste encore un choix : consumer ses propr
 
 ## Class Features
 
-En tant que Héliarque, vous gagnez les aptitudes de classe suivantes.
+En tant qu'Héliarque, vous gagnez les aptitudes de classe suivantes.
 
 #### Hit Points
 
-**Hit Dice.** 1d8 par niveau de Héliarque.
+**Hit Dice.** 1d8 par niveau d'Héliarque.
 
 **Hit Points au niveau 1.** 8 + votre modificateur de Constitution.
 
-**Hit Points aux niveaux supérieurs.** 1d8 (ou 5) + votre modificateur de Constitution par niveau de Héliarque après le premier.
+**Hit Points aux niveaux supérieurs.** 1d8 (ou 5) + votre modificateur de Constitution par niveau d'Héliarque après le premier.
 
 #### Proficiencies
 
@@ -79,7 +79,7 @@ Votre noyau produit des unités condensées de matière stellaire appelées **Or
 
 Votre nombre maximum d'Orbitals est égal à :
 
-**votre niveau de Héliarque + votre Proficiency Bonus + votre modificateur de Charisma**
+**votre niveau d'Héliarque + votre Proficiency Bonus + votre modificateur de Charisma**
 
 Vous possédez au minimum 4 Orbitals.
 
@@ -113,7 +113,7 @@ Les Orbitals récupérés retournent dans votre Réserve.
 
 #### Dé de Fusion
 
-Votre Dé de Fusion représente l'intensité des réactions produites par votre noyau. Sa taille est indiquée dans la table du Héliarque.
+Votre Dé de Fusion représente l'intensité des réactions produites par votre noyau. Sa taille est indiquée dans la table de l'Héliarque.
 
 {{note
 ##### Fusion
@@ -140,11 +140,11 @@ Chaque Forme possède trois propriétés fondamentales.
 ### Formes orbitales
 *1st-level Héliarque feature*
 
-Au niveau 1, vous connaissez les Formes **Satellite** et **Halo**.
+Au niveau 1, vous connaissez les Formes **Satellite** et **Bastion**.
 
-Vous apprenez les Formes **Bastion** et **Ancre gravitationnelle** au niveau 2.
+Vous apprenez les Formes **Halo** et **Ancre gravitationnelle** au niveau 2.
 
-Le nombre maximum de Formes que vous pouvez maintenir simultanément est indiqué dans la colonne **Formes** de la table du Héliarque.
+Le nombre maximum de Formes que vous pouvez maintenir simultanément est indiqué dans la colonne **Formes** de la table de l'Héliarque.
 
 #### Manifestation
 
@@ -176,7 +176,7 @@ Sauf indication contraire, elle possède :
 
 **Armor Class.** 13 + votre modificateur de Charisma + votre Proficiency Bonus / 2.
 
-**Hit Point Maximum.** 5 + quatre fois votre niveau de Héliarque + votre modificateur de Charisma.
+**Hit Point Maximum.** 5 + quatre fois votre niveau d'Héliarque + votre modificateur de Charisma.
 
 Une Forme est immunisée aux Poison et Psychic damage.
 
@@ -313,7 +313,7 @@ Il possède :
 
 **Armor Class.** 16 + votre modificateur de Charisma + votre Proficiency Bonus / 2.
 
-**resistance** à tout les damage exept force dont il est vulnerable.
+**Resistance** à tous les dégâts sauf Force, auxquels il est Vulnerable.
 
 Il fournit Cover normalement selon sa position.
 
@@ -404,8 +404,6 @@ En cas de réussite, elle subit la moitié de ces dégâts et n'est pas déplac�
 
 ### Combustion de secours
 *2nd-level Héliarque feature*
-
-Lorsque votre Réserve ne contient pas suffisamment d'Orbitals pour payer le coût d'une Technique, vous pouvez consumer l'une de vos Formes.
 
 Lorsque vous utilisez une Technique et que votre Réserve ne contient pas suffisamment d'Orbitals pour en payer le coût, vous pouvez sacrifier une Forme Manifestée.
 
@@ -587,7 +585,7 @@ Votre noyau produit des réactions qui dépassent les limites physiques ordinair
 
 Vous gagnez Resistance aux Fire et Force damage.
 
-Les Fire et Force damage infligés par vos aptitudes de Héliarque ignorent Resistance. Une Immunity reste une Immunity.
+Les Fire et Force damage infligés par vos aptitudes d'Héliarque ignorent Resistance. Une Immunity reste une Immunity.
 
 #### Réaction supercritique
 
@@ -618,7 +616,7 @@ Votre Dé de Fusion devient un **d12**.
 Si Réacteur autonome ne peut pas récupérer ses 2 Orbitals parce que moins de 2 de vos Orbitals sont Dépensés, choisissez un bénéfice pour chaque Orbital qui n'a pas pu être récupéré :
 
 - une Forme récupère **1 Dé de Fusion + votre modificateur de Charisma Hit Points** ;
-- ou la prochaine fois avant la fin de ce tour qu'une de vos aptitudes de Héliarque inflige des dégâts, elle inflige **1 Dé de Fusion supplémentaire**.
+- ou la prochaine fois avant la fin de ce tour qu'une de vos aptitudes d'Héliarque inflige des dégâts, elle inflige **1 Dé de Fusion supplémentaire**.
 
 Vous pouvez maintenir jusqu'à six Formes Manifestées et connaissez désormais onze Techniques stellaires.
 
@@ -709,7 +707,7 @@ Elles sont volontairement moins proches de sorts traditionnels : la plupart expl
 
 Lorsqu'une Technique possède un coût en Orbitals, les Orbitals utilisés quittent votre Réserve et deviennent Dépensés.
 
-Lorsque vous gagnez un niveau de Héliarque, vous pouvez remplacer une Technique connue par une autre Technique pour laquelle vous remplissez les prérequis.
+Lorsque vous gagnez un niveau d'Héliarque, vous pouvez remplacer une Technique connue par une autre Technique pour laquelle vous remplissez les prérequis.
 
 ### Techniques sans prérequis
 

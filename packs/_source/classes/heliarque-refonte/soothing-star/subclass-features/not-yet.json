@@ -1,0 +1,268 @@
+{
+  "_id": "ziWQVPDhGufS6om1",
+  "name": "NOT YET",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-not-yet.svg",
+  "folder": "0iBC0n4yCAClLDlA",
+  "sort": 10000,
+  "system": {
+    "description": {
+      "value": "<p>Lorsqu'une créature alliée que vous voyez à <strong>30 ft</strong> ou moins de vous ou de l'un de vos Orbitals libres devrait tomber à 0 Hit Points, ou échoue à un Saving Throw, vous pouvez utiliser votre Reaction et dépenser <strong>2 Orbitals</strong>. Choisissez l'effet approprié.</p><p><strong>Refuser la chute.</strong> La créature tombe à <strong>1 Hit Point</strong> à la place, puis récupère <strong>2 Dés de Fusion + votre modificateur de Charisma Hit Points</strong>.</p><p><strong>Refuser l'échec.</strong> La créature relance immédiatement le Saving Throw et ajoute <strong>1 Dé de Fusion</strong> au nouveau résultat. Elle doit utiliser ce nouveau résultat.</p><p>Une fois NOT YET utilisé, vous devez terminer un Short ou Long Rest avant de pouvoir l'utiliser de nouveau.</p><section class=\"secret\" id=\"secret-h6WcMMPuEEWxEjIm\"><p><strong>Note Foundry</strong></p><p>Refuser la chute : remettez d'abord l'allié à 1 Hit Point, puis appliquez les soins de la carte.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-not-yet",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 10 (Soothing Star)",
+    "prerequisites": {
+      "level": 10,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "activities": {
+      "CGmHhlJxfXTgubpJ": {
+        "_id": "CGmHhlJxfXTgubpJ",
+        "type": "heal",
+        "name": "Refuser la chute",
+        "img": "",
+        "sort": 100000,
+        "activation": {
+          "type": "reaction",
+          "value": null,
+          "condition": "Un allié à 30 ft ou moins de vous ou d'un Orbital libre devrait tomber à 0 Hit Points",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            },
+            {
+              "type": "itemUses",
+              "value": "2",
+              "target": "feat:refonte-orbitals",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "30",
+          "units": "ft",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "1",
+            "type": "ally",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "healing": {
+          "number": null,
+          "denomination": null,
+          "bonus": "",
+          "types": [
+            "healing"
+          ],
+          "custom": {
+            "enabled": true,
+            "formula": "2d@scale.heliarque-refonte.fusion.faces + @abilities.cha.mod"
+          },
+          "scaling": {
+            "mode": "",
+            "number": 1,
+            "formula": ""
+          }
+        }
+      },
+      "aAcq4jv0uIQaGZcx": {
+        "_id": "aAcq4jv0uIQaGZcx",
+        "type": "utility",
+        "name": "Refuser l'échec",
+        "img": "",
+        "sort": 200000,
+        "activation": {
+          "type": "reaction",
+          "value": null,
+          "condition": "Un allié à 30 ft ou moins de vous ou d'un Orbital libre échoue à un Saving Throw",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            },
+            {
+              "type": "itemUses",
+              "value": "2",
+              "target": "feat:refonte-orbitals",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "30",
+          "units": "ft",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "1",
+            "type": "ally",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "roll": {
+          "formula": "1d@scale.heliarque-refonte.fusion.faces",
+          "name": "Bonus au nouveau Saving Throw",
+          "prompt": false,
+          "visible": true
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-not-yet"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

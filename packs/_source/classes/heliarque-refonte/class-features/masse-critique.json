@@ -1,0 +1,152 @@
+{
+  "_id": "G3IPEaGoIMYEPtvc",
+  "name": "Masse critique",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-masse.svg",
+  "folder": "EEwMeKId7BmCvS8P",
+  "sort": 17000,
+  "system": {
+    "description": {
+      "value": "<p>Votre noyau produit désormais de la matière stellaire presque aussi rapidement que vous pouvez la dissiper.</p><p>Votre Dé de Fusion devient un <strong>d12</strong>. Au début de chacun de vos tours, vous récupérez <strong>1 Orbital dépensé</strong>, sans dépasser votre maximum.</p><h5>Réaction en chaîne</h5><p>Une fois par tour, lorsque vous obtenez un Critical Hit ou que vous réduisez une créature hostile à 0 Hit Points, choisissez l'un des effets suivants.</p><ul><li><strong>Reformer l'orbite.</strong> Vous récupérez <strong>2 Orbitals dépensés</strong>.</li><li><strong>Poursuite stellaire.</strong> Vous vous déplacez jusqu'à la moitié de votre Speed sans provoquer d'Opportunity Attacks.</li><li><strong>Étoile filante.</strong> Vous effectuez immédiatement un Lancer orbital sans utiliser votre Action. Vous devez toujours dépenser les Orbitals normalement.</li></ul><section class=\"secret\" id=\"secret-b9UhlqOLaYnryeWG\"><p><strong>Note Foundry</strong></p><p>La récupération du début de tour est réglée sur le compteur des Orbitals : dnd5e l'applique en combat. Pour Étoile filante, utilisez Lancer orbital.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-masse-critique",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 17",
+    "prerequisites": {
+      "level": 17,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "yZxuMxAUY7nJuKkH": {
+        "_id": "yZxuMxAUY7nJuKkH",
+        "type": "utility",
+        "name": "Réaction en chaîne — Reformer l'orbite",
+        "img": "",
+        "sort": 100000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "Une fois par tour : Critical Hit, ou créature hostile réduite à 0 Hit Points",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "-2",
+              "target": "feat:refonte-orbitals",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "",
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-masse-critique"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

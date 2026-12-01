@@ -1,0 +1,272 @@
+{
+  "_id": "6MNOjG5jJoSc76Rc",
+  "name": "Gardien des ombres",
+  "type": "feat",
+  "img": "icons/magic/unholy/silhouette-robe-evil-power.webp",
+  "folder": "MgZSCfP4IH3V1nCF",
+  "sort": 0,
+  "system": {
+    "activities": {
+      "Yh6IQ21Q96NEFiwZ": {
+        "type": "utility",
+        "_id": "Yh6IQ21Q96NEFiwZ",
+        "sort": 100000,
+        "name": "Réserve d'ombres",
+        "img": "icons/magic/unholy/silhouette-robe-evil-power.webp",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false,
+          "condition": "Invoquer : action ; échanger : Bonus Action"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "ft",
+          "value": "10",
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "count": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "self",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {
+          "compendium-owidyn": {
+            "ombres": "reserve"
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        }
+      },
+      "HHy42YrwUL6lcDJg": {
+        "type": "utility",
+        "_id": "HHy42YrwUL6lcDJg",
+        "sort": 200000,
+        "name": "Lien télépathique",
+        "img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "override": false,
+          "condition": "Votre ombre est présente"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "turn",
+          "value": "1",
+          "concentration": false,
+          "override": false,
+          "special": "Jusqu'au début de votre prochain tour"
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "self",
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "count": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "self",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {
+          "compendium-owidyn": {
+            "ombres": "lien"
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        }
+      },
+      "BUV6bMvj1axupNWz": {
+        "type": "utility",
+        "_id": "BUV6bMvj1axupNWz",
+        "sort": 300000,
+        "name": "Extraire une ombre",
+        "img": "icons/magic/death/undead-ghosts-trio-blue.webp",
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Quand vous réduisez une créature non-joueur à 0 Hit Points"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "touch",
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "count": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "creature",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {
+          "compendium-owidyn": {
+            "ombres": "extraire"
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        }
+      }
+    },
+    "uses": {
+      "max": "@prof + 1",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p>La mort ne vous prend pas vos ennemis : elle vous les rend. Quand une créature tombe sous vos coups, son ombre peut se relever pour vous servir.</p><p><strong>Extraction d'ombre.</strong> Quand vous réduisez à 0 Hit Points une créature qui n'est pas un personnage joueur, vous pouvez tenter d'extraire son ombre : lancez 1d20 et ajoutez votre Proficiency Bonus. Si le total est égal ou supérieur à 10 + le Challenge Rating de la créature (arrondi à l'inférieur), son ombre devient votre familier et rejoint votre réserve. Vous n'avez qu'une tentative par créature.</p><p><strong>Réserve d'ombres.</strong> Votre réserve contient au plus un nombre d'ombres égal à votre Proficiency Bonus + 1. Si vous extrayez une ombre alors que votre réserve est pleine, vous pouvez libérer l'une de vos ombres pour lui faire de la place ; sinon, la nouvelle ombre se dissipe.</p><p><strong>Invocation d'ombre.</strong> Par une action, vous faites surgir une ombre de votre réserve dans un espace inoccupé situé à 10 ft de vous ou moins. Vous pouvez utiliser l'Invocation d'ombre et l'Échange d'ombre, au total, un nombre de fois égal à votre Proficiency Bonus + 1, et vous récupérez toutes les utilisations dépensées à la fin d'un Long Rest. Une seule de vos ombres peut être présente à la fois. Vous pouvez la renvoyer dans votre réserve à tout moment (aucune action requise).</p><p><strong>Échange d'ombre.</strong> Par une Bonus Action, vous dépensez une utilisation pour renvoyer dans votre réserve l'ombre présente et faire surgir à sa place une autre ombre de votre réserve.</p><p><strong>Lien télépathique.</strong> Tant que votre ombre se trouve à 100 ft de vous ou moins, vous pouvez communiquer avec elle par télépathie. De plus, par une Bonus Action, vous pouvez voir par ses yeux et entendre ce qu'elle entend jusqu'au début de votre prochain tour, en bénéficiant de ses sens particuliers.</p><p><strong>Combat.</strong> Votre ombre a les statistiques de la créature dont elle est issue. Elle est votre alliée et celle de vos alliés. Elle lance sa propre Initiative et agit à son propre tour.</p><p><strong>Ombres meurtries.</strong> Chaque ombre a ses propres Hit Points et garde ses blessures d'une invocation à l'autre : elle ne récupère ses Hit Points et ses capacités qu'à la fin de vos Long Rests. Si elle tombe à 0 Hit Points, elle est détruite et disparaît de votre réserve.</p><section class=\"secret\" id=\"secret-XlUZdAhz7WRaz01a\"><p><strong>Note Foundry</strong></p><p>Quand vos dégâts, appliqués depuis leur carte de chat, réduisent une créature non-joueur à 0 Hit Points, une carte <em>Extraire l'ombre</em> apparaît dans le chat. Sinon, ciblez la créature tombée et utilisez <em>Extraire une ombre</em>. <em>Réserve d'ombres</em> ouvre la fenêtre de la réserve, qui montre chaque ombre comme la fiche de groupe de dnd5e (Hit Points, AC, vitesses, sens, caractéristiques, Perception, Stealth et Survival) : invoquer (dépense une utilisation, puis placez le jeton), échanger (dépense une utilisation), renvoyer, libérer. Chaque ombre est un acteur du monde (dossier <em>Ombres</em>) dont vous êtes propriétaire, avec un jeton lié qui garde ses blessures ; elle est supprimée à 0 Hit Points et fait un Long Rest avec vous. Son jeton n'a pas de vision à lui : <em>Lien télépathique</em> la lui donne jusqu'au début de votre prochain tour (hors combat, supprimez l'effet pour la couper). Un MJ doit être connecté pour extraire, invoquer, échanger, renvoyer ou libérer une ombre.</p></section>",
+      "chat": ""
+    },
+    "identifier": "gardien-des-ombres",
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC",
+      "page": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "feat",
+      "subtype": "origin"
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": 1794787200000,
+    "modifiedTime": 1794787200000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

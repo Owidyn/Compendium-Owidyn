@@ -138,7 +138,7 @@ export async function executeMove(activity, message, spec = meta(activity).move)
   if (spec.subject === 'targets' && (spec.save || spec.attack || tokens.length > 1 || spec.optional)) {
     const options = tokens.map(t => {
       const outcome = spec.save ? saveOutcome(message, t.actor) : null;
-      const hint = outcome === null ? (spec.save ? 'Pas de jet de sauvegarde trouvé' : '') : outcome ? 'JS réussi — pas de déplacement' : 'JS raté';
+      const hint = outcome === null ? (spec.save ? 'Pas de Saving Throw trouvé' : '') : outcome ? 'Saving Throw réussi — pas de déplacement' : 'Saving Throw raté';
       return { value: t.id, label: t.name, img: t.texture.src, hint, checked: outcome !== true };
     });
     const ids = await choose(`${activity.name} — déplacement`, options, { multiple: true, prompt: 'Créatures déplacées :' });

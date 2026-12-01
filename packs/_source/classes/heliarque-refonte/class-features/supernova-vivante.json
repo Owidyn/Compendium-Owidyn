@@ -1,0 +1,205 @@
+{
+  "_id": "DffWGOZHLGmA4qCL",
+  "name": "Supernova vivante",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-supernova.svg",
+  "folder": "EEwMeKId7BmCvS8P",
+  "sort": 20000,
+  "system": {
+    "description": {
+      "value": "<p>Votre corps ne contient plus un noyau stellaire. <strong>Votre corps est le noyau stellaire.</strong></p><h5>Fusion parfaite</h5><p>Lorsque vous effectuez votre Initiative Roll, vous récupérez un nombre d'Orbitals dépensés égal à votre <strong>Proficiency Bonus</strong>. De plus :</p><ul><li>le premier Orbital que vous devriez dépenser pendant chacun de vos tours n'est pas dépensé ;</li><li>une fois à chacun de vos tours, lorsque vous lancez un ou plusieurs Dés de Fusion, vous pouvez considérer l'un de ces dés comme ayant obtenu sa valeur maximale.</li></ul><h5>SUPERNOVA</h5><p>Une fois par Long Rest, vous pouvez libérer la totalité de la puissance destructrice de votre noyau. Vous pouvez déclencher SUPERNOVA par une Magic Action, ou sans Action lorsque vous devriez être réduit à 0 Hit Points. Lorsque vous devriez tomber à 0 Hit Points, vous devez choisir entre <strong>Réallumage du noyau</strong> et <strong>SUPERNOVA</strong> : vous ne pouvez pas déclencher les deux en réponse au même événement.</p><p>Chaque créature de votre choix située dans un rayon de <strong>30 ft</strong> doit effectuer un Dexterity Saving Throw contre votre DD de Fusion. En cas d'échec, elle subit <strong>5d12 Fire damage + 5d12 Radiant damage</strong> et est repoussée jusqu'à <strong>30 ft directement à l'opposé de vous</strong>. En cas de réussite, elle subit la moitié des dégâts et n'est pas repoussée.</p><p>Immédiatement après l'explosion :</p><ul><li>vous récupérez tous vos Orbitals dépensés ;</li><li>vous pouvez voler jusqu'à la moitié de votre Speed sans provoquer d'Opportunity Attacks.</li></ul><p>De plus, tous vos Orbitals actuellement engagés deviennent temporairement libres <strong>sans mettre fin aux effets qu'ils maintiennent</strong> jusqu'à la fin de votre prochain tour. Avant la fin de ce tour, vous pouvez réengager les Orbitals nécessaires à ces effets sans Action. Les effets auxquels vous ne réattribuez pas suffisamment d'Orbitals prennent alors fin.</p><p>Si SUPERNOVA a été déclenchée parce que vous deviez tomber à 0 Hit Points, vous ne tombez pas à 0 et vos Hit Points deviennent égaux à <strong>la moitié de votre Hit Point Maximum</strong>.</p><p>Jusqu'à la fin de votre prochain tour, votre corps brûle comme une étoile découverte. Votre Bright Light s'étend sur <strong>60 ft</strong>, puis une Dim Light s'étend sur 60 ft supplémentaires.</p><section class=\"secret\" id=\"secret-26L3nSu5NqxIgmBF\"><p><strong>Note Foundry</strong></p><p>La récupération à l'Initiative est réglée sur le compteur des Orbitals. SUPERNOVA rend tous les Orbitals au compteur, y compris les engagés : réengagez-les avec Maintenir les engagements avant la fin de votre prochain tour. Le premier Orbital gratuit et le dé maximal se gèrent à la main.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-supernova-vivante",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 20",
+    "prerequisites": {
+      "level": 20,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "activities": {
+      "3Y45jwiGjfHnATBx": {
+        "_id": "3Y45jwiGjfHnATBx",
+        "type": "save",
+        "name": "SUPERNOVA",
+        "img": "",
+        "sort": 100000,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "Magic Action, ou sans Action lorsque vous devriez tomber à 0 Hit Points",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            },
+            {
+              "type": "itemUses",
+              "value": "-99",
+              "target": "feat:refonte-orbitals",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "",
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "radius",
+            "size": "30",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "enemy",
+            "choice": true,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "cha",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "fire"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "5d12"
+              },
+              "scaling": {
+                "mode": "",
+                "number": 1,
+                "formula": ""
+              }
+            },
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "radiant"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "5d12"
+              },
+              "scaling": {
+                "mode": "",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-supernova-vivante"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

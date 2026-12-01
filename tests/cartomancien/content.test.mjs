@@ -44,7 +44,8 @@ for (const name of ["system.rolls.ability.check.bonus", "system.rolls.ability.sa
 }
 assert.equal(byName("la-ou-tombent-les-cartes").effects[0].duration.value, 86400);
 assert.equal(byName("miser-sa-vie").system.uses.max, "floor(@classes.cartomancien.levels / 2)");
-assert.equal(byName("miser-sa-vie").system.uses.recovery.length, 0, "Tokens must not gain invented rest recovery");
+// Revision 2 of the brew (reference/REVISIONS.md): every spent token comes back on a Long Rest, and only then.
+assert.equal(JSON.stringify(byName("miser-sa-vie").system.uses.recovery), JSON.stringify([{ period: "lr", type: "recoverAll" }]), "Tokens recover on a Long Rest");
 for (const name of ["coup-d-eclat", "contre-toute-attente", "parieur-du-destin", "hit-the-jackpot"]) {
   const item = byName(name);
   assert.equal(item.system.uses.max, "1", name);

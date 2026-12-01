@@ -1,21 +1,244 @@
-.cartomancien-manager { min-width: 720px; }
-.cartomancien-manager-body { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
-.cartomancien-summary { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--color-border-light-primary); padding-bottom: 8px; }
-.cartomancien-warning { padding: 8px 10px; border: 1px solid var(--color-border-highlight); border-radius: 5px; }
-.cartomancien-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.cartomancien-actions button { flex: 1 1 180px; }
-.cartomancien-columns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; min-width: 0; }
-.cartomancien-column { min-width: 0; border: 1px solid var(--color-border-light-primary); border-radius: 6px; padding: 8px; }
-.cartomancien-column h3 { margin: 0 0 8px; display: flex; justify-content: space-between; gap: 8px; }
-.cartomancien-column h3 span { font-size: 0.8em; font-weight: 400; opacity: 0.8; }
-.cartomancien-list { display: flex; flex-direction: column; gap: 6px; max-height: 430px; overflow-y: auto; }
-.cartomancien-card { display: flex; align-items: center; gap: 8px; border: 1px solid var(--color-border-light-primary); border-radius: 5px; padding: 7px; }
-.cartomancien-card.drawn { opacity: 0.55; }
-.cartomancien-card-main { flex: 1; min-width: 0; }
-.cartomancien-card-main strong, .cartomancien-card-main small, .cartomancien-spell { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cartomancien-card-main small { opacity: 0.75; }
-.cartomancien-spell { margin-top: 3px; font-style: italic; }
-.cartomancien-card button { flex: 0 0 auto; }
-.cartomancien-empty, .cartomancien-note { opacity: 0.75; font-style: italic; }
-.cartomancien-note { border-top: 1px solid var(--color-border-light-primary); padding-top: 8px; }
-@media (max-width: 900px) { .cartomancien-columns { grid-template-columns: 1fr; } .cartomancien-manager { min-width: 520px; } }
+/* Cartomancien — deck manager and dialogs: a tarot table, gold-framed cards, one colour per spell level. */
+
+.cartomancien-manager,
+.cartomancien-dialog {
+  --ct-felt: #1d1829;
+  --ct-felt-light: #2c2340;
+  --ct-gold: #d8bd67;
+  --ct-gold-dark: #9c8137;
+  --ct-ivory: #f1e9d2;
+  --ct-ink: #191421;
+  --ct-muted: #b9aecb;
+  --ct-accent: var(--ct-gold);
+  --ct-serif: "Modesto Condensed", "Palatino Linotype", "Book Antiqua", serif;
+}
+
+/* Spell level colours */
+.cartomancien-manager [data-level="1"] { --ct-accent: #a9bfd6; }
+.cartomancien-manager [data-level="2"] { --ct-accent: #7fd0c6; }
+.cartomancien-manager [data-level="3"] { --ct-accent: #95d68b; }
+.cartomancien-manager [data-level="4"] { --ct-accent: #e3c76a; }
+.cartomancien-manager [data-level="5"] { --ct-accent: #eea063; }
+.cartomancien-manager [data-level="6"] { --ct-accent: #e57b8a; }
+.cartomancien-manager [data-level="7"] { --ct-accent: #c08bea; }
+.cartomancien-manager [data-level="8"] { --ct-accent: #8f9cf6; }
+.cartomancien-manager [data-level="9"] { --ct-accent: #fff1b8; }
+
+/* -------------------------------------------- */
+/*  Window                                      */
+/* -------------------------------------------- */
+
+.cartomancien-manager { min-width: 760px; }
+.cartomancien-manager .window-header,
+.cartomancien-dialog .window-header {
+  background: linear-gradient(90deg, #2c2340, #3b2d55 55%, #2c2340);
+  color: var(--ct-ivory);
+  border-bottom: 1px solid var(--ct-gold-dark);
+}
+.cartomancien-manager .window-content {
+  padding: 0;
+  color: var(--ct-ivory);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(216, 189, 103, 0.12), transparent 60%),
+    radial-gradient(ellipse at 50% 120%, #2a2140, var(--ct-felt) 70%);
+}
+.cartomancien-manager-body { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 12px; }
+.cartomancien-manager h2,
+.cartomancien-manager h3 { border: none; color: var(--ct-ivory); font-family: var(--ct-serif); margin: 0; }
+.cartomancien-manager h3 { font-size: 1.25rem; letter-spacing: 0.02em; display: flex; align-items: baseline; gap: 8px; }
+.cartomancien-manager h3 i { color: var(--ct-gold); font-size: 0.9em; }
+.cartomancien-manager h3 span { font-family: var(--font-body, sans-serif); font-size: 0.75rem; color: var(--ct-muted); }
+
+/* Buttons */
+.cartomancien-manager button,
+.cartomancien-dialog .form-footer button {
+  background: linear-gradient(180deg, #3d3157, #2a2140);
+  border: 1px solid var(--ct-gold-dark);
+  color: var(--ct-ivory);
+  border-radius: 6px;
+  min-height: 30px;
+  line-height: 1;
+}
+.cartomancien-manager button:hover:not(:disabled),
+.cartomancien-dialog .form-footer button:hover {
+  border-color: var(--ct-gold);
+  box-shadow: 0 0 8px rgba(216, 189, 103, 0.45);
+  color: #fff;
+}
+.cartomancien-manager button:disabled { opacity: 0.4; }
+.cartomancien-manager button i { color: var(--ct-gold); }
+
+/* -------------------------------------------- */
+/*  Header                                      */
+/* -------------------------------------------- */
+
+.ct-header { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(216, 189, 103, 0.3); }
+.ct-emblem { width: 54px; height: 54px; border: none; border-radius: 12px; box-shadow: 0 0 0 1px var(--ct-gold-dark), 0 4px 14px rgba(0, 0, 0, 0.5); }
+.ct-title { flex: 1; min-width: 0; }
+.ct-title h2 { font-size: 1.9rem; line-height: 1; }
+.ct-title span { color: var(--ct-muted); font-size: 0.85rem; }
+.ct-stats { display: flex; gap: 8px; margin: 0; }
+.ct-stats div {
+  min-width: 72px; padding: 6px 10px; text-align: center; border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(216, 189, 103, 0.35);
+}
+.ct-stats dt { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ct-muted); }
+.ct-stats dd { margin: 0; font-family: var(--ct-serif); font-size: 1.5rem; line-height: 1.1; color: var(--ct-gold); }
+.ct-stats dd small { font-size: 0.9rem; color: var(--ct-muted); }
+
+.ct-banner {
+  display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px;
+  background: rgba(143, 156, 246, 0.12); border: 1px solid rgba(143, 156, 246, 0.45);
+}
+.ct-banner i { color: #a9b4ff; }
+.ct-banner button { margin-left: auto; flex: 0 0 auto; padding: 0 10px; }
+.ct-banner--gold { background: rgba(216, 189, 103, 0.14); border-color: var(--ct-gold); }
+.ct-banner--gold i { color: var(--ct-gold); }
+
+.ct-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ct-actions button { flex: 1 1 140px; padding: 0 10px; }
+.ct-actions .ct-quiet { flex: 0 0 auto; background: transparent; border-color: rgba(216, 189, 103, 0.35); color: var(--ct-muted); }
+
+/* -------------------------------------------- */
+/*  Hand: full tarot cards                      */
+/* -------------------------------------------- */
+
+.ct-table {
+  padding: 10px 12px 14px; border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(80, 60, 120, 0.35), rgba(0, 0, 0, 0.15) 75%);
+  border: 1px solid rgba(216, 189, 103, 0.22);
+}
+.ct-hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding-top: 10px; min-height: 250px; }
+
+.ct-card { width: 136px; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: transform 0.18s ease; }
+.ct-card:nth-child(odd) { transform: rotate(-1.5deg); }
+.ct-card:nth-child(even) { transform: rotate(1.5deg); }
+.ct-card:hover { transform: translateY(-8px) rotate(0deg); }
+
+.ct-face {
+  position: relative; width: 136px; height: 210px; border-radius: 12px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 12px 8px 10px;
+  background:
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--ct-accent) 28%, transparent), transparent 55%),
+    linear-gradient(165deg, #3a2f55, #1d1729 70%);
+  border: 2px solid var(--ct-gold);
+  box-shadow: inset 0 0 0 4px var(--ct-ink), inset 0 0 0 5px color-mix(in srgb, var(--ct-accent) 70%, transparent), 0 8px 18px rgba(0, 0, 0, 0.55);
+}
+.ct-card:hover .ct-face { box-shadow: inset 0 0 0 4px var(--ct-ink), inset 0 0 0 5px var(--ct-accent), 0 0 20px color-mix(in srgb, var(--ct-accent) 55%, transparent); }
+.ct-roman { font-family: var(--ct-serif); font-size: 1.35rem; color: var(--ct-gold); letter-spacing: 0.08em; }
+.ct-sigil { font-size: 2.9rem; color: var(--ct-accent); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--ct-accent) 65%, transparent)); }
+.ct-name { font-family: var(--ct-serif); font-size: 1.15rem; line-height: 1.05; text-align: center; color: var(--ct-ivory); }
+.ct-level {
+  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 2px 8px; border-radius: 999px;
+  color: var(--ct-ink); background: var(--ct-accent);
+}
+.ct-ribbon {
+  position: absolute; top: 14px; right: -26px; transform: rotate(40deg); width: 100px; text-align: center;
+  font-size: 0.65rem; font-weight: bold; text-transform: uppercase; background: var(--ct-gold); color: var(--ct-ink);
+}
+.ct-spell {
+  margin: 0; width: 100%; min-height: 2.4em; text-align: center; font-size: 0.8rem; font-style: italic; color: var(--ct-muted);
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.ct-card button { width: 100%; }
+
+.ct-card--mystery .ct-face {
+  --ct-accent: #ffe48a;
+  background:
+    conic-gradient(from 0deg at 50% 45%, rgba(255, 120, 160, 0.25), rgba(120, 200, 255, 0.25), rgba(255, 230, 120, 0.3), rgba(255, 120, 160, 0.25)),
+    linear-gradient(165deg, #4a3560, #1d1729 75%);
+}
+
+.ct-slot {
+  width: 136px; height: 210px; border-radius: 12px; border: 2px dashed rgba(216, 189, 103, 0.3);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  color: rgba(216, 189, 103, 0.45); font-size: 0.8rem;
+}
+.ct-slot i { font-size: 1.6rem; }
+
+/* -------------------------------------------- */
+/*  Deck and discard                            */
+/* -------------------------------------------- */
+
+.ct-lower { display: grid; grid-template-columns: 1fr 190px; gap: 12px; min-width: 0; }
+.ct-deck, .ct-discard {
+  min-width: 0; padding: 10px 12px; border-radius: 12px;
+  background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(216, 189, 103, 0.18);
+}
+.ct-deck-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px;
+  margin-top: 8px; max-height: 300px; overflow-y: auto; padding-right: 4px;
+}
+.ct-mini {
+  display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 8px; min-width: 0;
+  background: linear-gradient(90deg, rgba(58, 47, 85, 0.7), rgba(29, 23, 41, 0.7));
+  border: 1px solid color-mix(in srgb, var(--ct-accent) 45%, transparent);
+}
+.ct-mini-face {
+  position: relative; flex: 0 0 38px; height: 58px; border-radius: 5px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  background: linear-gradient(165deg, #3a2f55, #1d1729); border: 1px solid var(--ct-gold-dark);
+}
+.ct-mini-face .ct-roman { font-size: 0.75rem; }
+.ct-mini-face i { color: var(--ct-accent); font-size: 1rem; }
+.ct-mini-level {
+  position: absolute; bottom: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.65rem; font-weight: bold; color: var(--ct-ink); background: var(--ct-accent);
+}
+.ct-mini-text { flex: 1; min-width: 0; }
+.ct-mini-text strong, .ct-mini-text small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct-mini-text strong { font-family: var(--ct-serif); font-size: 1rem; font-weight: normal; }
+.ct-mini-text small { color: var(--ct-muted); font-style: italic; }
+.ct-mini button { flex: 0 0 28px; width: 28px; min-height: 28px; padding: 0; }
+.ct-mini.is-drawn { opacity: 0.45; filter: saturate(0.4); }
+.ct-mini.is-drawn .ct-mini-text strong::after { content: " · tirée"; font-family: var(--font-body, sans-serif); font-size: 0.7rem; color: var(--ct-muted); }
+
+.ct-discard { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ct-discard h3 { align-self: flex-start; }
+.ct-pile { position: relative; width: 104px; height: 156px; margin-top: 6px; }
+.ct-back {
+  position: absolute; inset: 0; border-radius: 10px; border: 2px solid var(--ct-gold-dark);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(216, 189, 103, 0.55) 0 10%, transparent 11%),
+    radial-gradient(circle at 50% 50%, transparent 0 22%, rgba(216, 189, 103, 0.35) 23% 25%, transparent 26%),
+    repeating-linear-gradient(45deg, #2b233b 0 7px, #231c31 7px 14px);
+  box-shadow: inset 0 0 0 5px #1d1729, inset 0 0 0 6px rgba(241, 233, 210, 0.5), 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+.ct-back:nth-child(1) { transform: rotate(-6deg) translate(-4px, 2px); }
+.ct-back:nth-child(2) { transform: rotate(3deg) translate(3px, -1px); }
+.ct-back:nth-child(3) { transform: rotate(-1deg); }
+.ct-back.is-empty { background: transparent; border-style: dashed; box-shadow: none; opacity: 0.4; transform: none; }
+.ct-pile-count { margin: 0; text-align: center; font-size: 0.8rem; color: var(--ct-muted); }
+.ct-pile-count strong { color: var(--ct-gold); font-size: 1rem; }
+
+.ct-empty { color: var(--ct-muted); font-style: italic; }
+.ct-note { padding-top: 8px; border-top: 1px solid rgba(216, 189, 103, 0.2); font-size: 0.78rem; color: var(--ct-muted); font-style: italic; }
+
+@media (max-width: 900px) {
+  .ct-lower { grid-template-columns: 1fr; }
+  .ct-stats div { min-width: 58px; }
+}
+
+/* -------------------------------------------- */
+/*  Dialogs                                     */
+/* -------------------------------------------- */
+
+.cartomancien-dialog .window-content p:first-child { margin-top: 0; }
+.cartomancien-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; max-height: 50vh; overflow-y: auto; margin: 6px 0; }
+.cartomancien-dialog .cartomancien-pick {
+  position: relative; display: flex; align-items: center; gap: 8px; margin: 0; padding: 7px 10px; border-radius: 8px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--ct-gold) 45%, transparent);
+  background: color-mix(in srgb, var(--ct-felt-light) 14%, transparent);
+}
+.cartomancien-picks .cartomancien-pick { margin: 0; }
+.cartomancien-pick input { position: absolute; opacity: 0; pointer-events: none; }
+.cartomancien-pick i { width: 1.2em; text-align: center; color: var(--ct-gold-dark); }
+.cartomancien-pick:hover { border-color: var(--ct-gold); }
+.cartomancien-pick:has(input:checked) {
+  border-color: var(--ct-gold); background: color-mix(in srgb, var(--ct-gold) 22%, transparent);
+  box-shadow: 0 0 0 1px var(--ct-gold), 0 0 10px rgba(216, 189, 103, 0.35);
+}
+.cartomancien-pick:has(input:checked) i { color: var(--ct-gold); }
+.cartomancien-pick:has(input:checked)::after { content: "✓"; margin-left: auto; font-weight: bold; color: var(--ct-gold-dark); }
+.cartomancien-pick:has(input:focus-visible) { outline: 2px solid var(--ct-gold); outline-offset: 1px; }
+.cartomancien-option { display: flex; align-items: center; gap: 6px; margin-top: 8px; }

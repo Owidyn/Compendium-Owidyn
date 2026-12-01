@@ -42,6 +42,9 @@ function checkBonuses(actor, pot) {
 }
 const masteryLabel = count => count >= MASTERY.successes ? `recette maîtrisée +${MASTERY.bonus}` : `maîtrise ${count}/${MASTERY.successes}`;
 const escape = value => foundry.utils.escapeHTML(String(value ?? ''));
+/** A chat card of the kitchen; the verdict of a dish colours its edge. */
+const chatCard = (html, verdict = '') => `<div class="owidyn-cuisine-chat"${verdict ? ` data-verdict="${verdict}"` : ''}>`
+  + '<header class="owidyn-cuisine-chat-title"><i class="fa-solid fa-utensils"></i>Cuisine</header>' + html + '</div>';
 
 /* -------------------------------------------- */
 /*  Catalogue                                   */
@@ -144,7 +147,7 @@ class CuisineApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const usesLeft = feat?.system.uses?.max ? feat.system.uses.value : null;
     const starters = recipes.filter(r => r.depart).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
     const describe = r => ({
-      identifier: r.identifier, name: r.name, img: r.img, effet: r.effet, dc: r.dc, tier: TIERS[r.tier], region: r.region,
+      identifier: r.identifier, name: r.name, img: r.img, effet: r.effet, dc: r.dc, tier: TIERS[r.tier], tierKey: r.tier, region: r.region,
       type: r.type === 'stricte' ? 'Stricte' : 'Libre', ingredients: missingLabels(slotsOf(r)).join(', ')
     });
     return {
@@ -167,6 +170,7 @@ class CuisineApp extends HandlebarsApplicationMixin(ApplicationV2) {
       layout: layout(),
       pot: units.map((u, index) => ({ index, name: u.name, img: u.img })),
       slots: MAX_UNITS,
+      potSlots: Array.from({ length: Math.max(0, MAX_UNITS - units.length) }),
       missing: this.missing.join(', '),
       preview: { ...preview(pot, this.actor.system.attributes?.prof ?? 2), mastery: pot.known ? masteryLabel(bonuses.count) : '' },
       utensils: bonuses.utensils,
@@ -289,7 +293,7 @@ async function cook(actor, pot, { encas = false } = {}) {
   if (!units.length) return;
   const feat = featOf(actor, COOK);
   if (feat?.system.uses?.max && !(feat.system.uses.value > 0)) {
-    return ui.notifications.warn('Tu as déjà cuisiné depuis ton dernier repos (Cuisine de camp).');
+    return ui.notifications.warn('Vous avez déjà cuisiné depuis votre dernier repos (Cuisine de camp).');
   }
   const master = Boolean(featOf(actor, MASTER));
   const known = knownOf(actor);
@@ -341,10 +345,10 @@ async function cook(actor, pot, { encas = false } = {}) {
   const mastered = success && (pot$.kind === 'recette') && await addSuccess(actor, pot$.recipe.identifier);
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<p><strong>${escape(VERDICTS[verdict])}</strong> ${escape(actor.name)} cuisine <strong>${escape(data.name)}</strong> × ${count}`
+    content: chatCard(`<p><strong class="owidyn-cuisine-verdict">${escape(VERDICTS[verdict])}</strong> ${escape(actor.name)} cuisine <strong>${escape(data.name)}</strong> × ${count}`
       + `${((potency !== null) && (verdict !== 'rate')) ? ` (${potencyLabel(potency, spent)})` : ''}.</p>`
       + (discovered ? `<p><em>Nouvelle recette : ${escape(discovered.name)} !</em></p>` : '')
-      + (mastered ? `<p><em>Recette maîtrisée : +${MASTERY.bonus} à ses tests de cuisine.</em></p>` : '')
+      + (mastered ? `<p><em>Recette maîtrisée : +${MASTERY.bonus} à ses tests de cuisine.</em></p>` : ''), verdict)
   });
 }
 
@@ -353,8 +357,9 @@ async function askDice(name, potency, most, base) {
   const options = Array.from({ length: most }, (_, i) => most - i)
     .map(dice => `<option value="${dice}">${dice} dé${dice > 1 ? 's' : ''} et ${base + potency - dice} portions</option>`).join('');
   const dice = await DialogV2.wait({
-    window: { title: `${name} — puissance ${potency}` },
-    content: '<p>Le premier point de puissance fait l’effet du plat. Chaque autre point lui donne un dé ou une portion de plus.</p>'
+    classes: ['owidyn-cuisine-dialog'],
+    window: { title: `${name} — puissance ${potency}`, icon: 'fa-solid fa-utensils' },
+    content: '<p>Le premier point de puissance fait l\'effet du plat. Chaque autre point lui donne un dé ou une portion de plus.</p>'
       + `<div class="form-group"><label>Répartition</label><div class="form-fields"><select name="des">${options}</select></div></div>`,
     rejectClose: false,
     buttons: [{ action: 'ok', label: 'Valider', icon: 'fa-solid fa-check', default: true, callback: (event, button) => Number(button.form.elements.des.value) }]
@@ -397,7 +402,7 @@ function dishData(source, { name, potency, spent, count, encas, master, cook: ac
     cuisinier: actor.name, defauts: flaws.map(f => f.n), dd: dc
   };
   delete flags.special;
-  // The flaws show as tastes in the name ("Poulet rôti à l’ail (trop salé)"); their penalties stay hidden until eaten
+  // The flaws show as tastes in the name ("Poulet rôti à l'ail (trop salé)"); their penalties stay hidden until eaten
   const tastes = flaws.map(f => f.label.charAt(0).toLowerCase() + f.label.slice(1)).join(', ');
   let dish = name ?? data.name;
   if (tastes) dish = dish.endsWith(')') ? `${dish.slice(0, -1)}, ${tastes})` : `${dish} (${tastes})`;
@@ -423,10 +428,10 @@ function dishData(source, { name, potency, spent, count, encas, master, cook: ac
 /** What a missed dish says of its flaws and of the save of whoever eats it. */
 function flawNote(tastes, count, dc) {
   if (!count) return '';
-  const save = `Qui en mange fait un jet de sauvegarde de Constitution DD ${dc}`;
+  const save = `Qui en mange fait un Saving Throw de Constitution DD ${dc}`;
   return count === 1
-    ? `<p><strong>Défaut</strong> : ${escape(tastes)}. ${save} : réussi, il profite quand même du plat ; réussi de 5 ou plus, il ne sent même pas le défaut ; raté, il n’en garde que le défaut.</p>`
-    : `<p><strong>Défauts</strong> : ${escape(tastes)}. Le plat a perdu son effet. ${save} : réussi, il ne subit qu’un des défauts ; réussi de 5 ou plus, aucun.</p>`;
+    ? `<p><strong>Défaut</strong> : ${escape(tastes)}. ${save} : réussi, il profite quand même du plat ; réussi de 5 ou plus, il ne sent même pas le défaut ; raté, il n'en garde que le défaut.</p>`
+    : `<p><strong>Défauts</strong> : ${escape(tastes)}. Le plat a perdu son effet. ${save} : réussi, il ne subit qu'un des défauts ; réussi de 5 ou plus, aucun.</p>`;
 }
 
 /** The taste flaws by number, from their item in the Items compendium. */
@@ -460,7 +465,8 @@ async function drawFlaws(count, master) {
     let pick = draws[0];
     if (draws.length > 1) {
       const choice = await DialogV2.wait({
-        window: { title: 'Risque maîtrisé' }, content: '<p>Le plat est raté : choisis son défaut.</p>', rejectClose: false,
+        classes: ['owidyn-cuisine-dialog'], window: { title: 'Risque maîtrisé', icon: 'fa-solid fa-utensils' },
+        content: '<p>Le plat est raté : choisissez son défaut.</p>', rejectClose: false,
         buttons: draws.map((n, i) => ({ action: String(n), label: label(n), default: i === 0 }))
       });
       pick = draws.includes(Number(choice)) ? Number(choice) : draws[0];
@@ -501,7 +507,7 @@ async function eat(actor, meal) {
   }
   if (plat.temphp) {
     const roll = await new Roll(formulaAt(plat.temphp, dice)).evaluate();
-    await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${meal.name} — PV temporaires` });
+    await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${meal.name} — Temporary Hit Points` });
     if (roll.total > (actor.system.attributes.hp.temp ?? 0)) await actor.update({ 'system.attributes.hp.temp': roll.total });
   }
   if (plat.elans) await giveElans(actor, elansAt(plat.elans, dice), meal.name);
@@ -514,7 +520,7 @@ async function recover(actor) {
     await effect.setFlag(MODULE_ID, `${FLAG}.repas.soin`, null);
     const hp = actor.system.attributes.hp;
     await actor.update({ 'system.attributes.hp.value': Math.min(hp.value + roll.total, hp.effectiveMax ?? hp.max) });
-    await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${effect.name} — PV récupérés à la fin du Short Rest` });
+    await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${effect.name} — Hit Points récupérés à la fin du Short Rest` });
   }
 }
 
@@ -546,8 +552,8 @@ async function applyStatus(actor, status, seconds, meal) {
 
 /** What the chat says of the save against a dish's flaws, by number of flaws and result. */
 const SAVE_TEXTS = {
-  1: { rate: 'n’en garde que le défaut', reussi: 'profite du plat malgré son défaut', parfait: 'ne sent même pas le défaut' },
-  2: { rate: 'subit les deux défauts', reussi: 'ne subit qu’un des défauts', parfait: 'ne sent aucun des défauts' }
+  1: { rate: 'n\'en garde que le défaut', reussi: 'profite du plat malgré son défaut', parfait: 'ne sent même pas le défaut' },
+  2: { rate: 'subit les deux défauts', reussi: 'ne subit qu\'un des défauts', parfait: 'ne sent aucun des défauts' }
 };
 
 /**
@@ -575,8 +581,8 @@ async function tasteFlaws(actor, meal, palais) {
   }
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<p>${escape(actor.name)} ${SAVE_TEXTS[defauts.length]?.[result] ?? 'mange le plat'}.</p>`
-      + kept.map(flaw => `<p><strong>${escape(flaw.name)}</strong></p>${flaw.description ?? ''}`).join('')
+    content: chatCard(`<p>${escape(actor.name)} ${SAVE_TEXTS[defauts.length]?.[result] ?? 'mange le plat'}.</p>`
+      + kept.map(flaw => `<p><strong>${escape(flaw.name)}</strong></p>${flaw.description ?? ''}`).join(''))
   });
   return bonus;
 }
@@ -611,12 +617,12 @@ async function giveElans(actor, { count, faces }, dishName) {
   await actor.createEmbeddedDocuments('Item', [{
     name: 'Élans', type: 'feat', img: 'icons/skills/melee/strike-sword-steel-yellow.webp',
     system: {
-      description: { value: `<p>Donnés par ${escape(dishName)}, jusqu’au prochain Long Rest. Quand tu touches avec une attaque, tu peux dépenser un Élan pour infliger 1d${faces} dégâts de plus, une fois par tour.</p>` },
+      description: { value: `<p>Donnés par ${escape(dishName)}, jusqu'au prochain Long Rest. Quand vous touchez avec une attaque, vous pouvez dépenser un Élan pour infliger 1d${faces} dégâts de plus, une fois par tour.</p>` },
       uses: { max: String(count), spent: 0, recovery: [] },
       activities: {
         [activity]: {
           _id: activity, type: 'damage', name: 'Élan',
-          activation: { type: 'special', value: null, override: false, condition: 'Quand tu touches avec une attaque, une fois par tour' },
+          activation: { type: 'special', value: null, override: false, condition: 'Quand vous touchez avec une attaque, une fois par tour' },
           consumption: { targets: [{ type: 'itemUses', value: '1', target: '' }], scaling: { allowed: false }, spellSlot: false },
           range: { units: 'self' }, target: { affects: { type: 'self' } },
           damage: { critical: { allow: true }, parts: [{ number: 1, denomination: faces, types: [] }] }

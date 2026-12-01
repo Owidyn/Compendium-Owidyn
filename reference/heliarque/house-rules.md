@@ -24,5 +24,5 @@ Chaque point de Formes simultanées est un **Orbital** persistant (un acteur par
 
 ## Précisions
 
-- Satellite et Bastion sont connus au niveau 1 ; Halo et Ancre gravitationnelle au niveau 2 (le tableau de classe fait foi contre le texte de « Formes orbitales »).
+- Satellite et Bastion sont connus au niveau 1 ; Halo et Ancre gravitationnelle au niveau 2, comme dans le tableau de classe.
 - La moitié du bonus de maîtrise dans la CA des Formes est arrondie à l'inférieur.

@@ -1,0 +1,231 @@
+{
+  "_id": "BOEKzF91dCEbL9dv",
+  "name": "Arsenal orbital",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-lancer.svg",
+  "folder": "EEwMeKId7BmCvS8P",
+  "sort": 7000,
+  "system": {
+    "description": {
+      "value": "<p>Vous êtes désormais capable d'accélérer brutalement un Orbital jusqu'à en faire un projectile de matière stellaire.</p><h5>Lancer orbital</h5><p>Par une <strong>Action</strong>, choisissez un Orbital libre et dépensez-le. Choisissez ensuite une créature située à <strong>60 ft ou moins de l'espace qu'occupait cet Orbital</strong>. Effectuez un Ranged Attack Roll en utilisant votre Modificateur d'attaque de Fusion.</p><p>En cas de réussite, la cible subit <strong>3 Dés de Fusion + votre modificateur de Charisma en Force damage</strong>. Choisissez ensuite l'un des effets suivants.</p><p><strong>Vecteur.</strong> Déplacez la cible jusqu'à <strong>10 ft directement vers l'espace d'origine de l'Orbital ou directement à l'opposé de celui-ci</strong>.</p><p><strong>Compression.</strong> La Speed de la cible est réduite de <strong>10 ft</strong> jusqu'au début de votre prochain tour.</p><p><strong>Surcharge.</strong> Pour chaque Orbital supplémentaire dépensé, choisissez l'une des améliorations suivantes :</p><ul><li>ajoutez <strong>1 Dé de Fusion</strong> aux dégâts ;</li><li>augmentez le déplacement de Vecteur de <strong>5 ft</strong> ;</li><li>augmentez la réduction de Speed de Compression de <strong>5 ft</strong>.</li></ul><p>Vous pouvez choisir une amélioration différente pour chaque Orbital supplémentaire. La Speed d'une créature ne peut pas être réduite en dessous de 0 ft par Compression.</p><section class=\"secret\" id=\"secret-QVdALLQbMuC2xxbf\"><p><strong>Note Foundry</strong></p><p>Chaque Orbital de Surcharge ajoute un Dé de Fusion aux dégâts du jet. Si vous choisissez plutôt d'allonger Vecteur ou Compression, retirez ces dés du jet. L'effet Compression se trouve sur la carte du chat ; Vecteur se joue en déplaçant le pion.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-arsenal-orbital",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 7",
+    "prerequisites": {
+      "level": 7,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "TYXGDJMWS5LB8Nh7": {
+        "_id": "TYXGDJMWS5LB8Nh7",
+        "type": "attack",
+        "name": "Lancer orbital",
+        "img": "modules/compendium-owidyn/assets/heliarque/refonte-lancer.svg",
+        "sort": 100000,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:refonte-orbitals",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": true,
+            "max": "@scale.heliarque-refonte.surcharge"
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "ZwdgjYvhkzcQy0Hd",
+            "onSave": false
+          }
+        ],
+        "range": {
+          "value": "60",
+          "units": "ft",
+          "special": "Depuis l'espace de l'Orbital lancé",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "attack": {
+          "ability": "cha",
+          "bonus": "",
+          "critical": {
+            "threshold": null
+          },
+          "flat": false,
+          "type": {
+            "value": "ranged",
+            "classification": "spell"
+          }
+        },
+        "damage": {
+          "critical": {
+            "bonus": ""
+          },
+          "includeBase": false,
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "force"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "3d@scale.heliarque-refonte.fusion.faces + @abilities.cha.mod"
+              },
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "ZwdgjYvhkzcQy0Hd",
+      "name": "Compression",
+      "img": "modules/compendium-owidyn/assets/heliarque/refonte-lancer.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.movement.walk",
+            "value": "-10",
+            "type": "add",
+            "phase": "initial",
+            "priority": null
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": 1,
+        "units": "rounds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "<p>La Speed de la cible est réduite de 10 ft (5 ft de plus par Orbital de Surcharge choisi pour cet effet), jusqu'au début du prochain tour de l'Héliarque.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "compendium-owidyn": {
+          "heliarque": {
+            "key": "refonte-arsenal:compression"
+          }
+        }
+      },
+      "start": null,
+      "showIcon": 1
+    }
+  ],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-arsenal-orbital"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

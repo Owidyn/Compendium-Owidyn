@@ -90,8 +90,8 @@ test('the save against one flaw keeps the effect, a perfect one avoids the flaw;
 test('the bonuses of a dish roll one die per point of potency', () => {
   assert.equal(formulaAt('@puissanced6', 3), '3d6');
   assert.equal(formulaAt('2 * @puissance', 3), '2 * 3', 'the flat formulas of dishes cooked before still work');
-  assert.equal(textAt('Tu gagnes puissance × d8 PV temporaires et une réserve d’Élans de puissance × d6.', 2),
-    'Tu gagnes 2d8 PV temporaires et une réserve d’Élans de 2d6.');
+  assert.equal(textAt('Vous gagnez puissance × d8 Temporary Hit Points et une réserve d\'Élans de puissance × d6.', 2),
+    'Vous gagnez 2d8 Temporary Hit Points et une réserve d\'Élans de 2d6.');
   assert.deepEqual(elansAt('@puissanced8', 3), { count: 3, faces: 8 });
   assert.deepEqual(elansAt('2d8', 5), { count: 2, faces: 8 }, 'a fixed reserve ignores the potency');
   assert.deepEqual(elansAt('@puissance', 4), { count: 4, faces: 6 }, 'the Élans of dishes cooked before stay 1d6');

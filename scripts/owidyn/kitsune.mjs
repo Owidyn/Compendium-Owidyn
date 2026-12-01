@@ -1,8 +1,10 @@
 /**
  * Kitsune (species Kitsune, Air).
  * - Keotal, the language of the Kitsune, among the exotic languages (a world may already define it).
- * - Sorts kitsune: Command and Misty Step given by the species, and the Éclat cantrips of the tails. They carry the flag
- *   kitsuneSpell; an Éclat takes the Spellcasting Ability chosen for the species' spells.
+ * - Sorts kitsune: Command and Misty Step cast from the traits Contrôle and Aspect de l'Air (since 2.6; granted as
+ *   spells before), and the Éclat cantrips of the tails. Being cast from items, they share the spellbook's "Additional
+ *   Spells" section. They carry the flag kitsuneSpell and take the Spellcasting Ability chosen at the species' Sorts
+ *   kitsune grant.
  * - Forms: the Forme humaine and Forme véritable activities of Forme spirituelle switch the Forme humaine effect (and
  *   end the fox form); the fox form is dnd5e's transformation. The Odorat du renard effect of the Sens du renard
  *   (kitsuneFoxSmell) is off in human form only. The Griffes élémentaires can't attack in human form, and the fox form
@@ -40,14 +42,39 @@ Hooks.once('init', () => {
 /*  Kitsune spells                              */
 /* -------------------------------------------- */
 
+/**
+ * The Spellcasting Ability chosen for the kitsune spells: the one picked at the species' Sorts kitsune grant, or, for a
+ * character made before 2.6, the one of the Command and Misty Step that grant gave as spells.
+ */
+function kitsuneAbility(actor) {
+  for (const species of actor.itemTypes.race ?? []) {
+    for (const id of KITSUNE_GRANTS) {
+      const ability = species.advancement?.byId?.[id]?.value?.ability;
+      if (ability) return ability;
+    }
+  }
+  return actor.items.find(other => isKitsuneSpell(other) && other.system.ability && !other.getFlag('dnd5e', 'cachedFor'))
+    ?.system.ability ?? null;
+}
+
+/** The cast activity of an actor that a cached spell comes from (its `cachedFor` flag). */
+function castActivityOf(item) {
+  const cachedFor = item.getFlag('dnd5e', 'cachedFor');
+  if (!cachedFor) return null;
+  const [itemId, , activityId] = (foundry.utils.parseUuid(cachedFor, { relative: item.actor })?.embedded ?? []).slice(-3);
+  return item.actor.items.get(itemId)?.system.activities?.get(activityId) ?? null;
+}
+
 Hooks.on('preCreateItem', (item, data, options, userId) => {
   if ((item.type !== 'spell') || !item.actor || (userId !== game.user.id)) return;
   const [, advancementId] = String(item.getFlag('dnd5e', 'advancementOrigin') ?? '').split('.');
-  if (KITSUNE_GRANTS.has(advancementId)) item.updateSource({ [`flags.${MODULE_ID}.kitsuneSpell`]: true });
-  // An Éclat cast from its tail takes the ability chosen for Command and Misty Step
-  else if (flag(item, 'kitsuneSpell') && !item.system.ability) {
-    const granted = item.actor.items.find(other => isKitsuneSpell(other) && other.system.ability && !other.getFlag('dnd5e', 'cachedFor'));
-    if (granted) item.updateSource({ 'system.ability': granted.system.ability });
+  if (KITSUNE_GRANTS.has(advancementId)) return item.updateSource({ [`flags.${MODULE_ID}.kitsuneSpell`]: true });
+  // Command and Misty Step cast from Contrôle and Aspect de l'Air (since 2.6): their cast activity is flagged
+  if (castActivityOf(item)?.flags?.[MODULE_ID]?.kitsuneSpell) item.updateSource({ [`flags.${MODULE_ID}.kitsuneSpell`]: true });
+  // A kitsune spell cast from a trait (Éclat, Command, Misty Step) takes the ability chosen for the kitsune spells
+  if (flag(item, 'kitsuneSpell') && !item.system.ability) {
+    const ability = kitsuneAbility(item.actor);
+    if (ability) item.updateSource({ 'system.ability': ability });
   }
 });
 

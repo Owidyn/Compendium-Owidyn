@@ -373,7 +373,7 @@ async function derivation(summoner, message) {
   if (!form) return;
   const content = '<p>Dégâts effectivement prévenus (la Forme les subit, sans réduction) :</p><input type="number" name="amount" min="0" value="0" autofocus>';
   const amount = await foundry.applications.api.DialogV2.prompt({
-    window: { title: 'Dérivation structurelle' }, content, rejectClose: false,
+    classes: ['heliarque-window'], window: { title: 'Dérivation structurelle', icon: 'fa-solid fa-sun' }, content, rejectClose: false,
     ok: { label: 'Appliquer', callback: (event, button) => Number(button.form.elements.amount.value) || 0 }
   });
   if (amount > 0) await asGM('damageForm', { tokenUuid: form.uuid, amount });

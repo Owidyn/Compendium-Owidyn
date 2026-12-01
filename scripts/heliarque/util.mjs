@@ -3,13 +3,22 @@ import { PACKS } from '../owidyn/compendiums.mjs';
 
 export const MODULE_ID = 'compendium-owidyn';
 /** Version of the Héliarque content: characters' features and Orbitals are refreshed when it changes. */
-export const HELIARQUE_VERSION = '2.5.0';
+export const HELIARQUE_VERSION = '2.7.0';
 /** Compendium holding the class, its features and techniques (folder Héliarque); the Forms are in Creatures › Construct. */
 export const ITEM_PACK = `${MODULE_ID}.${PACKS.classes}`;
 /** Every Héliarque flag lives under flags.compendium-owidyn.heliarque. */
 export const flagsOf = doc => doc?.flags?.[MODULE_ID]?.heliarque ?? {};
 export const FORMS = Object.freeze({
   satellite: 'Satellite', bastion: 'Bastion', halo: 'Halo', ancre: 'Ancre gravitationnelle'
+});
+/** Badge and role of each Form, shown in the choice dialogs. */
+export const FORM_ICONS = Object.freeze({
+  satellite: `modules/${MODULE_ID}/assets/heliarque/satellite.svg`, bastion: `modules/${MODULE_ID}/assets/heliarque/bastion.svg`,
+  halo: `modules/${MODULE_ID}/assets/heliarque/halo.svg`, ancre: `modules/${MODULE_ID}/assets/heliarque/anchor.svg`
+});
+export const FORM_HINTS = Object.freeze({
+  satellite: 'Canon stellaire, Origine des Techniques', bastion: 'Rempart, Cover et Onde de pression',
+  halo: 'Porté par un allié, Impulsion coronaire', ancre: 'Champ gravitationnel et Traction'
 });
 /** Forms known at level 1; the others at level 2. */
 export const FORM_LEVEL = Object.freeze({ satellite: 1, bastion: 1, halo: 2, ancre: 2 });
@@ -123,16 +132,21 @@ const DialogV2 = () => foundry.applications.api.DialogV2;
 export async function choose(title, options, { prompt = '', multiple = false, max = Infinity } = {}) {
   if (!options.length) return multiple ? [] : null;
   const type = multiple ? 'checkbox' : 'radio';
+  // Up to six options with a picture are shown as tiles; longer lists stay a list.
+  const grid = options.length <= 6 && options.some(o => o.img);
   const rows = options.map((o, i) => `
     <label class="heliarque-choice">
       <input type="${type}" name="choice" value="${escape(o.value)}" ${(multiple ? o.checked : i === 0) ? 'checked' : ''}>
-      ${o.img ? `<img src="${escape(o.img)}" alt="">` : ''}
-      <span><strong>${escape(o.label)}</strong>${o.hint ? `<small>${escape(o.hint)}</small>` : ''}</span>
+      ${o.img ? `<img src="${escape(o.img)}" alt="">` : '<span class="heliarque-orb" aria-hidden="true"></span>'}
+      <span class="heliarque-choice-text"><strong>${escape(o.label)}</strong>${o.hint ? `<small>${escape(o.hint)}</small>` : ''}</span>
     </label>`).join('');
-  const content = `<div class="heliarque-dialog">${prompt ? `<p>${prompt}</p>` : ''}${rows}</div>`;
+  const limit = multiple && Number.isFinite(max) ? `<small class="heliarque-limit">${max} au maximum</small>` : '';
+  const content = `<div class="heliarque-dialog${grid ? ' is-grid' : ''}">${prompt ? `<p class="heliarque-prompt">${prompt}${limit}</p>` : limit}`
+    + `<div class="heliarque-choices">${rows}</div></div>`;
   const result = await DialogV2().wait({
+    classes: ['heliarque-window'],
     window: { title, icon: 'fa-solid fa-sun' },
-    position: { width: 420 },
+    position: { width: grid ? Math.min(560, 160 * Math.max(2, Math.ceil(options.length / (options.length > 4 ? 2 : 1))) + 48) : 420 },
     content,
     rejectClose: false,
     buttons: [
@@ -150,14 +164,17 @@ export async function choose(title, options, { prompt = '', multiple = false, ma
 }
 
 export async function confirm(title, content) {
-  return DialogV2().confirm({ window: { title, icon: 'fa-solid fa-sun' }, content: `<p>${content}</p>`, rejectClose: false });
+  return DialogV2().confirm({
+    classes: ['heliarque-window'], window: { title, icon: 'fa-solid fa-sun' },
+    content: `<p class="heliarque-prompt">${content}</p>`, rejectClose: false
+  });
 }
 
 /** Short whispered/public chat card from the module. */
 export async function card(actor, html, { whisper = null, flags = {} } = {}) {
   return ChatMessage.implementation.create({
     speaker: ChatMessage.implementation.getSpeaker({ actor }),
-    content: `<div class="heliarque-card">${html}</div>`,
+    content: `<div class="heliarque-card"><header class="heliarque-card-title"><span class="heliarque-orb"></span>Héliarque</header>${html}</div>`,
     whisper: whisper ?? undefined,
     flags: { [MODULE_ID]: { heliarque: flags } }
   });

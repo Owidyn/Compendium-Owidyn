@@ -1,0 +1,236 @@
+{
+  "_id": "MNHowXIb9j4pEqvG",
+  "name": "Guidage",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-imp-guidage.svg",
+  "folder": "eon1Kenl89dsELAQ",
+  "sort": 300,
+  "system": {
+    "description": {
+      "value": "<p><strong>Objet : Weapon</strong></p><p>Si l'arme possède la Thrown Property, elle revient immédiatement dans la main du porteur après l'attaque. Si elle ne possède pas cette propriété, elle peut être lancée avec une portée de <strong>20/60 ft</strong> et revient ensuite dans la main du porteur.</p><section class=\"secret\" id=\"secret-AhMDuVvsTqmkmeGq\"><p><strong>Note Foundry</strong></p><p>L'enchantement donne la Thrown Property et une portée d'au moins 20/60 ft.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-impregnation-guidage",
+    "type": {
+      "value": "class",
+      "subtype": "impregnation"
+    },
+    "requirements": "Héliarque (refonte) 2",
+    "prerequisites": {
+      "level": null,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "oK3VaAsfFkOc65Os": {
+        "_id": "oK3VaAsfFkOc65Os",
+        "type": "enchant",
+        "name": "Imprégner",
+        "img": "modules/compendium-owidyn/assets/heliarque/refonte-imp-guidage.svg",
+        "sort": 100000,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:refonte-orbitals",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "spec",
+          "special": "Tant que l'Orbital reste engagé",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "6MChcFRF4Ddv5HpR",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          }
+        ],
+        "range": {
+          "value": "",
+          "units": "touch",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "enchant": {
+          "identifier": ""
+        },
+        "restrictions": {
+          "allowMagical": true,
+          "categories": [],
+          "properties": [],
+          "type": "weapon"
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "6MChcFRF4Ddv5HpR",
+      "name": "Imprégnation : Guidage",
+      "img": "modules/compendium-owidyn/assets/heliarque/refonte-imp-guidage.svg",
+      "type": "enchantment",
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "value": "{} (Guidage)",
+            "type": "override",
+            "phase": "initial",
+            "priority": null
+          },
+          {
+            "key": "system.description.value",
+            "value": "{}<p><strong>Imprégnation stellaire : Guidage.</strong> Si l'arme possède la Thrown Property, elle revient immédiatement dans la main du porteur après l'attaque. Si elle ne possède pas cette propriété, elle peut être lancée avec une portée de <strong>20/60 ft</strong> et revient ensuite dans la main du porteur.</p>",
+            "type": "override",
+            "phase": "initial",
+            "priority": null
+          },
+          {
+            "key": "system.properties",
+            "value": "thr",
+            "type": "add",
+            "phase": "initial",
+            "priority": null
+          },
+          {
+            "key": "system.range.value",
+            "value": "20",
+            "type": "upgrade",
+            "phase": "initial",
+            "priority": null
+          },
+          {
+            "key": "system.range.long",
+            "value": "60",
+            "type": "upgrade",
+            "phase": "initial",
+            "priority": null
+          }
+        ]
+      },
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "compendium-owidyn": {
+          "heliarque": {
+            "key": "refonte-impregnation:guidage"
+          }
+        }
+      },
+      "start": null,
+      "showIcon": 1
+    }
+  ],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-impregnation-guidage"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

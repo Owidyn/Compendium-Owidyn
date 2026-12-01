@@ -35,16 +35,16 @@ export function nextJackpot(streak, result) {
 
 async function input(title, content, label = "Continuer") {
   return foundry.applications.api.DialogV2.input({
-    window: { title }, content, ok: { label }, rejectClose: false, modal: true
+    classes: ["cartomancien-dialog"], window: { title }, content, ok: { label }, rejectClose: false, modal: true
   });
 }
 
-async function chooseCards(title, cards, { count = 1, hint = "", label = card => card.name } = {}) {
+async function chooseCards(title, cards, { count = 1, hint = "", label = card => card.name, icon = () => "star" } = {}) {
   if (cards.length < count) return null;
-  const choices = cards.map(card => `<label style="display:block;margin:5px 0"><input type="${count === 1 ? "radio" : "checkbox"}" name="cards" value="${escape(card.id)}"> ${escape(label(card))}</label>`).join("");
+  const choices = `<div class="cartomancien-picks">${cards.map(card => `<label class="cartomancien-pick"><input type="${count === 1 ? "radio" : "checkbox"}" name="cards" value="${escape(card.id)}"><i class="fa-solid fa-${escape(icon(card))}"></i><span>${escape(label(card))}</span></label>`).join("")}</div>`;
   while (true) {
     const result = await foundry.applications.api.DialogV2.wait({
-      window: { title }, content: `${hint}<p>Choisissez exactement ${count} carte(s).</p>${choices}`,
+      classes: ["cartomancien-dialog"], window: { title }, content: `${hint}<p>Choisissez exactement ${count} carte(s).</p>${choices}`,
       buttons: [
         { action: "choose", label: "Choisir", default: true, callback: (event, button) => [...button.form.querySelectorAll('input[name="cards"]:checked')].map(element => element.value) },
         { action: "cancel", label: "Annuler", callback: () => null }
@@ -101,6 +101,7 @@ export function registerFeatureAutomation(api) {
     const def = api.getCardDef(api.getArcanaIndex(card));
     return def ? `${def.roman} — ${def.name}` : card.name;
   };
+  const cardIcon = card => api.getCardDef(api.getArcanaIndex(card))?.icon ?? "star";
 
   function warn(text) { ui.notifications.warn(text); return null; }
 
@@ -167,7 +168,7 @@ export function registerFeatureAutomation(api) {
     if (kind === "fold") {
       if (Number(item.system.uses.spent ?? 0) <= 0) return warn("Vos jetons sont déjà au maximum.");
       if (!hand.cards.size) return warn("Votre main est vide.");
-      const ids = await chooseCards("Se coucher", [...hand.cards], { label: cardLabel });
+      const ids = await chooseCards("Se coucher", [...hand.cards], { label: cardLabel, icon: cardIcon });
       if (!ids) return null;
       return { execute: async () => {
         await hand.cards.get(ids[0]).pass(discard, { chatNotification: false, updateData: { face: 0 } });
@@ -188,13 +189,13 @@ export function registerFeatureAutomation(api) {
     if (kind === "destiny") {
       const available = topCards(deck);
       if (!available.length) return warn("Votre deck est vide.");
-      const ids = await chooseCards("Parieur du destin", available, { label: cardLabel, hint: "<p>Cette carte remplace une pioche autorisée.</p>" });
+      const ids = await chooseCards("Parieur du destin", available, { label: cardLabel, icon: cardIcon, hint: "<p>Cette carte remplace une pioche autorisée.</p>" });
       if (!ids) return null;
       return { execute: () => deck.cards.get(ids[0]).pass(hand, { chatNotification: false, updateData: { face: 0 } }) };
     }
     if (kind === "eclat") {
       const hp = actor.system.attributes.hp;
-      if (Number(hp.value) >= Number(hp.max) / 2) return warn("Coup d'éclat nécessite moins de la moitié de vos points de vie maximum, après avoir subi des dégâts.");
+      if (Number(hp.value) >= Number(hp.max) / 2) return warn("Coup d'éclat nécessite moins de la moitié de votre maximum de Hit Points, après avoir subi des dégâts.");
       const available = topCards(deck);
       if (!available.length && !discard.cards.size) return warn("Le deck et la défausse sont vides.");
       const choice = await input("Coup d'éclat", "<p>Après avoir subi des dégâts, piochez une carte. Elle lancera son prochain sort au niveau 9 et conservera ce pouvoir jusqu'au prochain Long Rest.</p>", "Piocher");
@@ -237,7 +238,7 @@ export function registerFeatureAutomation(api) {
   async function finishRedraw(actor, stacks) {
     const { deck, hand } = stacks ?? await api.getStacks(actor);
     if (!flag(actor, "redrawPending")) return;
-    const ids = await chooseCards("Recomposer la main — Remettre trois cartes", [...hand.cards], { count: 3, label: cardLabel,
+    const ids = await chooseCards("Recomposer la main — Remettre trois cartes", [...hand.cards], { count: 3, label: cardLabel, icon: cardIcon,
       hint: "<p>Les cartes sont piochées et les jetons dépensés. Si vous fermez cette fenêtre, utilisez à nouveau cette activité pour terminer sans dépenser de jetons supplémentaires.</p>" });
     if (!ids) return;
     for (const id of ids) await hand.cards.get(id).recall({ chatNotification: false });
@@ -256,7 +257,7 @@ export function registerFeatureAutomation(api) {
       return cardLevel === level || boosted === level;
     });
     if (!cards.length) return warn(`Aucune carte en main ne peut lancer un sort au niveau ${level}.`);
-    const ids = await chooseCards("Doubler la mise", cards, { label: cardLabel,
+    const ids = await chooseCards("Doubler la mise", cards, { label: cardLabel, icon: cardIcon,
       hint: `<p>Après un échec à l'attaque ou une sauvegarde réussie contre <strong>${escape(previous.activity.item.name)}</strong> (niveau ${level}), défaussez une carte compatible pour refaire le jet.</p>` });
     if (!ids) return null;
     const activity = previous.activity;

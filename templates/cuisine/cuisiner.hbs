@@ -1,44 +1,58 @@
 <div class="owidyn-cuisine-body">
   {{#if starterMode}}
   <section class="owidyn-cuisine-starter">
-    <h3>Carnet de recettes</h3>
-    <p>Choisis trois recettes de base pour ton carnet ({{starterCount}}/3). Une recette libre accepte tout ingrédient de la famille demandée, une recette stricte demande des ingrédients précis.</p>
+    <header class="owidyn-cuisine-banner">
+      <span class="owidyn-cuisine-emblem"><i class="fa-solid fa-book-open"></i></span>
+      <div>
+        <h3>Carnet de recettes</h3>
+        <p>Choisissez trois recettes de base pour votre carnet. Une recette libre accepte tout ingrédient de la famille demandée, une recette stricte demande des ingrédients précis.</p>
+      </div>
+      <span class="owidyn-cuisine-tally{{#if starterReady}} ready{{/if}}">{{starterCount}}/3</span>
+    </header>
     {{#each starter}}
     <h4 class="owidyn-cuisine-family">{{label}}</h4>
     <div class="owidyn-cuisine-grid">
       {{#each recipes}}
-      <button type="button" class="owidyn-cuisine-card {{#if chosen}}chosen{{/if}}" data-action="toggleStarter" data-recipe="{{identifier}}">
+      <button type="button" class="owidyn-cuisine-card recipe {{#if chosen}}chosen{{/if}}" data-tier="{{tierKey}}" data-action="toggleStarter" data-recipe="{{identifier}}">
         <img src="{{img}}" alt="">
-        <span class="owidyn-cuisine-card-main"><strong>{{name}}</strong><small>{{ingredients}} · DD {{dc}}</small><small>{{effet}}</small></span>
+        <span class="owidyn-cuisine-card-main">
+          <strong>{{name}}</strong>
+          <small>{{ingredients}}</small>
+          <small class="owidyn-cuisine-effect">{{effet}}</small>
+        </span>
+        <span class="owidyn-cuisine-dc" data-tooltip="Difficulté du test de cuisine">DD {{dc}}</span>
       </button>
       {{/each}}
     </div>
     {{/each}}
-    <button type="button" data-action="confirmStarter" {{#unless starterReady}}disabled{{/unless}}><i class="fa-solid fa-book-open"></i> Valider mon carnet</button>
+    <footer class="owidyn-cuisine-actions">
+      <button type="button" class="owidyn-cuisine-primary" data-action="confirmStarter" {{#unless starterReady}}disabled{{/unless}}><i class="fa-solid fa-book-open"></i> Valider mon carnet</button>
+    </footer>
   </section>
   {{else}}
   <div class="owidyn-cuisine-columns">
     <section class="owidyn-cuisine-column">
-      <h3>Recettes connues <span>{{recipes.length}}</span></h3>
+      <h3><i class="fa-solid fa-book-open"></i> Recettes connues <span class="owidyn-cuisine-count">{{recipes.length}}</span></h3>
       <div class="owidyn-cuisine-list">
         {{#each recipes}}
-        <button type="button" class="owidyn-cuisine-card {{#if selected}}chosen{{/if}} {{#unless ready}}missing{{/unless}}" data-action="pickRecipe" data-recipe="{{identifier}}">
+        <button type="button" class="owidyn-cuisine-card recipe {{#if selected}}chosen{{/if}} {{#unless ready}}missing{{/unless}}" data-tier="{{tierKey}}" data-action="pickRecipe" data-recipe="{{identifier}}">
           <img src="{{img}}" alt="">
           <span class="owidyn-cuisine-card-main">
             <strong>{{name}}</strong>
-            <small>{{type}} · {{tier}}{{#if region}} · {{region}}{{/if}} · DD {{dc}}</small>
+            <small>{{type}} · {{tier}}{{#if region}} · {{region}}{{/if}}</small>
             <small>{{ingredients}}</small>
-            {{#if missing}}<small class="owidyn-cuisine-missing">Manque : {{missing}}</small>{{/if}}
+            {{#if missing}}<small class="owidyn-cuisine-missing"><i class="fa-solid fa-basket-shopping"></i> Manque : {{missing}}</small>{{/if}}
           </span>
+          <span class="owidyn-cuisine-dc" data-tooltip="Difficulté du test de cuisine">DD {{dc}}</span>
         </button>
         {{else}}
-        <p class="owidyn-cuisine-empty">Aucune recette : étudie un livre, ou expérimente.</p>
+        <p class="owidyn-cuisine-empty">Aucune recette : étudiez un livre, ou expérimentez.</p>
         {{/each}}
       </div>
     </section>
     <section class="owidyn-cuisine-column">
       <h3>
-        Ingrédients <span>{{stockCount}}</span>
+        <i class="fa-solid fa-basket-shopping"></i> Ingrédients <span class="owidyn-cuisine-count">{{stockCount}}</span>
         <span class="owidyn-cuisine-toggles">
           <button type="button" class="{{#if layout.colonnes}}active{{/if}}" data-action="toggleColumns" data-tooltip="Deux colonnes"><i class="fa-solid fa-table-columns"></i></button>
           <button type="button" class="{{#if layout.familles}}active{{/if}}" data-action="toggleFamilies" data-tooltip="Grouper par famille"><i class="fa-solid fa-layer-group"></i></button>
@@ -49,42 +63,47 @@
         {{#if label}}<h4 class="owidyn-cuisine-family">{{label}}</h4>{{/if}}
         <div class="owidyn-cuisine-cards {{#if ../layout.colonnes}}two-columns{{/if}}">
           {{#each items}}
-          <button type="button" class="owidyn-cuisine-card" data-action="addIngredient" data-item="{{item}}" {{#if disabled}}disabled{{/if}}>
-            <img src="{{img}}" alt="">
+          <button type="button" class="owidyn-cuisine-card ingredient" data-rarity="{{rarity}}" data-action="addIngredient" data-item="{{item}}" {{#if disabled}}disabled{{/if}}>
+            <span class="owidyn-cuisine-thumb"><img src="{{img}}" alt=""><span class="owidyn-cuisine-qty" data-tooltip="Restant">{{left}}</span></span>
             <span class="owidyn-cuisine-card-main">
-              <strong>{{name}} <em>× {{left}}</em></strong>
-              <small>{{family}}{{#if tag}} · {{tag}}{{/if}} · {{rarityLabel}}</small>
+              <strong>{{name}}</strong>
+              <small>{{family}}{{#if tag}} · {{tag}}{{/if}} · <span class="owidyn-cuisine-rarity">{{rarityLabel}}</span></small>
               {{#if dangerous}}<small class="owidyn-cuisine-danger"><i class="fa-solid fa-skull-crossbones"></i> Dangereux</small>{{/if}}
             </span>
           </button>
           {{/each}}
         </div>
         {{else}}
-        <p class="owidyn-cuisine-empty">Aucun ingrédient dans l’inventaire.</p>
+        <p class="owidyn-cuisine-empty">Aucun ingrédient dans l'inventaire.</p>
         {{/each}}
       </div>
     </section>
     <section class="owidyn-cuisine-column owidyn-cuisine-pot">
-      <h3>Marmite <span>{{pot.length}}/{{slots}}</span></h3>
-      <div class="owidyn-cuisine-list">
-        {{#each pot}}
-        <button type="button" class="owidyn-cuisine-card" data-action="removeUnit" data-index="{{index}}" data-tooltip="Retirer">
-          <img src="{{img}}" alt=""><span class="owidyn-cuisine-card-main"><strong>{{name}}</strong></span><i class="fa-solid fa-xmark"></i>
-        </button>
-        {{/each}}
+      <h3><i class="fa-solid fa-fire-burner"></i> Marmite <span class="owidyn-cuisine-count">{{pot.length}}/{{slots}}</span></h3>
+      <div class="owidyn-cuisine-cauldron">
+        <div class="owidyn-cuisine-slots">
+          {{#each pot}}
+          <button type="button" class="owidyn-cuisine-slot filled" data-action="removeUnit" data-index="{{index}}" data-tooltip="Retirer : {{name}}">
+            <img src="{{img}}" alt="{{name}}"><i class="fa-solid fa-xmark"></i>
+          </button>
+          {{/each}}
+          {{#each potSlots}}<span class="owidyn-cuisine-slot"></span>{{/each}}
+        </div>
+        <p class="owidyn-cuisine-pot-names">{{#each pot}}{{name}}{{#unless @last}}, {{/unless}}{{else}}Cliquez sur un ingrédient ou une recette pour remplir la marmite.{{/each}}</p>
       </div>
-      {{#if missing}}<p class="owidyn-cuisine-missing">Manque : {{missing}}</p>{{/if}}
-      <div class="owidyn-cuisine-preview {{#if preview.unknown}}unknown{{/if}}">
+      {{#if missing}}<p class="owidyn-cuisine-missing"><i class="fa-solid fa-basket-shopping"></i> Manque : {{missing}}</p>{{/if}}
+      <div class="owidyn-cuisine-preview {{#if preview.unknown}}unknown{{/if}} {{#if preview.empty}}empty{{/if}}">
+        <span class="owidyn-cuisine-preview-label">Au menu</span>
         <strong>{{preview.label}}</strong>
         {{#if preview.effet}}<p>{{preview.effet}}</p>{{/if}}
         {{#if preview.known}}<small>DD {{preview.dc}}{{#if preview.potency}} · puissance {{preview.potency}}{{#if preview.spent}} ({{preview.spent}}){{/if}}{{/if}}{{#if preview.mastery}} · {{preview.mastery}}{{/if}}{{#if utensils}} · ustensiles +{{utensils}}{{/if}}</small>{{/if}}
         {{#if dangerous}}<small class="owidyn-cuisine-danger"><i class="fa-solid fa-skull-crossbones"></i> Ingrédient dangereux : un échec peut empoisonner les convives.</small>{{/if}}
       </div>
       {{#if masterChef}}<label class="owidyn-cuisine-encas"><input type="checkbox" name="encas" {{#if encas}}checked{{/if}}> Préparer en en-cas (Bonus Action, 1 heure)</label>{{/if}}
-      {{#if (eq usesLeft 0)}}<p class="owidyn-cuisine-missing">Tu as déjà cuisiné depuis ton dernier repos.</p>{{/if}}
+      {{#if (eq usesLeft 0)}}<p class="owidyn-cuisine-missing"><i class="fa-solid fa-hourglass-half"></i> Vous avez déjà cuisiné depuis votre dernier repos.</p>{{/if}}
       <div class="owidyn-cuisine-actions">
         <button type="button" data-action="clearPot" {{#unless pot.length}}disabled{{/unless}}><i class="fa-solid fa-trash"></i> Vider</button>
-        <button type="button" data-action="cook" {{#unless canCook}}disabled{{/unless}}><i class="fa-solid fa-fire-burner"></i> Cuisiner</button>
+        <button type="button" class="owidyn-cuisine-primary" data-action="cook" {{#unless canCook}}disabled{{/unless}}><i class="fa-solid fa-fire-burner"></i> Cuisiner</button>
       </div>
     </section>
   </div>

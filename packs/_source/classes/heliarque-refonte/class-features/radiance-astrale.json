@@ -1,0 +1,219 @@
+{
+  "_id": "6FOlrUvYLBGxqLB9",
+  "name": "Radiance astrale",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-radiance.svg",
+  "folder": "EEwMeKId7BmCvS8P",
+  "sort": 18000,
+  "system": {
+    "description": {
+      "value": "<p>Votre forme physique ne parvient presque plus à dissimuler l'étoile qui brûle en vous.</p><p>Vous gagnez une Fly Speed de <strong>60 ft</strong>, Hover, Immunity à la condition Blinded et la capacité de voir normalement à travers Magical Darkness dans un rayon de <strong>30 ft</strong>. Votre corps émet une Bright Light dans un rayon de <strong>30 ft</strong>, puis une Dim Light sur 30 ft supplémentaires.</p><p><strong>Couronne.</strong> Au début de chacun de vos tours, chaque créature hostile de votre choix située à <strong>5 ft</strong> ou moins subit <strong>1 Dé de Fusion + votre modificateur de Charisma</strong> en Fire ou Radiant damage. Vous choisissez le type de dégâts séparément pour chaque créature.</p><section class=\"secret\" id=\"secret-c1gT2AUx4KALj7OU\"><p><strong>Note Foundry</strong></p><p>Vol, Hover et Immunity à Blinded sont appliqués par un effet passif. Réglez la lumière dans l'onglet Lumière du pion (30 ft Bright Light, 60 ft Dim Light).</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-radiance-astrale",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 18",
+    "prerequisites": {
+      "level": 18,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "LpElQNEKZEGQksFh": {
+        "_id": "LpElQNEKZEGQksFh",
+        "type": "damage",
+        "name": "Couronne",
+        "img": "",
+        "sort": 100000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "Au début de chacun de vos tours",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "5",
+          "units": "ft",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "enemy",
+            "choice": true,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "damage": {
+          "critical": {
+            "allow": false,
+            "bonus": ""
+          },
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "fire",
+                "radiant"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "1d@scale.heliarque-refonte.fusion.faces + @abilities.cha.mod"
+              },
+              "scaling": {
+                "mode": "",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "RFd0ZkKryT6jEcDZ",
+      "name": "Radiance astrale",
+      "img": "modules/compendium-owidyn/assets/heliarque/refonte-radiance.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.movement.fly",
+            "value": "60",
+            "type": "upgrade",
+            "phase": "initial",
+            "priority": null
+          },
+          {
+            "key": "system.attributes.movement.hover",
+            "value": "true",
+            "type": "override",
+            "phase": "initial",
+            "priority": null
+          },
+          {
+            "key": "system.traits.ci.value",
+            "value": "blinded",
+            "type": "add",
+            "phase": "initial",
+            "priority": null
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "compendium-owidyn": {
+          "heliarque": {
+            "key": "refonte-radiance:corps"
+          }
+        }
+      },
+      "start": null,
+      "showIcon": 1
+    }
+  ],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-radiance-astrale"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

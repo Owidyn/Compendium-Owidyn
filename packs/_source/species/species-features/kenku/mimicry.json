@@ -1,0 +1,134 @@
+{
+  "name": "Mimicry",
+  "type": "feat",
+  "_id": "kKGJleRnNEsES04X",
+  "img": "icons/equipment/head/mask-carved-bird-grey-pink.webp",
+  "folder": "YafPlBnan9GRn5xW",
+  "sort": 300000,
+  "system": {
+    "description": {
+      "value": "<p>You can perfectly imitate sounds you have heard, voices included. A creature that hears your imitation realizes it is fake only with a successful Wisdom (Insight) check against a DC equal to 8 plus your Charisma modifier and Proficiency Bonus.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC",
+      "page": ""
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "type": {
+      "value": "race",
+      "subtype": ""
+    },
+    "prerequisites": {
+      "level": null,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "requirements": "Kenku",
+    "activities": {
+      "GdGYSHdPpEz2gHdq": {
+        "type": "check",
+        "_id": "GdGYSHdPpEz2gHdq",
+        "sort": 100000,
+        "name": "Mimicry",
+        "img": null,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "A creature hears one of your imitations"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "any",
+          "special": "Within earshot"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "count": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "creature",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "check": {
+          "ability": "wis",
+          "associated": [
+            "ins"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "8 + @abilities.cha.mod + @prof"
+          }
+        }
+      }
+    },
+    "enchant": {},
+    "identifier": "mimicry",
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": 1794787200000,
+    "modifiedTime": 1794787200000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

@@ -2,6 +2,136 @@
 
 Évolutions de **Compendium Owidyn** pour Foundry VTT 14 et D&D5e 6.0.6.
 
+## 2.7.0
+
+### Nouvelle classe : Héliarque (refonte)
+
+La refonte de l'Héliarque (le document Homebrewery *L'Héliarque*, révisé) rejoint le compendium **Classes**, dans le dossier *Héliarque (refonte)*. L'Héliarque à Formes reste disponible et ne change pas : les deux classes coexistent. La refonte n'utilise que les automatisations de dnd5e : compteurs, activités, Surcharge, invocations, enchantements et effets.
+
+- **Orbitals** : un compteur d'Orbitals libres (niveau d'Héliarque + modificateur de Charisma, au moins 1). Short Rest : Proficiency Bonus Orbitals ; Long Rest : tous. *Réfection stellaire* et *Impact orbital* sont des activités du compteur. *Libérer un Orbital engagé* rend un Orbital au compteur ; *Maintenir les engagements* retire, après un repos, ceux qui maintiennent encore une création.
+- **Surcharge** : à partir du niveau 2, la fenêtre d'utilisation propose jusqu'à Proficiency Bonus Orbitals de plus. Chacun ajoute un Dé de Fusion aux dégâts, aux soins ou à la réduction.
+- **Façonnage stellaire** place des pions *Module stellaire* (AC 18, 5 + 5 × Proficiency Bonus Hit Points, rangé dans *Creatures › Construct*). À partir du niveau 5 (Assemblage stellaire), il place un Module par Orbital engagé.
+- **Imprégnations stellaires** : onze Imprégnations au choix, rangées dans le dossier *Imprégnations stellaires*. Vous en choisissez 3 au niveau 2, puis une de plus aux niveaux 5, 9, 13 et 17. Leur activité enchante l'objet touché :
+  - *Condensation* ajoute Force aux types de dégâts de l'arme ;
+  - *Guidage* rend l'arme lançable (20/60 ft) ;
+  - *Propulsion* donne +10 ft de Speed au porteur ;
+  - *Surdensité* renforce un Module ;
+  - les autres marquent l'objet et rappellent leur effet.
+- **Lancer orbital** (niveau 7) : Ranged Attack de Fusion, 3 Dés de Fusion + Charisma de Force damage, avec l'effet *Compression* sur la carte du chat.
+- **Le reste de la table** a ses activités, utilisations et effets : Maîtrise orbitale, Contrôle orbital, Matrice orbitale, Domination vectorielle, Architecture gravitationnelle, Remodelage stellaire, Noyau supercritique, Réallumage du noyau, Masse critique, Radiance astrale et Supernova vivante. En combat, Masse critique et Fusion parfaite rendent leurs Orbitals d'elles-mêmes.
+- **Disciplines stellaires** : deux Disciplines, à tester en jeu.
+  - *Soothing Star* : Sillage apaisant, Égide partagée, Présences apaisantes, NOT YET, SECOND DAWN.
+  - *Cruel Sun* : Cruel Radiance, CRUEL SUN, Merciless Geometry, Sunscar, ZENITH.
+- **Équilibrage de la révision** :
+  - Impact orbital une fois par tour ;
+  - Recomposition orbitale sans test de Charisma ;
+  - pas d'armure par Façonnage stellaire ;
+  - Refonte limitée à Proficiency Bonus fois par Long Rest ;
+  - Masse critique à 1 Orbital par tour.
+- **Icônes** : 50 icônes dans le style de celles de l'Héliarque.
+- **Multiclassing** : la classe ne se multiclasse pas, mais le module ne l'empêche pas.
+
+### Cartomancien
+
+- **Miser sa vie** : les jetons dépensés reviennent au Long Rest (contenu 0.4.3).
+- **Gestionnaire du deck** redessiné en table de jeu :
+  - la main est faite de cartes de tarot : numéro romain, emblème de l'arcane, couleur du niveau de sort, sort lié ;
+  - les places libres de la main sont visibles ;
+  - le deck est une grille de petites cartes, où les cartes tirées sont grisées ;
+  - la défausse est une pile face cachée.
+- **Fenêtres** : choix de cartes, sorts mineurs, Long Rest et autres fenêtres du Cartomancien prennent le même style ; les cartes se choisissent par tuiles.
+
+### Héliarque
+
+- **Fenêtres de choix** (Formes, Orbitals, porteur du Halo, Origine…) : des tuiles avec l'image et le rôle de chaque Forme. La Reconfiguration présente les Formes ainsi.
+- **Confirmations et cartes du chat** aux couleurs de l'Héliarque.
+
+### Cuisine, Boutiques, Réserve d'ombres et Serment vivant
+
+- **Cuisine** aux couleurs du cuivre et du bois :
+  - les recettes portent la couleur de leur rareté et leur DD en étiquette ;
+  - les ingrédients montrent leur rareté en couleur et le nombre restant sur leur image ;
+  - la marmite montre ses cinq places : cliquez sur un ingrédient pour l'en retirer ;
+  - le plat prévu s'affiche comme une carte de menu.
+- **Boutiques** : une enseigne avec l'emblème de la boutique, des prix en pièces de couleur (pp, gp, ep, sp, cp), les articles épuisés barrés et les boutiques cachées grisées dans l'onglet.
+- **Réserve d'ombres** : la réserve et les utilisations en jauges, et une aura autour de l'ombre en jeu.
+- **Serment vivant** : la Ferveur en flammes sous un sceau solaire (une lune quand la lumière est ternie), les vœux en médaillons, les dépenses en pièces d'or et les titres verrouillés, débloqués ou portés.
+- **Petites fenêtres et cartes du chat** de ces quatre systèmes dans le même style.
+
+### Corrections
+
+- Derniers messages au « tu » passés au « vous » (Cartomancien, Cuisine).
+- Cuisine : « Aucune recette : étudiez un livre, ou expérimentez. »
+- Serment vivant : les barres de progression des titres sont dorées (dnd5e les colorait du bleu au rouge).
+
+### Mise à jour
+
+Ouvrez le monde en MJ :
+- les aptitudes de l'Héliarque déjà sur des fiches sont mises à jour ;
+- le compendium du Cartomancien est reconstruit, et les jetons de Miser sa vie des fiches existantes reviennent désormais au Long Rest.
+
+Pour essayer la refonte, glissez la classe *Héliarque (refonte)* sur un nouveau personnage.
+
+## 2.6.1
+
+### Nouveau don : Gardien des ombres
+
+Un don d'origine (*Feats › Origin Feats*) : l'ombre des créatures que vous abattez se relève pour vous servir.
+
+- **Extraction d'ombre** : quand vous réduisez à 0 Hit Points une créature non-joueur, 1d20 + Proficiency Bonus contre DD 10 + son Challenge Rating (arrondi à l'inférieur), une seule tentative par créature. Si les dégâts viennent d'une de vos cartes de chat, une carte *Extraire l'ombre* apparaît avec le jet ; sinon, ciblez la créature tombée et utilisez *Extraire une ombre*.
+- **Réserve d'ombres** : Proficiency Bonus + 1 ombres ; réserve pleine, vous pouvez libérer une ombre pour accueillir la nouvelle. Chaque ombre est un acteur du monde (dossier *Ombres*, un sous-dossier par personnage) dont le joueur est propriétaire : une copie de la créature à pleins Hit Points, avec un jeton lié et amical.
+- **Invoquer** une ombre (action) ou **échanger** l'ombre présente contre une autre de la réserve (Bonus Action) dépense une utilisation du don : Proficiency Bonus + 1 par Long Rest. Une seule ombre à la fois ; dans le combat de son maître, elle lance sa propre Initiative.
+- La fenêtre *Réserve d'ombres* (activité du don) présente chaque ombre comme la fiche de groupe de dnd5e : portrait sur le fond de son type de créature, FP, type et taille, Hit Points et dés de vie, AC et Speed, Perception, Stealth et Survival (un clic lance le jet), modificateurs de caractéristique (un clic lance le test), sens et autres vitesses. Elle invoque, échange, renvoie ou libère une ombre et ouvre sa fiche. La description du don résume la réserve.
+- **Lien télépathique** (Bonus Action) : le jeton de l'ombre, sans vision le reste du temps, voit pour vous jusqu'au début de votre prochain tour.
+- **Ombres meurtries** : chaque ombre a ses propres Hit Points et garde ses blessures d'une invocation à l'autre ; elle ne récupère qu'avec le Long Rest de son maître. À 0 Hit Points, elle est détruite et quitte la réserve.
+- Un MJ doit être connecté pour extraire, invoquer, échanger, renvoyer ou libérer une ombre.
+
+### Nouveau don : Serment vivant
+
+Un don général pour paladins (*Feats › General Feats*, niveau 4+, Paladin) : le serment se renouvelle chaque jour par des vœux, et chaque vœu tenu nourrit la Ferveur.
+
+- **Ability Score Increase** : +1 en Strength, Wisdom ou Charisma.
+- **Vœux du jour** : à la fin de chaque Long Rest, quatre vœux sont tirés au hasard parmi ceux du serment et la fenêtre s'ouvre pour en prononcer 1 (2 à partir du niveau 5 de paladin, 3 à partir du niveau 11). Le joueur déclare un vœu *Tenu* ou *Rompu* ; le MJ peut annuler cette déclaration depuis la fenêtre ou depuis la carte du chat. Un vœu mineur tenu rapporte 1 Ferveur, un majeur 2. Un vœu rompu met l'effet **Lumière ternie** : plus aucune dépense de Ferveur jusqu'au prochain Long Rest.
+- **Ferveur** : les utilisations du don, conservées d'un jour à l'autre, au plus 2 × Proficiency Bonus ; le personnage commence à 0. Quand le maximum change (niveau, titre), la Ferveur acquise ne change pas.
+- **Dépenses** (activités du don) : *Châtiment fervent* (2 : +1d8 radiant après Divine Smite), *Mains bénies* (2 : +1d8 au soin de Lay on Hands), *Aura rayonnante* (3 : Aura of Protection +10 ft), *Foi renouvelée* (5 : rend une utilisation de Channel Divinity) ; pour l'Oath of the Ancients, *Ronces de l'aube* (2 : Speed 0 après Divine Smite, Strength save), *Joie tenace* (2 : relance d'un save contre Charmed ou Frightened) et *Abri de lumière* (4 : Resistance à tous les dégâts jusqu'à la fin du tour).
+- **Hauts faits et titres** : les compteurs se remplissent seuls depuis les cartes du chat (vœux tenus, Hit Points rendus avec Lay on Hands, alliés relevés de 0 Hit Points, Undead et Fiends abattus, créatures entravées par Nature's Wrath) ; le MJ accorde les hauts faits libres et corrige les compteurs avec + et −. Titres : *Parole donnée* (20 vœux : Ferveur max +2), *Main secourable* (200 Hit Points : Lay on Hands + Proficiency Bonus), *Rempart des vivants* (10 alliés : un allié ramené à 1 Hit Point par Long Rest) ; pour l'Oath of the Ancients, *Fléau du crépuscule* (25 Undead ou Fiends : +2 radiant contre eux), *Cœur de ronce* (20 créatures : 1d6 perforants au début de leurs tours, appliqués d'eux-mêmes en combat) et *Lumière des Anciens* (5 hauts faits : Nature's Wrath sans Channel Divinity une fois par Long Rest). Un titre porté (deux à partir du niveau 11), changé après un Long Rest, avant de prononcer les vœux.
+- Les vœux, dépenses et titres propres à un serment n'existent que pour l'**Oath of the Ancients** ; les autres paladins tirent leurs vœux du *Code du paladin*.
+
+### Nouvelle species : Kenku
+
+Le Kenku n'existe pas en 2024 : **Species › Humanoid › Kenku** le donne au format 2024, à partir de *Monsters of the Multiverse* (Humanoid, Medium ou Small, Speed 30, sans augmentation de caractéristiques ni langues, qui viennent de l'historique en 2024), avec ses aptitudes dans *Species Features › Kenku* :
+
+- **Expert Duplication** : Advantage aux tests pour copier exactement un écrit ou un ouvrage.
+- **Kenku Recall** : maîtrise de deux compétences au choix (choisies à l'ajout de la species) ; Advantage à un test de compétence maîtrisée, Proficiency Bonus fois par Long Rest (activité qui dépense les utilisations).
+- **Mimicry** : imitation des sons et des voix ; l'activité fait faire à la cible un test de Wisdom (Insight) contre DD 8 + modificateur de Charisma + Proficiency Bonus.
+- **Kenku, Silent One** : la variante des règles de Murmoire, avec les mêmes aptitudes et **Kenku Silence** : ne parle que le Kenku (et par Mimicry), lit et écrit le Common sans le parler, connaît la Sign Language et une autre langue au choix, peut parler les langues apprises ensuite et comprend les langues parlées, sauf celles que choisit le MJ. Le Kenku, le Common et la Sign Language sont donnés par la species. La langue **Kenku** rejoint les langues rares (clé `kenkunien`, celle du monde d'Aldraine).
+
+### Images
+
+Toutes les images des compendiums ont été vérifiées (aucune introuvable) et 449 ont été changées pour montrer ce qu'elles illustrent :
+
+- **Capacités et attaques de créatures** : les icônes de remplacement partagées (une tête de monstre pour Divine Beam, Hellfire Orb ou Water Jet, des entailles d'épée pour Earthen Maul ou Flame Trident, une flamme pour Ice Throw…) sont remplacées par l'icône du bon élément, de la bonne arme ou de la bonne action ; les capacités qui portent le nom d'un sort (Counterspell, Hellish Rebuke, Shield of Faith…) ont l'icône de ce sort dans dnd5e. Les compendiums Creature Features suivent.
+- **Créatures** : 42 créatures sans art ou avec l'art d'une autre créature ont un vrai jeton dans `image/creatures` (Githyanki et Githzerai, Yuan-ti, Kenku, Aarakocra, Flumph, Kraken, Displacer Beast, Banshee, Demilich, Dracolich, Death Knight, Revenant…) ; Needle Blight prend le Twig Blight de dnd5e.
+- **Species** : 24 species ont une image dans `image/species` (Warforged, Goblin, Boggart, Vulpera, Hexblood, Worgen, elfes d'Azeroth, Faerie…), à la place d'icônes parfois trompeuses (crâne pour le Blood Elf ou le Krokul, ampoule pour le High Elf).
+- **Installations de Bastion** et quelques objets et effets (Blood Amulet, Vestige Power) ont une icône à eux.
+
+### Corrections
+
+- **Whip Rapier** : bonus magique de +1, enregistré comme un nombre.
+- **Kitsune, Air** : le **Sens du renard** ne donne plus la maîtrise de Nature (Perception seulement). Command et Misty Step ne sont plus ajoutés comme sorts de classe : **Contrôle** et **Aspect de l'Air** les lancent, comme les queues lancent leurs cantrips *Éclat*, et ils rejoignent donc ces cantrips dans la section *Additional Spells* du grimoire, avec autant d'utilisations que de queues. Les activités *Command (spell slot)* et *Misty Step (spell slot)* de ces traits les lancent avec un spell slot. L'étape *Sorts kitsune* de la species accorde ces deux traits et garde le choix d'Intelligence, Wisdom ou Charisma.
+- **Héliarque** : textes en jeu corrigés (« niveau d'Héliarque », « table de l'Héliarque »), phrase d'*Égide vectorielle* simplifiée. Les personnages déjà créés reçoivent ces textes à l'ouverture du monde.
+- **Cartomancien** : la classe s'appelle *Cartomancien*, sans article ; ses aptitudes indiquent leur niveau (*Cartomancien 2*…), ses étapes d'avancement ont des noms français et ses messages sont au « vous ». Le compendium est reconstruit à l'ouverture du monde ; une fiche existante garde le nom de classe qu'elle avait.
+- **Cuisine** : recettes, don *Cuisinier* et messages au « vous », comme le reste du module.
+- **Termes de jeu** : les textes français emploient partout *Saving Throw* et *Hit Points* (au lieu de « jet de sauvegarde », « points de vie » et « PV ») et *Reaction*, comme *Advantage* ou *Long Rest*. Apostrophes droites partout ; les notes MJ rédigées en français s'intitulent *Note Foundry*.
+- **Utilisations** : *Boon of Misty Escape*, *Greater Mark of Healing*, *Consult the Spirits*, *Star Map*, *Telekinetic Master* et *Warlike Familiar* comptent leurs utilisations et lancent leur sort sans spell slot.
+- **Ashen Band** : les 20 anneaux ont leurs effets (AC, saving throws et immunités pour Courage, attaques et DD de sort pour Destruction, dégâts et Strength pour Might, dégâts à distance pour Vengeance, caractéristique d'incantation au choix pour les rangs Endless).
+- **Hand of Vecna** : activité *Necrotic Reduction*. **Scroll of Protection** : Saving Throw de Charisma DD 15. **Hammering Horns** : activité *Shove*. **Psychic Horror** : plus de composante M sans matériau.
+- **Créatures** : jetons des Ancient Blue, Green et White Dragon (4×4) et du Dancing Item (2×2) ; liens vers Bat, Skeleton et Zombie réparés ; lore du Monster Manual absent de dnd5e retiré de 10 biographies ; durée de *Clairvoyance*, coût des composantes matérielles, doubles espaces et « damage damage » corrigés.
+
+### Mise à jour
+
+Aucune migration n'est nécessaire : les deux dons sont dans **Backgrounds & Feats** et le Kenku dans **Species**. Les créatures et species déjà importées dans un monde gardent leurs anciennes images : réimportez-les pour avoir les nouvelles. Un Kitsune créé avant cette version garde l'ancienne version de la species : retirez-la et reprenez-la pour avoir la nouvelle. Les objets, dons et créatures corrigés déjà importés dans un monde gardent l'ancienne version : réimportez-les.
+
 ## 2.6.0
 
 ### Nouvelles species

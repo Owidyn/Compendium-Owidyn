@@ -1,0 +1,475 @@
+{
+  "_id": "VjkrRIiySH5IbfaG",
+  "name": "Orbitals",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-orbitals.svg",
+  "folder": "EEwMeKId7BmCvS8P",
+  "sort": 1000,
+  "system": {
+    "description": {
+      "value": "<p>Vous apprenez à condenser la matière produite par votre noyau sous la forme de minuscules corps célestes appelés <strong>Orbitals</strong>.</p><p>Votre nombre maximum d'Orbitals est égal à <strong>votre niveau d'Héliarque + votre modificateur de Charisma</strong>, avec un minimum de 1. Lorsque vous gagnez cette aptitude, vous manifestez immédiatement votre nombre maximum d'Orbitals.</p><p>Lorsque vous terminez un <strong>Short Rest</strong>, vous récupérez un nombre d'Orbitals dépensés égal à votre Proficiency Bonus. Lorsque vous terminez un <strong>Long Rest</strong>, vous récupérez tous vos Orbitals dépensés. Vous ne pouvez jamais dépasser votre maximum.</p><p>Vos Orbitals libres gravitent dans votre espace, votre <strong>espace orbital</strong>, tant qu'une aptitude ne les en éloigne pas.</p><h5>États d'un Orbital</h5><ul><li><strong>Libre.</strong> L'Orbital peut être déplacé, engagé ou dépensé.</li><li><strong>Engagé.</strong> L'Orbital maintient une création, une Imprégnation ou une autre manifestation persistante. Il compte toujours dans votre maximum, mais ne peut pas être dépensé par une autre aptitude.</li><li><strong>Dépensé.</strong> L'Orbital a été dissipé et doit être récupéré avant de pouvoir être utilisé de nouveau.</li></ul><p>Vous pouvez mettre volontairement fin à un effet maintenu par un Orbital engagé <strong>sans Action pendant votre tour</strong>. L'Orbital redevient alors libre. Si une création entretenue par un Orbital est détruite, l'Orbital correspondant devient dépensé.</p><h5>Fusion</h5><p><strong>DD de Fusion</strong> = 8 + votre modificateur de Charisma + votre Proficiency Bonus.</p><p><strong>Modificateur d'attaque de Fusion</strong> = votre modificateur de Charisma + votre Proficiency Bonus.</p><p>Votre <strong>Dé de Fusion</strong> est indiqué dans la table de l'Héliarque.</p><h5>Réfection stellaire</h5><p>Par une Bonus Action, choisissez vous-même ou une créature que vous voyez à <strong>30 ft</strong> ou moins et dépensez <strong>1 Orbital</strong>. Vous forcez la matière constituant le corps de la cible à se recomposer. La cible récupère <strong>1 Dé de Fusion + votre modificateur de Charisma Hit Points</strong>.</p><p><strong>Surcharge.</strong> Pour chaque Orbital supplémentaire dépensé, ajoutez <strong>1 Dé de Fusion</strong> aux Hit Points récupérés.</p><h5>Impact orbital</h5><p>Une fois pendant chacun de vos tours, lorsque vous touchez une créature avec un <strong>Melee Attack Roll</strong>, vous pouvez immédiatement dépenser <strong>1 Orbital</strong>. La cible subit <strong>1 Dé de Fusion de Force damage</strong> supplémentaire. Aucune Action n'est requise.</p><p><strong>Surcharge.</strong> Pour chaque Orbital supplémentaire dépensé, ajoutez <strong>1 Dé de Fusion</strong> aux dégâts.</p><section class=\"secret\" id=\"secret-Qp4KjwXDGrq5BFBg\"><p><strong>Note Foundry</strong></p><p>Le compteur de cette aptitude affiche vos Orbitals <strong>libres</strong>. Engager un Orbital (Façonnage stellaire, Imprégnation, Modelage) le retire du compteur ; l'activité <strong>Libérer un Orbital engagé</strong> l'y remet.</p><p>Un repos ne sait pas quels Orbitals sont engagés : il les récupère tous. Après un repos, utilisez <strong>Maintenir les engagements</strong> pour retirer du compteur les Orbitals qui maintiennent encore une création.</p><p>La Surcharge se règle dans la fenêtre d'utilisation, à partir du niveau 2 : chaque Orbital supplémentaire ajoute un Dé de Fusion. Masse critique (niveau 17) et Fusion parfaite (niveau 20) sont réglées sur ce compteur et s'appliquent seules en combat.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-orbitals",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 1",
+    "prerequisites": {
+      "level": 1,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "max(1, @classes.heliarque-refonte.levels + @abilities.cha.mod)",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        },
+        {
+          "period": "sr",
+          "type": "formula",
+          "formula": "@prof"
+        },
+        {
+          "period": "turnStart",
+          "type": "formula",
+          "formula": "@scale.heliarque-refonte.masse"
+        },
+        {
+          "period": "initiative",
+          "type": "formula",
+          "formula": "@scale.heliarque-refonte.parfaite"
+        }
+      ]
+    },
+    "activities": {
+      "9LNJ6VuMoSHGvBDt": {
+        "_id": "9LNJ6VuMoSHGvBDt",
+        "type": "heal",
+        "name": "Réfection stellaire",
+        "img": "modules/compendium-owidyn/assets/heliarque/refonte-refection.svg",
+        "sort": 100000,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:refonte-orbitals",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": true,
+            "max": "@scale.heliarque-refonte.surcharge"
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "30",
+          "units": "ft",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "healing": {
+          "number": null,
+          "denomination": null,
+          "bonus": "",
+          "types": [
+            "healing"
+          ],
+          "custom": {
+            "enabled": true,
+            "formula": "1d@scale.heliarque-refonte.fusion.faces + @abilities.cha.mod"
+          },
+          "scaling": {
+            "mode": "whole",
+            "number": 1,
+            "formula": ""
+          }
+        }
+      },
+      "Mw8POjhwFsTHGarm": {
+        "_id": "Mw8POjhwFsTHGarm",
+        "type": "damage",
+        "name": "Impact orbital",
+        "img": "modules/compendium-owidyn/assets/heliarque/refonte-impact.svg",
+        "sort": 200000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "Une fois par tour, lorsque vous touchez une créature avec un Melee Attack Roll",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:refonte-orbitals",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": true,
+            "max": "@scale.heliarque-refonte.surcharge"
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "",
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "damage": {
+          "critical": {
+            "allow": false,
+            "bonus": ""
+          },
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "force"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "1d@scale.heliarque-refonte.fusion.faces"
+              },
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      },
+      "HIO2knhPPt8SctKf": {
+        "_id": "HIO2knhPPt8SctKf",
+        "type": "utility",
+        "name": "Libérer un Orbital engagé",
+        "img": "modules/compendium-owidyn/assets/heliarque/refonte-liberer.svg",
+        "sort": 300000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "Sans Action, pendant votre tour",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "-1",
+              "target": "feat:refonte-orbitals",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "",
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "ZaomCJPV9GXGybIe": {
+        "_id": "ZaomCJPV9GXGybIe",
+        "type": "utility",
+        "name": "Maintenir les engagements",
+        "img": "modules/compendium-owidyn/assets/heliarque/refonte-engager.svg",
+        "sort": 400000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "Après un repos, pour chaque Orbital encore engagé",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:refonte-orbitals",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": true,
+            "max": "@classes.heliarque-refonte.levels + 5"
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "",
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-orbitals"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

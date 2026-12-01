@@ -1,0 +1,931 @@
+{
+  "_id": "3wjmuQRAz8NHjFtQ",
+  "name": "Héliarque (refonte)",
+  "type": "class",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-heliarque.svg",
+  "folder": "OghZZq91phqau2te",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Un Héliarque ne tire pas son pouvoir du soleil. <strong>Il en porte un en lui.</strong></p><p>Au plus profond de l'Héliarque brûle un noyau stellaire : un nœud impossible de chaleur, de lumière, de masse et de pression maintenu en équilibre par la seule force de sa volonté. Il impose sa volonté à la fusion stellaire par son <strong>Charisma</strong>, forçant la fournaise qui vit en lui à produire une matière qui ne devrait pas pouvoir exister.</p><p>Cette <strong>matière stellaire</strong> peut être condensée sous forme d'Orbitals, projetée, façonnée, imprégnée de propriétés physiques, assemblée en structures ou utilisée pour imposer temporairement de nouvelles règles à la matière environnante. Un Héliarque peut manier une arme. Mais son véritable arsenal est la matière de son étoile.</p><table><thead><tr><th>Niveau</th><th>PB</th><th>Aptitudes</th><th>Dé de Fusion</th><th>Imprégnations</th></tr></thead><tbody><tr><td>1</td><td>+2</td><td>Weapon Mastery, Orbitals, Façonnage stellaire</td><td>d4</td><td>—</td></tr><tr><td>2</td><td>+2</td><td>Maîtrise orbitale, Imprégnations stellaires</td><td>d6</td><td>3</td></tr><tr><td>3</td><td>+2</td><td>Discipline stellaire</td><td>d6</td><td>3</td></tr><tr><td>4</td><td>+2</td><td>Feat</td><td>d6</td><td>3</td></tr><tr><td>5</td><td>+3</td><td>Extra Attack, Assemblage stellaire, Contrôle orbital</td><td>d8</td><td>4</td></tr><tr><td>6</td><td>+3</td><td>Aptitude de Discipline stellaire</td><td>d8</td><td>4</td></tr><tr><td>7</td><td>+3</td><td>Arsenal orbital</td><td>d8</td><td>4</td></tr><tr><td>8</td><td>+3</td><td>Feat</td><td>d8</td><td>4</td></tr><tr><td>9</td><td>+4</td><td>Matrice orbitale</td><td>d8</td><td>5</td></tr><tr><td>10</td><td>+4</td><td>Aptitude de Discipline stellaire</td><td>d8</td><td>5</td></tr><tr><td>11</td><td>+4</td><td>Domination vectorielle, Architecture gravitationnelle</td><td>d10</td><td>5</td></tr><tr><td>12</td><td>+4</td><td>Feat</td><td>d10</td><td>5</td></tr><tr><td>13</td><td>+5</td><td>Remodelage stellaire</td><td>d10</td><td>6</td></tr><tr><td>14</td><td>+5</td><td>Aptitude de Discipline stellaire</td><td>d10</td><td>6</td></tr><tr><td>15</td><td>+5</td><td>Noyau supercritique, Réallumage du noyau</td><td>d10</td><td>6</td></tr><tr><td>16</td><td>+5</td><td>Feat</td><td>d10</td><td>6</td></tr><tr><td>17</td><td>+6</td><td>Masse critique</td><td>d12</td><td>7</td></tr><tr><td>18</td><td>+6</td><td>Radiance astrale</td><td>d12</td><td>7</td></tr><tr><td>19</td><td>+6</td><td>Epic Boon</td><td>d12</td><td>7</td></tr><tr><td>20</td><td>+6</td><td>Supernova vivante</td><td>d12</td><td>7</td></tr></tbody></table><h5>Traits principaux</h5><ul><li><strong>Primary Abilities :</strong> Strength et Charisma</li><li><strong>Dé de vie :</strong> d8 par niveau d'Héliarque</li><li><strong>Hit Points au niveau 1 :</strong> 8 + votre modificateur de Constitution</li><li><strong>Hit Points par niveau supplémentaire :</strong> 1d8 + votre modificateur de Constitution, ou 5 + votre modificateur de Constitution</li><li><strong>Saving Throw Proficiencies :</strong> Constitution et Charisma</li><li><strong>Skill Proficiencies :</strong> choisissez deux parmi Acrobatics, Arcana, Athletics, Insight, Intimidation, Perception, Religion ou Survival</li><li><strong>Weapon Proficiencies :</strong> Simple Weapons et Martial Weapons</li><li><strong>Armor Training :</strong> Light Armor, Medium Armor et Shields</li></ul><h5>Équipement de départ</h5><p>Choisissez : <strong>A)</strong> Scale Mail, Shield, une Martial Weapon, cinq Javelins, un Explorer's Pack et 9 GP ; ou <strong>B)</strong> 150 GP.</p><h5>Multiclassing</h5><p>L'Héliarque ne peut pas être utilisé pour Multiclass.</p><section class=\"secret\" id=\"secret-sv78gezpsmxT3meW\"><p><strong>Note Foundry</strong></p><p>Classe de la refonte (brew Homebrewery Fyjwh5_kMeJ5), à côté de l'Héliarque à Formes : elle n'utilise que les automatisations natives de dnd5e. Les Orbitals sont un compteur (Orbitals libres) ; la Surcharge se règle dans la fenêtre d'utilisation des aptitudes ; Façonnage stellaire place des pions <strong>Module stellaire</strong> ; les Imprégnations enchantent les objets.</p><p>La classe ne bloque pas le multiclassage : c'est à la table de le refuser.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "heliarque-refonte",
+    "levels": 1,
+    "hd": {
+      "denomination": "d8",
+      "spent": 0,
+      "additional": ""
+    },
+    "primaryAbility": {
+      "value": [
+        "str",
+        "cha"
+      ],
+      "all": true
+    },
+    "spellcasting": {
+      "progression": "none",
+      "ability": "",
+      "preparation": {
+        "formula": ""
+      }
+    },
+    "wealth": "150",
+    "startingEquipment": [
+      {
+        "_id": "KD3vaCQrBmCxeECu",
+        "type": "AND",
+        "requiresProficiency": false,
+        "group": "",
+        "sort": 100000
+      },
+      {
+        "_id": "XeFqwyNhF20nvKIP",
+        "requiresProficiency": false,
+        "group": "KD3vaCQrBmCxeECu",
+        "sort": 200000,
+        "type": "linked",
+        "count": null,
+        "key": "Compendium.dnd5e.equipment24.Item.phbarmScaleMail0"
+      },
+      {
+        "_id": "Qin3KVTEzcHz44c4",
+        "requiresProficiency": false,
+        "group": "KD3vaCQrBmCxeECu",
+        "sort": 300000,
+        "type": "linked",
+        "count": null,
+        "key": "Compendium.dnd5e.equipment24.Item.phbarmShield0000"
+      },
+      {
+        "_id": "ZTjuGY5DUYFU4by4",
+        "requiresProficiency": false,
+        "group": "KD3vaCQrBmCxeECu",
+        "sort": 400000,
+        "type": "weapon",
+        "count": null,
+        "key": "mar"
+      },
+      {
+        "_id": "JNGtvDNNYP8KKfx4",
+        "requiresProficiency": false,
+        "group": "KD3vaCQrBmCxeECu",
+        "sort": 500000,
+        "type": "linked",
+        "count": 5,
+        "key": "Compendium.dnd5e.equipment24.Item.phbwepJavelin000"
+      },
+      {
+        "_id": "kJwspmR7jOaVHRe2",
+        "requiresProficiency": false,
+        "group": "KD3vaCQrBmCxeECu",
+        "sort": 600000,
+        "type": "linked",
+        "count": null,
+        "key": "Compendium.dnd5e.equipment24.Item.phbagExplorersPa"
+      },
+      {
+        "_id": "SfAX5duB1JbhKz6u",
+        "requiresProficiency": false,
+        "group": "KD3vaCQrBmCxeECu",
+        "sort": 700000,
+        "type": "currency",
+        "count": 9,
+        "key": "gp"
+      }
+    ],
+    "advancement": [
+      {
+        "_id": "IPnJehdv8FAD3FJ5",
+        "type": "HitPoints",
+        "configuration": {},
+        "value": {},
+        "name": "",
+        "hint": ""
+      },
+      {
+        "_id": "wIOYvNOEQycWAWAl",
+        "type": "Trait",
+        "level": 1,
+        "name": "Maîtrises des Saving Throws",
+        "hint": "",
+        "configuration": {
+          "mode": "default",
+          "allowReplacements": false,
+          "grants": [
+            "saves:con",
+            "saves:cha"
+          ],
+          "choices": []
+        },
+        "value": {
+          "chosen": []
+        },
+        "classRestriction": "primary"
+      },
+      {
+        "_id": "e7e910owwBweOSI7",
+        "type": "Trait",
+        "level": 1,
+        "name": "Maîtrises de compétences",
+        "hint": "",
+        "configuration": {
+          "mode": "default",
+          "allowReplacements": false,
+          "grants": [],
+          "choices": [
+            {
+              "count": 2,
+              "pool": [
+                "skills:acr",
+                "skills:arc",
+                "skills:ath",
+                "skills:ins",
+                "skills:itm",
+                "skills:prc",
+                "skills:rel",
+                "skills:sur"
+              ]
+            }
+          ]
+        },
+        "value": {
+          "chosen": []
+        },
+        "classRestriction": "primary"
+      },
+      {
+        "_id": "ZRWCiGBjZrFBHgvY",
+        "type": "Trait",
+        "level": 1,
+        "name": "Maîtrises d'armes",
+        "hint": "",
+        "configuration": {
+          "mode": "default",
+          "allowReplacements": false,
+          "grants": [
+            "weapon:sim",
+            "weapon:mar"
+          ],
+          "choices": []
+        },
+        "value": {
+          "chosen": []
+        },
+        "classRestriction": "primary"
+      },
+      {
+        "_id": "vcG6NvDnADEfO5IE",
+        "type": "Trait",
+        "level": 1,
+        "name": "Formation aux armures",
+        "hint": "",
+        "configuration": {
+          "mode": "default",
+          "allowReplacements": false,
+          "grants": [
+            "armor:lgt",
+            "armor:med",
+            "armor:shl"
+          ],
+          "choices": []
+        },
+        "value": {
+          "chosen": []
+        },
+        "classRestriction": "primary"
+      },
+      {
+        "_id": "9XEbfYFPnW0Djz0W",
+        "type": "Trait",
+        "level": 1,
+        "name": "Weapon Mastery",
+        "hint": "",
+        "configuration": {
+          "mode": "mastery",
+          "allowReplacements": false,
+          "grants": [],
+          "choices": [
+            {
+              "count": 2,
+              "pool": [
+                "weapon:*"
+              ]
+            }
+          ]
+        },
+        "value": {
+          "chosen": []
+        }
+      },
+      {
+        "_id": "eSIgohoKf1GZs58Y",
+        "type": "ItemGrant",
+        "level": 1,
+        "name": "Aptitudes de classe",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.ocxHHbmPVhY95tqO",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.VjkrRIiySH5IbfaG",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.KBGpdFa3tnq5zxSH",
+              "optional": false
+            }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "sYeM88f8V1fIGeEa",
+        "type": "ItemGrant",
+        "level": 2,
+        "name": "Aptitudes de classe",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.PZ1cb32AcFbpHYQb",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.3VFXDo3rBq0Pqik5",
+              "optional": false
+            }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "Z9u6ET5RrYUBHCI3",
+        "type": "ItemGrant",
+        "level": 5,
+        "name": "Aptitudes de classe",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.rCGEzKctLQ7fIYLA",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.4NFpDmSKiZF9TGjD",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.jfntee8DHXCIaS1X",
+              "optional": false
+            }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "7CEHs9nPmUoRxyDo",
+        "type": "ItemGrant",
+        "level": 7,
+        "name": "Aptitudes de classe",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.BOEKzF91dCEbL9dv",
+              "optional": false
+            }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "mnXlpqhvrE1d3yko",
+        "type": "ItemGrant",
+        "level": 9,
+        "name": "Aptitudes de classe",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.jT3ISr7FLB1qNXBE",
+              "optional": false
+            }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "9JZ2doUFU9alJFcR",
+        "type": "ItemGrant",
+        "level": 11,
+        "name": "Aptitudes de classe",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.BRvqvZ63jEniDCxf",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.NeX0Trifpo0sSyXf",
+              "optional": false
+            }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "92OBR6YP3C6EmYkz",
+        "type": "ItemGrant",
+        "level": 13,
+        "name": "Aptitudes de classe",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.TdojKqjE0gdhWTBU",
+              "optional": false
+            }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "n19IyI6lDr8VS9cb",
+        "type": "ItemGrant",
+        "level": 15,
+        "name": "Aptitudes de classe",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.wI33rVZR7018JSSn",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.A6Ju2izs9LwBTi7l",
+              "optional": false
+            }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "uF8r06EZmaaYKIOU",
+        "type": "ItemGrant",
+        "level": 17,
+        "name": "Aptitudes de classe",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.G3IPEaGoIMYEPtvc",
+              "optional": false
+            }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "SSeswroZiNjgFZK0",
+        "type": "ItemGrant",
+        "level": 18,
+        "name": "Aptitudes de classe",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.6FOlrUvYLBGxqLB9",
+              "optional": false
+            }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "BljmwDkV8J5zURWn",
+        "type": "ItemGrant",
+        "level": 20,
+        "name": "Aptitudes de classe",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.DffWGOZHLGmA4qCL",
+              "optional": false
+            }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "Pbk7TJDj51Klw024",
+        "type": "Subclass",
+        "level": 3,
+        "name": "Discipline stellaire",
+        "hint": "",
+        "configuration": {},
+        "value": {
+          "document": null,
+          "uuid": null
+        }
+      },
+      {
+        "_id": "0NWtY8rDmBEq00cJ",
+        "type": "AbilityScoreImprovement",
+        "level": 4,
+        "name": "",
+        "hint": "",
+        "configuration": {
+          "points": 2,
+          "fixed": {
+            "str": 0,
+            "dex": 0,
+            "con": 0,
+            "int": 0,
+            "wis": 0,
+            "cha": 0
+          },
+          "cap": 2,
+          "locked": [],
+          "recommendation": null,
+          "max": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "qGJqQs612Ccjoh7r",
+        "type": "AbilityScoreImprovement",
+        "level": 8,
+        "name": "",
+        "hint": "",
+        "configuration": {
+          "points": 2,
+          "fixed": {
+            "str": 0,
+            "dex": 0,
+            "con": 0,
+            "int": 0,
+            "wis": 0,
+            "cha": 0
+          },
+          "cap": 2,
+          "locked": [],
+          "recommendation": null,
+          "max": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "Hk4yAGF3AkhnnUQl",
+        "type": "AbilityScoreImprovement",
+        "level": 12,
+        "name": "",
+        "hint": "",
+        "configuration": {
+          "points": 2,
+          "fixed": {
+            "str": 0,
+            "dex": 0,
+            "con": 0,
+            "int": 0,
+            "wis": 0,
+            "cha": 0
+          },
+          "cap": 2,
+          "locked": [],
+          "recommendation": null,
+          "max": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "E30GhUfApOtvibuB",
+        "type": "AbilityScoreImprovement",
+        "level": 16,
+        "name": "",
+        "hint": "",
+        "configuration": {
+          "points": 2,
+          "fixed": {
+            "str": 0,
+            "dex": 0,
+            "con": 0,
+            "int": 0,
+            "wis": 0,
+            "cha": 0
+          },
+          "cap": 2,
+          "locked": [],
+          "recommendation": null,
+          "max": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "BAYmns1hZB3YfF5v",
+        "type": "AbilityScoreImprovement",
+        "level": 19,
+        "name": "Epic Boon",
+        "hint": "",
+        "configuration": {
+          "points": 2,
+          "fixed": {
+            "str": 0,
+            "dex": 0,
+            "con": 0,
+            "int": 0,
+            "wis": 0,
+            "cha": 0
+          },
+          "cap": 2,
+          "locked": [],
+          "recommendation": "Compendium.dnd5e.feats24.Item.phbBoonofIrresis",
+          "max": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "ATpkRvr8lzk2g1Hj",
+        "type": "ItemChoice",
+        "name": "Imprégnations stellaires",
+        "hint": "",
+        "configuration": {
+          "choices": {
+            "2": {
+              "count": 3,
+              "replacement": false
+            },
+            "3": {
+              "count": null,
+              "replacement": true
+            },
+            "4": {
+              "count": null,
+              "replacement": true
+            },
+            "5": {
+              "count": 1,
+              "replacement": true
+            },
+            "6": {
+              "count": null,
+              "replacement": true
+            },
+            "7": {
+              "count": null,
+              "replacement": true
+            },
+            "8": {
+              "count": null,
+              "replacement": true
+            },
+            "9": {
+              "count": 1,
+              "replacement": true
+            },
+            "10": {
+              "count": null,
+              "replacement": true
+            },
+            "11": {
+              "count": null,
+              "replacement": true
+            },
+            "12": {
+              "count": null,
+              "replacement": true
+            },
+            "13": {
+              "count": 1,
+              "replacement": true
+            },
+            "14": {
+              "count": null,
+              "replacement": true
+            },
+            "15": {
+              "count": null,
+              "replacement": true
+            },
+            "16": {
+              "count": null,
+              "replacement": true
+            },
+            "17": {
+              "count": 1,
+              "replacement": true
+            },
+            "18": {
+              "count": null,
+              "replacement": true
+            },
+            "19": {
+              "count": null,
+              "replacement": true
+            },
+            "20": {
+              "count": null,
+              "replacement": true
+            }
+          },
+          "allowDrops": false,
+          "type": "feat",
+          "restriction": {
+            "level": "",
+            "list": [],
+            "school": [],
+            "subtype": "",
+            "type": "class"
+          },
+          "pool": [
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.K83gFGhpMjFz0tQ8"
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.nKLwmid3fBduIT2l"
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.MNHowXIb9j4pEqvG"
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.MyKhQEcEAQ7xJ6Rg"
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.r5hUYYQW5pnNhaeR"
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.CxhaJqT46MBKSq7z"
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.dsNLwApwLyr4xBPB"
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.QSpnEo6f0JVE27aY"
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.Mp1eT3VLcFclgQDl"
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.hlsUfjxwSDkL8wAG"
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.classes.Item.NeqpKPQOen03YCFL"
+            }
+          ],
+          "sorting": "m",
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "IB9hmscApbDGCDil",
+        "type": "ScaleValue",
+        "name": "Dé de Fusion",
+        "hint": "",
+        "configuration": {
+          "identifier": "fusion",
+          "type": "dice",
+          "distance": {
+            "units": ""
+          },
+          "scale": {
+            "1": {
+              "number": null,
+              "faces": 4,
+              "modifiers": []
+            },
+            "2": {
+              "number": null,
+              "faces": 6,
+              "modifiers": []
+            },
+            "5": {
+              "number": null,
+              "faces": 8,
+              "modifiers": []
+            },
+            "11": {
+              "number": null,
+              "faces": 10,
+              "modifiers": []
+            },
+            "17": {
+              "number": null,
+              "faces": 12,
+              "modifiers": []
+            }
+          }
+        },
+        "value": {}
+      },
+      {
+        "_id": "yAPc63sFJzSDQLx7",
+        "type": "ScaleValue",
+        "name": "Imprégnations connues",
+        "hint": "",
+        "configuration": {
+          "identifier": "impregnations",
+          "type": "number",
+          "distance": {
+            "units": ""
+          },
+          "scale": {
+            "2": {
+              "value": 3
+            },
+            "5": {
+              "value": 4
+            },
+            "9": {
+              "value": 5
+            },
+            "13": {
+              "value": 6
+            },
+            "17": {
+              "value": 7
+            }
+          }
+        },
+        "value": {}
+      },
+      {
+        "_id": "ifL5jxFI6V69P0t7",
+        "type": "ScaleValue",
+        "name": "Orbitals par option (1 + Surcharge)",
+        "hint": "",
+        "configuration": {
+          "identifier": "surcharge",
+          "type": "number",
+          "distance": {
+            "units": ""
+          },
+          "scale": {
+            "1": {
+              "value": 1
+            },
+            "2": {
+              "value": 3
+            },
+            "5": {
+              "value": 4
+            },
+            "9": {
+              "value": 5
+            },
+            "13": {
+              "value": 6
+            },
+            "17": {
+              "value": 7
+            }
+          }
+        },
+        "value": {}
+      },
+      {
+        "_id": "3pP3BGsqzRMaus5z",
+        "type": "ScaleValue",
+        "name": "Modules par Façonnage",
+        "hint": "",
+        "configuration": {
+          "identifier": "assemblage",
+          "type": "number",
+          "distance": {
+            "units": ""
+          },
+          "scale": {
+            "1": {
+              "value": 1
+            },
+            "5": {
+              "value": 3
+            },
+            "9": {
+              "value": 4
+            },
+            "13": {
+              "value": 5
+            },
+            "17": {
+              "value": 6
+            }
+          }
+        },
+        "value": {}
+      },
+      {
+        "_id": "lNNl67B3Q8OMQmvI",
+        "type": "ScaleValue",
+        "name": "Lancer orbital — Vecteur",
+        "hint": "",
+        "configuration": {
+          "identifier": "vecteur",
+          "type": "distance",
+          "distance": {
+            "units": "ft"
+          },
+          "scale": {
+            "7": {
+              "value": 10
+            },
+            "11": {
+              "value": 15
+            }
+          }
+        },
+        "value": {}
+      },
+      {
+        "_id": "rsrp0ywvAl1XD3Hp",
+        "type": "ScaleValue",
+        "name": "Masse critique (Orbitals par tour)",
+        "hint": "",
+        "configuration": {
+          "identifier": "masse",
+          "type": "number",
+          "distance": {
+            "units": ""
+          },
+          "scale": {
+            "1": {
+              "value": 0
+            },
+            "17": {
+              "value": 1
+            }
+          }
+        },
+        "value": {}
+      },
+      {
+        "_id": "5KmwEOLLzGwcKcD9",
+        "type": "ScaleValue",
+        "name": "Fusion parfaite (Orbitals à l'Initiative)",
+        "hint": "",
+        "configuration": {
+          "identifier": "parfaite",
+          "type": "number",
+          "distance": {
+            "units": ""
+          },
+          "scale": {
+            "1": {
+              "value": 0
+            },
+            "20": {
+              "value": 6
+            }
+          }
+        },
+        "value": {}
+      }
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "heliarque-refonte"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

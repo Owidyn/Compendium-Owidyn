@@ -67,7 +67,63 @@
       "conditions": ""
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Unmatched Might",
+      "img": "icons/equipment/finger/ring-band-engraved-scrolls-gold.webp",
+      "_id": "Tz3vNL1g4sOXVipO",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.mwak.damage",
+            "value": "1",
+            "priority": null,
+            "type": "add",
+            "phase": "initial",
+            "_id": "yPZ7coJL2t69rqTI"
+          },
+          {
+            "key": "system.abilities.str.value",
+            "value": "21",
+            "priority": null,
+            "type": "upgrade",
+            "phase": "initial",
+            "_id": "Q5Lde5a2rplCAzVO"
+          }
+        ],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "createdTime": 1796083200000,
+        "modifiedTime": 1796083200000,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ],
   "ownership": {
     "default": 0
   },

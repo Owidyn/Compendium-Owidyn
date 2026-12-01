@@ -1,0 +1,206 @@
+{
+  "_id": "1MrdGqd7t41fD2Ty",
+  "name": "Présences apaisantes",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-presences-apaisantes.svg",
+  "folder": "0iBC0n4yCAClLDlA",
+  "sort": 6000,
+  "system": {
+    "description": {
+      "value": "<p>Votre matière stellaire protège ceux qui s'en approchent.</p><p><strong>Refuge.</strong> Une créature alliée située à <strong>5 ft</strong> ou moins de l'un de vos Modules stellaires ou de l'un de vos Orbitals libres gagne <strong>+1 AC</strong>. Ce bonus ne se cumule pas avec lui-même.</p><p><strong>Main tendue.</strong> La portée de Réfection stellaire passe à <strong>60 ft</strong>.</p><section class=\"secret\" id=\"secret-esvn5GLYOrgYIZ02\"><p><strong>Note Foundry</strong></p><p>Utilisez l'activité de cette aptitude pour Réfection stellaire à 60 ft. L'effet Refuge (+1 AC) se glisse sur l'allié protégé et se retire quand il s'éloigne.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-presences-apaisantes",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 6 (Soothing Star)",
+    "prerequisites": {
+      "level": 6,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "9BBSb0qdYunTvXUt": {
+        "_id": "9BBSb0qdYunTvXUt",
+        "type": "heal",
+        "name": "Réfection stellaire (Main tendue)",
+        "img": "modules/compendium-owidyn/assets/heliarque/refonte-refection.svg",
+        "sort": 100000,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:refonte-orbitals",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": true,
+            "max": "@scale.heliarque-refonte.surcharge"
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "60",
+          "units": "ft",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "healing": {
+          "number": null,
+          "denomination": null,
+          "bonus": "",
+          "types": [
+            "healing"
+          ],
+          "custom": {
+            "enabled": true,
+            "formula": "1d@scale.heliarque-refonte.fusion.faces + @abilities.cha.mod"
+          },
+          "scaling": {
+            "mode": "whole",
+            "number": 1,
+            "formula": ""
+          }
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "ib9n60M8YcGeIOkL",
+      "name": "Refuge",
+      "img": "modules/compendium-owidyn/assets/heliarque/refonte-presences-apaisantes.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.ac.bonus",
+            "value": "+1",
+            "type": "add",
+            "phase": "initial",
+            "priority": null
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Créature alliée à 5 ft ou moins d'un Module stellaire ou d'un Orbital libre de l'Héliarque : +1 AC. Ce bonus ne se cumule pas avec lui-même.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "compendium-owidyn": {
+          "heliarque": {
+            "key": "refonte-presences:refuge"
+          }
+        }
+      },
+      "start": null,
+      "showIcon": 1
+    }
+  ],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-presences-apaisantes"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

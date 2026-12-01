@@ -1,0 +1,116 @@
+{{!-- Serment vivant: Ferveur, the day's vows, the spends and the deeds of a paladin --}}
+<div class="owidyn-serment-body">
+  {{#unless hasFeat}}
+  <p class="owidyn-serment-empty">Ce personnage n'a pas le don Serment vivant.</p>
+  {{else}}
+  <header class="owidyn-serment-hero{{#if ternie}} ternie{{/if}}">
+    <span class="owidyn-serment-sceau"><i class="fa-solid {{#if ternie}}fa-moon{{else}}fa-sun{{/if}}"></i></span>
+    <div class="owidyn-serment-ferveur">
+      <div class="owidyn-serment-ferveur-top">
+        <label><i class="fa-solid fa-fire-flame-curved"></i> Ferveur</label>
+        <span class="owidyn-serment-valeur"><strong>{{ferveur.value}}</strong> / {{ferveur.max}}</span>
+      </div>
+      <div class="owidyn-serment-flammes" role="meter" aria-valuemin="0" aria-valuenow="{{ferveur.value}}" aria-valuemax="{{ferveur.max}}">
+        {{#each ferveurPips}}<span class="owidyn-serment-flamme{{#if on}} on{{/if}}"></span>{{/each}}
+      </div>
+    </div>
+    <ul class="pills">
+      <li class="pill owidyn-serment-oath"><i class="fa-solid fa-hands-praying"></i><span class="label">{{oath}}</span></li>
+      {{#if ternie}}<li class="pill owidyn-serment-ternie" data-tooltip="Un vœu rompu : aucune dépense de Ferveur avant votre prochain Long Rest"><i class="fa-solid fa-moon"></i><span class="label">Lumière ternie</span></li>{{/if}}
+    </ul>
+  </header>
+
+  <section>
+    <h3><i class="fa-solid fa-scroll"></i> Vœux du jour</h3>
+    {{#if tirage}}
+    <p class="owidyn-serment-hint">Prononcez {{nombre}} vœu{{#if (gt nombre 1)}}x{{/if}} parmi ce tirage. Un vœu mineur tenu rapporte 1 Ferveur, un vœu majeur 2.</p>
+    <ul class="owidyn-serment-voeux">
+      {{#each tirage}}
+      <li class="owidyn-serment-voeu{{#if majeur}} majeur{{/if}}">
+        <label>
+          <input type="checkbox" name="voeu" value="{{id}}" {{#unless @root.isOwner}}disabled{{/unless}}>
+          <span class="owidyn-serment-medaillon" data-tooltip="{{principe}}"><i class="{{icone}}"></i></span>
+          <span class="texte">{{texte}}<small>{{principe}}</small></span>
+          <span class="owidyn-serment-badge">{{#if majeur}}Majeur{{else}}Mineur{{/if}} · +{{gain}}</span>
+        </label>
+      </li>
+      {{/each}}
+    </ul>
+    {{#if isOwner}}<div class="owidyn-serment-actions"><button type="button" class="owidyn-serment-primary" data-action="prononcer"><i class="fa-solid fa-hands-praying"></i> Prononcer</button></div>{{/if}}
+    {{else if voeux}}
+    <ul class="owidyn-serment-voeux">
+      {{#each voeux}}
+      <li class="owidyn-serment-voeu{{#if majeur}} majeur{{/if}}{{#if tenu}} tenu{{/if}}{{#if rompu}} rompu{{/if}}" data-index="{{index}}">
+        <div class="ligne">
+          <span class="owidyn-serment-medaillon" data-tooltip="{{principe}}"><i class="{{icone}}"></i></span>
+          <span class="texte">{{texte}}<small>{{principe}}</small></span>
+          <span class="owidyn-serment-badge">{{#if majeur}}Majeur{{else}}Mineur{{/if}} · +{{gain}}</span>
+        </div>
+        <div class="owidyn-serment-actions">
+          {{#if attente}}
+          {{#if @root.isOwner}}
+          <button type="button" class="owidyn-serment-tenir" data-action="tenu"><i class="fa-solid fa-check"></i> Tenu</button>
+          <button type="button" class="owidyn-serment-rompre" data-action="rompu"><i class="fa-solid fa-xmark"></i> Rompu</button>
+          {{else}}<span class="owidyn-serment-etat">En attente</span>{{/if}}
+          {{else}}
+          <span class="owidyn-serment-etat">{{#if tenu}}<i class="fa-solid fa-check"></i> Tenu · +{{gagne}} Ferveur{{else}}<i class="fa-solid fa-xmark"></i> Rompu{{/if}}</span>
+          {{#if @root.isGM}}<button type="button" data-action="annuler" data-tooltip="Remettre le vœu en attente"><i class="fa-solid fa-gavel"></i> Annuler</button>{{/if}}
+          {{/if}}
+        </div>
+      </li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="owidyn-serment-empty">Aucun tirage : les vœux sont tirés à la fin de votre prochain Long Rest.</p>
+    {{/if}}
+  </section>
+
+  <section>
+    <h3><i class="fa-solid fa-fire-flame-curved"></i> Dépenses de Ferveur</h3>
+    <ul class="owidyn-serment-depenses">
+      {{#each depenses}}
+      <li{{#unless possible}} class="impossible"{{/unless}}>
+        <span class="cout" data-tooltip="Coût en Ferveur">{{cout}}</span>
+        <span class="texte"><strong>{{nom}}</strong>{{#if anciens}} <i class="fa-solid fa-leaf" data-tooltip="Oath of the Ancients"></i>{{/if}}<small>{{texte}}</small></span>
+        <button type="button" data-action="depense" data-key="{{id}}" {{#unless possible}}disabled{{/unless}}>Utiliser</button>
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+
+  <section>
+    <h3><i class="fa-solid fa-crown"></i> Hauts faits et titres</h3>
+    <p class="owidyn-serment-hint">
+      Titres portés : {{portes}}/{{portables}}.
+      {{#if libre}}Vous pouvez en changer jusqu'à ce que vous prononciez vos vœux.{{else}}Vous en changerez après votre prochain Long Rest.{{/if}}
+    </p>
+    <ul class="owidyn-serment-titres">
+      {{#each titres}}
+      <li class="owidyn-serment-titre{{#if porte}} porte{{/if}}{{#if debloque}} debloque{{/if}}">
+        <div class="ligne">
+          <span class="owidyn-serment-blason"><i class="fa-solid {{#if porte}}fa-crown{{else if debloque}}fa-award{{else}}fa-lock{{/if}}"></i></span>
+          <strong>{{nom}}</strong>{{#if anciens}} <i class="fa-solid fa-leaf" data-tooltip="Oath of the Ancients"></i>{{/if}}
+          {{#if porte}}<span class="owidyn-serment-badge porte"><i class="fa-solid fa-crown"></i> Porté</span>{{else if debloque}}<span class="owidyn-serment-badge">Débloqué</span>{{/if}}
+          <span class="boutons">
+            {{#if utilisable}}<button type="button" data-action="activite" data-key="{{activite}}" {{#unless usesLeft}}disabled{{/unless}} data-tooltip="Une fois par Long Rest">Utiliser ({{usesLeft}})</button>{{/if}}
+            {{#if peutPorter}}<button type="button" class="owidyn-serment-primary" data-action="porter" data-id="{{id}}"><i class="fa-solid fa-crown"></i> Porter</button>{{/if}}
+            {{#if peutRetirer}}<button type="button" data-action="retirer" data-id="{{id}}">Retirer</button>{{/if}}
+          </span>
+        </div>
+        <div class="progression">
+          <div class="meter progress owidyn-serment-meter small" role="meter" aria-valuemin="0" aria-valuenow="{{valeur}}" aria-valuemax="{{seuil}}" style="--bar-percentage: {{pct}}%"></div>
+          <span class="valeur">{{valeur}}/{{seuil}} {{condition}}</span>
+          {{#if @root.isGM}}
+          <span class="mj">
+            <button type="button" class="unbutton" data-action="compteur" data-key="{{compteur}}" data-delta="-1" data-tooltip="−1 (MJ)"><i class="fa-solid fa-minus" inert></i></button>
+            <button type="button" class="unbutton" data-action="compteur" data-key="{{compteur}}" data-delta="1" data-tooltip="{{#if (eq compteur 'faits')}}Accorder un haut fait (MJ){{else}}+1 (MJ){{/if}}"><i class="fa-solid fa-plus" inert></i></button>
+          </span>
+          {{/if}}
+        </div>
+        <p class="bonus">{{bonus}}</p>
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+  {{/unless}}
+</div>

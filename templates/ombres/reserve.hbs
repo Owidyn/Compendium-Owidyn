@@ -1,0 +1,111 @@
+{{!-- Réserve d'ombres: the shadows shown like the members of a dnd5e group sheet --}}
+{{#*inline "shadow"}}
+<li class="owidyn-ombres-member{{#if present}} present{{/if}}" data-id="{{id}}">
+  <div class="vitals card" style="--underlay: {{underlay}}">
+    <div class="portrait"><img src="{{img}}" alt="{{name}}"></div>
+    <div class="bars">
+      <strong class="name">
+        <a data-action="fiche" data-tooltip="Ouvrir la fiche">{{name}}</a>
+        {{#if present}}<span class="owidyn-ombres-tag"><i class="fa-solid fa-ghost"></i> En jeu{{#if scene}} · {{scene}}{{/if}}</span>{{/if}}
+      </strong>
+      <ul class="pills">
+        <li class="pill transparent"><span class="label">CR</span><span class="separator">|</span><span class="value">{{cr}}</span></li>
+        {{#if type}}<li class="pill transparent"><span class="label">{{type}}</span></li>{{/if}}
+        {{#if size}}<li class="pill transparent"><span class="label">{{size}}</span></li>{{/if}}
+      </ul>
+      <div class="hp-bar bar">
+        <label>HP</label>
+        <div class="meter hit-points progress meter-sm" role="meter" aria-valuemin="0" aria-valuenow="{{hp.value}}" aria-valuemax="{{hp.max}}" style="--bar-percentage: {{hp.pct}}%"></div>
+        <div class="values"><span class="value">{{hp.value}}</span><span class="separator">&sol;</span><span class="max">{{hp.max}}</span>{{#if hp.temp}} <span class="temp" data-tooltip="Temporary Hit Points">+{{hp.temp}}</span>{{/if}}</div>
+      </div>
+      {{#if hd}}
+      <div class="hd-bar bar">
+        <label>HD</label>
+        <div class="meter hit-dice progress meter-sm" role="meter" aria-valuemin="0" aria-valuenow="{{hd.value}}" aria-valuemax="{{hd.max}}" style="--bar-percentage: {{hd.pct}}%"></div>
+        <div class="values"><span class="value">{{hd.value}}</span><span class="separator">&sol;</span><span class="max">{{hd.max}}</span></div>
+      </div>
+      {{/if}}
+    </div>
+    <div class="controls">
+      <button type="button" class="unbutton" data-action="fiche" data-tooltip="Fiche"><i class="fa-solid fa-id-card" inert></i></button>
+      <button type="button" class="unbutton danger" data-action="liberer" data-tooltip="Libérer pour toujours"><i class="fa-solid fa-dove" inert></i></button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="info">
+      <div data-tooltip="Armor Class"><i class="fa-solid fa-shield"></i><span class="value">{{ac}}</span></div>
+      <div data-tooltip="{{speedTooltip}}"><i class="fa-solid fa-shoe-prints"></i><span class="value">{{speed}}</span></div>
+    </div>
+    <div class="info">
+      {{#each skills}}
+      <div>
+        <a class="rollable" data-action="roll" data-type="skill" data-key="{{key}}" data-tooltip="{{label}}"><i class="{{icon}}" inert></i></a>
+        <div class="skill"><span class="roll">{{total}}</span><span class="passive">({{passive}})</span></div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+  <div class="owidyn-ombres-details">
+    <ul class="owidyn-ombres-abilities">
+      {{#each abilities}}
+      <li><a class="rollable" data-action="roll" data-type="ability" data-key="{{key}}" data-tooltip="{{label}}"><span class="abbr">{{abbr}}</span><span class="mod">{{mod}}</span></a></li>
+      {{/each}}
+    </ul>
+    {{#if senses}}<p><i class="fa-solid fa-eye"></i> {{senses}}</p>{{/if}}
+    {{#if otherSpeeds}}<p><i class="fa-solid fa-feather"></i> {{otherSpeeds}}</p>{{/if}}
+  </div>
+  <div class="owidyn-ombres-actions">
+    {{#if present}}
+    <button type="button" data-action="lien" data-tooltip="Voir par ses yeux jusqu'au début de votre prochain tour"><i class="fa-solid fa-eye"></i> Lien télépathique <small>(Bonus Action)</small></button>
+    <button type="button" data-action="renvoyer" data-tooltip="Renvoyer l'ombre dans la réserve"><i class="fa-solid fa-person-walking-arrow-loop-left"></i> Renvoyer</button>
+    {{else if @root.present}}
+    <button type="button" class="owidyn-ombres-primary" data-action="echanger" {{#unless @root.hasUses}}disabled{{/unless}} data-tooltip="Remplace l'ombre en jeu ; dépense une utilisation"><i class="fa-solid fa-right-left"></i> Échanger <small>(Bonus Action, 1 utilisation)</small></button>
+    {{else}}
+    <button type="button" class="owidyn-ombres-primary" data-action="invoquer" {{#unless @root.hasUses}}disabled{{/unless}} data-tooltip="Dépense une utilisation"><i class="fa-solid fa-hand-sparkles"></i> Invoquer <small>(action, 1 utilisation)</small></button>
+    {{/if}}
+  </div>
+</li>
+{{/inline}}
+<div class="owidyn-ombres-body">
+  {{#unless hasFeat}}
+  <p class="owidyn-ombres-empty">Ce personnage n'a pas le don Gardien des ombres.</p>
+  {{else}}
+  <header class="owidyn-ombres-hero">
+    <div class="owidyn-ombres-gauge">
+      <span class="owidyn-ombres-gauge-label"><i class="fa-solid fa-ghost"></i> Réserve</span>
+      <span class="owidyn-ombres-pips" role="meter" aria-valuemin="0" aria-valuenow="{{count}}" aria-valuemax="{{capacity}}">
+        {{#each reserveSlots}}<i class="fa-solid fa-ghost{{#if filled}} filled{{/if}}"></i>{{/each}}
+      </span>
+      <strong>{{count}}/{{capacity}}</strong>
+    </div>
+    <div class="owidyn-ombres-gauge">
+      <span class="owidyn-ombres-gauge-label"><i class="fa-solid fa-hand-sparkles"></i> Utilisations</span>
+      <span class="owidyn-ombres-pips" role="meter" aria-valuemin="0" aria-valuenow="{{uses.value}}" aria-valuemax="{{uses.max}}">
+        {{#each useSlots}}<span class="owidyn-ombres-orb{{#if filled}} filled{{/if}}"></span>{{/each}}
+      </span>
+      <strong>{{uses.value}}/{{uses.max}}</strong>
+      <small>invoquer ou échanger · Long Rest</small>
+    </div>
+  </header>
+
+  <section>
+    <h3><i class="fa-solid fa-eye"></i> En jeu</h3>
+    {{#if present}}
+    <menu class="owidyn-ombres-members">{{> shadow present}}</menu>
+    {{else}}
+    <p class="owidyn-ombres-empty">Aucune ombre en jeu.</p>
+    {{/if}}
+  </section>
+
+  <section>
+    <h3><i class="fa-solid fa-moon"></i> Réserve</h3>
+    {{#if stock.length}}
+    <menu class="owidyn-ombres-members">
+      {{#each stock}}{{> shadow}}{{/each}}
+    </menu>
+    {{else}}
+    <p class="owidyn-ombres-empty">{{#if present}}Aucune autre ombre en réserve.{{else}}Aucune ombre : réduisez une créature non-joueur à 0 Hit Points, puis tentez l'extraction de son ombre.{{/if}}</p>
+    {{/if}}
+  </section>
+  {{/unless}}
+</div>

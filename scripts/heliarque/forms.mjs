@@ -8,7 +8,7 @@
  */
 import { asGM, registerGM } from './socket.mjs';
 import { addDestroyed, restore } from './orbitals.mjs';
-import { FORMS, HELIARQUE_VERSION, MODULE_ID, choose, escape, featureItem, formKey, formTokenOf, formTokens, isActiveGM, knownForms,
+import { FORMS, FORM_HINTS, FORM_ICONS, HELIARQUE_VERSION, MODULE_ID, choose, escape, featureItem, formKey, formTokenOf, formTokens, isActiveGM, knownForms,
   levelOf, meta, notify, orbitalData, scaleOf, subclassOf, summonerOf, turnKey } from './util.mjs';
 import { centerOf, docOf, within } from './geometry.mjs';
 
@@ -267,7 +267,8 @@ export async function reconfigureFlow(token, { free = false } = {}) {
   const summoner = summonerOf(token.actor);
   if (!summoner) throw new Error('Héliarque introuvable pour cette Forme.');
   const current = formKey(token.actor);
-  const options = knownForms(summoner).filter(f => f !== current).map(f => ({ value: f, label: FORMS[f] }));
+  const options = knownForms(summoner).filter(f => f !== current)
+    .map(f => ({ value: f, label: FORMS[f], img: FORM_ICONS[f], hint: FORM_HINTS[f] }));
   const form = await choose(`Reconfiguration — ${token.name}`, options, { prompt: 'Nouvelle Forme (les Hit Points actuels sont conservés) :' });
   if (!form) return null;
   let bearerUuid = null;

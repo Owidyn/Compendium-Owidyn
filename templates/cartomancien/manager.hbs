@@ -1,82 +1,101 @@
 <div class="cartomancien-manager-body">
-  <header class="cartomancien-summary">
-    <div><strong>{{actorName}}</strong> — Cartomancien niveau {{level}}</div>
-    <div>PB +{{pb}} · Main {{handCount}}/{{pb}} · Changements de sort disponibles : {{replacementCredits}}</div>
+  <header class="ct-header">
+    <img class="ct-emblem" src="modules/compendium-owidyn/assets/cartomancien/cartomancien.svg" alt="">
+    <div class="ct-title">
+      <h2>{{actorName}}</h2>
+      <span>Cartomancien · niveau {{level}}</span>
+    </div>
+    <dl class="ct-stats">
+      <div><dt>Main</dt><dd>{{handCount}}<small>/{{pb}}</small></dd></div>
+      <div><dt>Deck</dt><dd>{{deckAvailable}}<small>/{{deckTotal}}</small></dd></div>
+      <div><dt>Défausse</dt><dd>{{discardCount}}</dd></div>
+      <div><dt>Changements de sort</dt><dd>{{replacementCredits}}</dd></div>
+    </dl>
   </header>
 
   {{#unless initialized}}
-  <div class="cartomancien-warning">
-    Le deck n'est pas encore initialisé pour ce personnage.
-  </div>
+  <div class="ct-banner"><i class="fa-solid fa-circle-info"></i> Le deck n'est pas encore initialisé pour ce personnage : cliquez sur <strong>Initialiser</strong>.</div>
   {{/unless}}
+  {{#if restPending}}<div class="ct-banner"><i class="fa-solid fa-moon"></i> Repos terminé : la main reste à renouveler. <button type="button" data-action="resumeRest">Renouveler la main</button></div>{{/if}}
+  {{#if redrawPending}}<div class="ct-banner"><i class="fa-solid fa-shuffle"></i> Recomposition en cours : remettez trois cartes dans le deck. <button type="button" data-action="resumeRedraw">Terminer la recomposition</button></div>{{/if}}
+  {{#if jackpotPending}}<div class="ct-banner ct-banner--gold"><i class="fa-solid fa-sack-dollar"></i> Jackpot : {{jackpotPending}} sort(s) restant(s). <button type="button" data-action="resumeJackpot">Reprendre le Jackpot</button></div>{{/if}}
 
-  <div class="cartomancien-actions">
-    <button type="button" data-action="sync"><i class="fa-solid fa-arrows-rotate"></i> Initialiser / Synchroniser</button>
-    <button type="button" data-action="reset" {{#unless initialized}}disabled{{/unless}}><i class="fa-solid fa-rotate-left"></i> Réinitialiser le deck</button>
-    <button type="button" data-action="draw" {{#unless canDraw}}disabled{{/unless}}><i class="fa-solid fa-hand"></i> Piocher 1 carte</button>
+  <nav class="ct-actions">
+    <button type="button" data-action="draw" {{#unless canDraw}}disabled{{/unless}}><i class="fa-solid fa-hand"></i> Piocher une carte</button>
     <button type="button" data-action="longRest" {{#unless initialized}}disabled{{/unless}}><i class="fa-solid fa-moon"></i> Long Rest</button>
-    <button type="button" data-action="cantrips">Choisir les sorts mineurs</button>
-  </div>
+    <button type="button" data-action="cantrips"><i class="fa-solid fa-wand-sparkles"></i> Sorts mineurs</button>
+    <button type="button" data-action="sync"><i class="fa-solid fa-arrows-rotate"></i> {{#if initialized}}Synchroniser{{else}}Initialiser{{/if}}</button>
+    <button type="button" class="ct-quiet" data-action="reset" {{#unless initialized}}disabled{{/unless}} data-tooltip="Remet toutes les cartes dans le deck et pioche une nouvelle main"><i class="fa-solid fa-rotate-left"></i> Réinitialiser</button>
+  </nav>
 
-  {{#if restPending}}<div class="cartomancien-warning">Repos terminé : la main reste à renouveler. <button type="button" data-action="resumeRest">Renouveler la main</button></div>{{/if}}
-  {{#if redrawPending}}<div class="cartomancien-warning">Recomposition en cours : remets trois cartes dans le deck. <button type="button" data-action="resumeRedraw">Terminer la recomposition</button></div>{{/if}}
-  {{#if jackpotPending}}<div class="cartomancien-warning">Jackpot : {{jackpotPending}} sort(s) restant(s). <button type="button" data-action="resumeJackpot">Reprendre le Jackpot</button></div>{{/if}}
-
-  <section class="cartomancien-columns">
-    <div class="cartomancien-column">
-      <h3>Deck <span>{{deckAvailable}} disponibles / {{deckTotal}}</span></h3>
-      <div class="cartomancien-list">
-        {{#each deckCards}}
-        <article class="cartomancien-card {{#if drawn}}drawn{{/if}}">
-          <div class="cartomancien-card-main">
-            <strong>{{name}}</strong>
-            <small>Sort niv. {{spellLevel}}</small>
-            <div class="cartomancien-spell">{{spellName}}</div>
-          </div>
-          <button type="button" data-action="assign" data-arcana="{{index}}">{{#if hasSpell}}Changer{{else}}Lier un sort{{/if}}</button>
-        </article>
-        {{/each}}
-      </div>
-    </div>
-
-    <div class="cartomancien-column cartomancien-hand-column">
-      <h3>Main <span>{{handCount}} carte(s)</span></h3>
-      <div class="cartomancien-list">
-        {{#if mysteryCard}}
-        <article class="cartomancien-card in-hand">
-          <div class="cartomancien-card-main"><strong>Carte Mystère</strong><small>HIT THE JACKPOT · Série de 7 : {{jackpotStreak}}/3</small></div>
-          <button type="button" data-action="jackpot">Jouer</button>
-        </article>
-        {{/if}}
-        {{#each handCards}}
-        <article class="cartomancien-card in-hand">
-          <div class="cartomancien-card-main">
-            <strong>{{name}}</strong>
-            <small>Sort niv. {{spellLevel}}</small>
-            {{#if coupEclat}}<small>Coup d'éclat : prochain sort au niveau 9</small>{{/if}}
-            <div class="cartomancien-spell">{{spellName}}</div>
-          </div>
-          <button type="button" data-action="cast" data-card-id="{{id}}" {{#unless hasSpell}}disabled{{/unless}}><i class="fa-solid fa-wand-magic-sparkles"></i> Lancer</button>
-        </article>
-        {{else}}
-        <p class="cartomancien-empty">Main vide.</p>
-        {{/each}}
-      </div>
-    </div>
-
-    <div class="cartomancien-column">
-      <h3>Défausse <span>{{discardCount}} carte(s)</span></h3>
-      <div class="cartomancien-list">
-        {{#if discardCount}}
-        <p class="cartomancien-empty">Le contenu de la défausse est volontairement masqué. Tu sais seulement qu'elle contient {{discardCount}} carte(s).</p>
-        {{else}}
-        <p class="cartomancien-empty">Défausse vide.</p>
-        {{/if}}
-      </div>
+  <section class="ct-table">
+    <h3><i class="fa-solid fa-hand-sparkles"></i> Main</h3>
+    <div class="ct-hand">
+      {{#if mysteryCard}}
+      <article class="ct-card ct-card--mystery">
+        <div class="ct-face">
+          <span class="ct-roman">?</span>
+          <span class="ct-sigil"><i class="fa-solid fa-question"></i></span>
+          <strong class="ct-name">Carte Mystère</strong>
+          <span class="ct-level">Jackpot</span>
+        </div>
+        <p class="ct-spell">HIT THE JACKPOT · Série de 7 : {{jackpotStreak}}/3</p>
+        <button type="button" data-action="jackpot"><i class="fa-solid fa-dice"></i> Jouer</button>
+      </article>
+      {{/if}}
+      {{#each handCards}}
+      <article class="ct-card" data-level="{{spellLevel}}">
+        <div class="ct-face">
+          <span class="ct-roman">{{roman}}</span>
+          <span class="ct-sigil"><i class="fa-solid fa-{{icon}}"></i></span>
+          <strong class="ct-name">{{title}}</strong>
+          <span class="ct-level">Niveau {{spellLevel}}</span>
+          {{#if coupEclat}}<span class="ct-ribbon" data-tooltip="Coup d'éclat : le prochain sort est lancé au niveau 9">Éclat</span>{{/if}}
+        </div>
+        <p class="ct-spell">{{spellName}}</p>
+        <button type="button" data-action="cast" data-card-id="{{id}}" {{#unless hasSpell}}disabled{{/unless}}><i class="fa-solid fa-wand-magic-sparkles"></i> Lancer</button>
+      </article>
+      {{/each}}
+      {{#each emptySlots}}
+      <div class="ct-slot"><i class="fa-regular fa-square-dashed"></i><span>Place libre</span></div>
+      {{/each}}
     </div>
   </section>
 
-  <footer class="cartomancien-note">
-    Chaque carte représente un sort préparé de son niveau : un sort déjà sur la fiche, ou un sort de la Spell List du Cartomancien, ajouté à la fiche en le liant. En la jouant, tu peux choisir parmi tous tes sorts préparés de son niveau. L'influx est proposé au lancement ; Le Monde peut lancer tout sort préparé au niveau 9 à partir du niveau 20.
+  <div class="ct-lower">
+    <section class="ct-deck">
+      <h3><i class="fa-solid fa-layer-group"></i> Deck <span>{{deckAvailable}} disponibles sur {{deckTotal}}</span></h3>
+      <div class="ct-deck-grid">
+        {{#each deckCards}}
+        <article class="ct-mini {{#if drawn}}is-drawn{{/if}}" data-level="{{spellLevel}}">
+          <div class="ct-mini-face">
+            <span class="ct-roman">{{roman}}</span>
+            <i class="fa-solid fa-{{icon}}"></i>
+            <span class="ct-mini-level">{{spellLevel}}</span>
+          </div>
+          <div class="ct-mini-text">
+            <strong>{{title}}</strong>
+            <small>{{spellName}}</small>
+          </div>
+          <button type="button" data-action="assign" data-arcana="{{index}}" data-tooltip="{{#if hasSpell}}Changer le sort lié{{else}}Lier un sort{{/if}}"><i class="fa-solid {{#if hasSpell}}fa-pen{{else}}fa-link{{/if}}"></i></button>
+        </article>
+        {{else}}
+        <p class="ct-empty">Le deck est vide : initialisez-le.</p>
+        {{/each}}
+      </div>
+    </section>
+
+    <section class="ct-discard">
+      <h3><i class="fa-solid fa-box-archive"></i> Défausse</h3>
+      <div class="ct-pile">
+        {{#each discardPile}}<span class="ct-back"></span>{{/each}}
+        {{#unless discardCount}}<span class="ct-back is-empty"></span>{{/unless}}
+      </div>
+      <p class="ct-pile-count">{{#if discardCount}}<strong>{{discardCount}}</strong> carte(s), face cachée{{else}}Défausse vide{{/if}}</p>
+    </section>
+  </div>
+
+  <footer class="ct-note">
+    Chaque carte représente un sort préparé de son niveau : un sort déjà sur la fiche, ou un sort de la Spell List du Cartomancien, ajouté à la fiche en le liant. En la jouant, vous pouvez choisir parmi tous vos sorts préparés de son niveau. L'influx est proposé au lancement ; Le Monde peut lancer tout sort préparé au niveau 9 à partir du niveau 20.
   </footer>
 </div>

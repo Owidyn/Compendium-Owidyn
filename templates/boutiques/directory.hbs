@@ -11,7 +11,7 @@
 
 <ol class="directory-list owidyn-shops-list">
     {{#each shops}}
-    <li class="directory-item entry flexrow owidyn-shop-entry" data-shop-id="{{ id }}">
+    <li class="directory-item entry flexrow owidyn-shop-entry {{#unless visible}}is-hidden{{/unless}}" data-shop-id="{{ id }}">
         <i class="owidyn-shop-icon {{ icon }}" inert></i>
         <a class="entry-name ellipsis" data-action="open" data-tooltip="{{ template }} · {{ count }} article(s)">{{ name }}</a>
         {{#if @root.isGM}}

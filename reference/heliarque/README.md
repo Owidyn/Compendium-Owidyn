@@ -1,4 +1,4 @@
-# Héliarque — Soothing Star (contenu 2.5.0)
+# Héliarque — Soothing Star (contenu 2.7.0)
 
 Partie du module **Compendium Owidyn** : scripts dans `scripts/heliarque/`, icônes dans `assets/heliarque/`, contenu généré par `tools/heliarque/`.
 
@@ -35,6 +35,23 @@ Les flags de l'Héliarque sont rangés sous `flags.compendium-owidyn.heliarque`.
 - **Aptitudes.** Translation et Passage orbital, Dérivation structurelle, Constellation mobile et Reconfiguration fluide, Commandement parallèle, Réacteur autonome, Supernova, Incarnations du Corps orbital, NOT YET.
 - **Propositions dans le chat** : Sillage apaisant après une Commande ou une Technique depuis un Satellite, Réaction supercritique, Surplus critique.
 - **Noyau supercritique.** Les dégâts Fire et Force des aptitudes de l'Héliarque ignorent la résistance.
+
+## Héliarque (refonte)
+
+La classe **Héliarque (refonte)** suit le document Homebrewery révisé [`heliarque-v3-revision.md`](heliarque-v3-revision.md) (changements listés dans [`../REVISIONS.md`](../REVISIONS.md)). Elle est dans le compendium **Classes**, dossier *Héliarque (refonte)*, à côté de l'Héliarque à Formes, et n'utilise que des données natives de dnd5e : aucun script du module ne la pilote.
+
+| Élément | Implémentation |
+| --- | --- |
+| Progression 1–20 | Avancements : PV d8, maîtrises (STR/CHA, armes courantes et de guerre, armures légères et intermédiaires, boucliers), Weapon Mastery 2, aptitudes par niveau, Discipline au niveau 3, Feats 4/8/12/16, Epic Boon 19 |
+| Dé de Fusion, Imprégnations, Surcharge | Valeurs d'échelle `@scale.heliarque-refonte.fusion`, `.impregnations`, `.surcharge` (1 + PB à partir du niveau 2), `.assemblage`, `.masse`, `.parfaite` |
+| Orbitals | Compteur de l'aptitude *Orbitals* (`feat:refonte-orbitals`) : Orbitals libres, max = niv + CHA (min 1) ; repos court : PB ; repos long : tout ; début de tour : Masse critique ; Initiative : Fusion parfaite |
+| Surcharge | Mise à l'échelle de la consommation : un Orbital et un Dé de Fusion de plus par palier |
+| Engager un Orbital | L'Orbital quitte le compteur ; *Libérer un Orbital engagé* l'y remet ; *Maintenir les engagements* retire après un repos ceux qui sont encore engagés |
+| Façonnage stellaire | Invocation de pions *Module stellaire* (Creatures › Construct), un par Orbital engagé |
+| Imprégnations | Onze aptitudes (sous-type *Imprégnation stellaire*), choisies par avancement ; activité *Enchant* (Propulsion : effet attaché à l'objet) ou effet sur un Module (Surdensité) |
+| Disciplines | Soothing Star et Cruel Sun (`classIdentifier: heliarque-refonte`) |
+
+Les identifiants de la refonte commencent par `refonte-` : les scripts de l'Héliarque à Formes, qui cherchent leurs aptitudes par identifiant, ne la voient pas. Sources : `tools/heliarque/content/refonte.mjs` et `refonte-disciplines.mjs` ; tests : `tests/heliarque/refonte.test.mjs`.
 
 ## Développement
 

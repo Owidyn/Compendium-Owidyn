@@ -1,0 +1,222 @@
+{
+  "_id": "nKLwmid3fBduIT2l",
+  "name": "Condensation",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-imp-condensation.svg",
+  "folder": "eon1Kenl89dsELAQ",
+  "sort": 200,
+  "system": {
+    "description": {
+      "value": "<p><strong>Objet : Weapon</strong></p><p>Lorsque le porteur inflige les dégâts de l'arme, il peut remplacer leur type par <strong>Force</strong>.</p><section class=\"secret\" id=\"secret-0Ui4QV72rruV9hIK\"><p><strong>Note Foundry</strong></p><p>L'enchantement ajoute Force aux types de dégâts de l'arme : le jet de dégâts propose de choisir le type.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-impregnation-condensation",
+    "type": {
+      "value": "class",
+      "subtype": "impregnation"
+    },
+    "requirements": "Héliarque (refonte) 2",
+    "prerequisites": {
+      "level": null,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "bre9VPnwDdyTc7IX": {
+        "_id": "bre9VPnwDdyTc7IX",
+        "type": "enchant",
+        "name": "Imprégner",
+        "img": "modules/compendium-owidyn/assets/heliarque/refonte-imp-condensation.svg",
+        "sort": 100000,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:refonte-orbitals",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "spec",
+          "special": "Tant que l'Orbital reste engagé",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "8BvzGggQcstXq1wJ",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          }
+        ],
+        "range": {
+          "value": "",
+          "units": "touch",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "enchant": {
+          "identifier": ""
+        },
+        "restrictions": {
+          "allowMagical": true,
+          "categories": [],
+          "properties": [],
+          "type": "weapon"
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "8BvzGggQcstXq1wJ",
+      "name": "Imprégnation : Condensation",
+      "img": "modules/compendium-owidyn/assets/heliarque/refonte-imp-condensation.svg",
+      "type": "enchantment",
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "value": "{} (Condensation)",
+            "type": "override",
+            "phase": "initial",
+            "priority": null
+          },
+          {
+            "key": "system.description.value",
+            "value": "{}<p><strong>Imprégnation stellaire : Condensation.</strong> Lorsque le porteur inflige les dégâts de l'arme, il peut remplacer leur type par <strong>Force</strong>.</p>",
+            "type": "override",
+            "phase": "initial",
+            "priority": null
+          },
+          {
+            "key": "system.damage.base.types",
+            "value": "force",
+            "type": "add",
+            "phase": "initial",
+            "priority": null
+          }
+        ]
+      },
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "compendium-owidyn": {
+          "heliarque": {
+            "key": "refonte-impregnation:condensation"
+          }
+        }
+      },
+      "start": null,
+      "showIcon": 1
+    }
+  ],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-impregnation-condensation"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

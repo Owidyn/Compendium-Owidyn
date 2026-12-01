@@ -1,0 +1,246 @@
+{
+  "_id": "XhPiWUk7bqDFSRCL",
+  "name": "Sunscar",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-sunscar.svg",
+  "folder": "sG0GCYt1y3uYG7Xq",
+  "sort": 10000,
+  "system": {
+    "description": {
+      "value": "<p>Lorsque vous dépensez un Orbital pour Lancer orbital, vous pouvez laisser une <strong>Sunscar</strong> centrée sur la cible pendant 1 minute. Une Sunscar est une sphère de <strong>10 ft de rayon</strong>. Vous ne pouvez en posséder qu'une seule à la fois : en créer une nouvelle fait disparaître la précédente.</p><p><strong>Radiation.</strong> La première fois pendant un tour qu'une créature hostile entre dans la Sunscar ou y commence son tour, elle subit <strong>2 Dés de Fusion de Fire ou Force damage</strong>, à votre choix.</p><p><strong>Cendre gravitationnelle.</strong> La Sunscar est Difficult Terrain pour les créatures hostiles.</p><p><strong>Point de combustion.</strong> La Sunscar peut servir de point d'origine à vos aptitudes d'Héliarque, comme l'un de vos Orbitals libres.</p><section class=\"secret\" id=\"secret-CZ6xZTlpevHjmxG7\"><p><strong>Note Foundry</strong></p><p>L'activité Sunscar place le gabarit de 10 ft ; Radiation lance les dégâts quand une créature y entre ou y commence son tour.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-sunscar",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 10 (Cruel Sun)",
+    "prerequisites": {
+      "level": 10,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "O0ZQTaeG82XkABIK": {
+        "_id": "O0ZQTaeG82XkABIK",
+        "type": "utility",
+        "name": "Sunscar",
+        "img": "",
+        "sort": 100000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "Lorsque vous dépensez un Orbital pour Lancer orbital",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "",
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "radius",
+            "size": "10",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "space",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "zB6KJ0vi9Zau4hyo": {
+        "_id": "zB6KJ0vi9Zau4hyo",
+        "type": "damage",
+        "name": "Radiation",
+        "img": "",
+        "sort": 200000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "Première fois par tour qu'une créature hostile entre dans la Sunscar ou y commence son tour",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "",
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "1",
+            "type": "enemy",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "damage": {
+          "critical": {
+            "allow": false,
+            "bonus": ""
+          },
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "fire",
+                "force"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "2d@scale.heliarque-refonte.fusion.faces"
+              },
+              "scaling": {
+                "mode": "",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-sunscar"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

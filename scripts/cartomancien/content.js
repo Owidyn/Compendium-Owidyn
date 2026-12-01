@@ -1,7 +1,7 @@
 import { PACKS } from "../owidyn/compendiums.mjs";
 
 export const MODULE_ID = "compendium-owidyn";
-export const CONTENT_VERSION = "0.4.1";
+export const CONTENT_VERSION = "0.4.3";
 
 export const CARTOMANCIEN_SPELLS = {
   0: [
@@ -222,8 +222,28 @@ function featureData(id, name, description, {
   };
 }
 
+/**
+ * Starting equipment of the brew: (A) the kit below, or (B) 50 GP (the class wealth, as dnd5e's classes).
+ * The tarot deck itself is the Tarots feature (the deck of Foundry cards), so it is not an item here.
+ */
+const STARTING_WEALTH = "50";
+const EQUIPMENT = id => `Compendium.dnd5e.equipment24.Item.${id}`;
+const STARTING_EQUIPMENT = [
+  { _id: "CrtmEquipAnd0001", type: "AND", requiresProficiency: false, group: "", sort: 100000 },
+  ...[
+    ["CrtmEquipArmor01", "linked", EQUIPMENT("phbarmLeatherArm"), null],
+    ["CrtmEquipDagger1", "linked", EQUIPMENT("phbwepDagger0000"), null],
+    ["CrtmEquipCards01", "linked", EQUIPMENT("phbgstPlayingcar"), null],
+    ["CrtmEquipDice001", "linked", EQUIPMENT("phbgstDice000000"), null],
+    ["CrtmEquipPack001", "linked", EQUIPMENT("phbagExplorersPa"), null],
+    ["CrtmEquipGold001", "currency", "gp", 15]
+  ].map(([_id, type, key, count], i) => ({
+    _id, type, key, count, requiresProficiency: false, group: "CrtmEquipAnd0001", sort: (i + 2) * 100000
+  }))
+];
+
 const CLASS_DESCRIPTION = `
-<h2>Le Cartomancien</h2>
+<h2>Cartomancien</h2>
 <p>Le Cartomancien lance ses sorts à travers un deck de tarot. Ses cartes remplacent ses Spell Slots : chaque Arcane possède un niveau de sort fixe et permet de lancer un sort préparé de ce niveau.</p>
 <p><strong>Hit Die :</strong> d6<br>
 <strong>Saving Throws :</strong> Intelligence, Wisdom<br>
@@ -232,7 +252,7 @@ const CLASS_DESCRIPTION = `
 <strong>Tools :</strong> Playing Cards Set, Dice Set<br>
 <strong>Skills :</strong> choisissez 1 parmi Arcana, Deception, History, Insight, Investigation, Perception, Performance, Persuasion et Sleight of Hand.<br>
 <strong>Spellcasting Ability :</strong> Intelligence</p>
-<p><strong>Points de vie :</strong> 6 + Constitution au niveau 1 ; puis 1d6 (ou 4) + Constitution par niveau.<br><strong>Équipement de départ :</strong> deck de tarot (Spellcasting Focus), Playing Cards Set et Dice Set.</p>
+<p><strong>Hit Points :</strong> 6 + Constitution au niveau 1 ; puis 1d6 (ou 4) + Constitution par niveau.<br><strong>Équipement de départ :</strong> (A) Leather Armor, Dagger, deck de tarot (Spellcasting Focus, donné par l'aptitude Tarots), Playing Cards Set, Dice Set, Explorer's Pack et 15 GP ; ou (B) 50 GP.</p>
 <p><strong>Amélioration de caractéristique :</strong> niveaux 4, 8, 12 et 16. <strong>Epic Boon :</strong> niveau 19.</p>
 <h3>Progression du deck</h3>
 <table>
@@ -416,11 +436,12 @@ const FEATURES = [
     <p>Au niveau 3, vous gagnez une réserve de jetons égale à la moitié de votre niveau de Cartomancien, arrondie à l'inférieur.</p>
     <p>Pendant votre tour, par une Bonus Action, vous pouvez :</p>
     <ul><li>dépenser <strong>1 jeton</strong> pour regarder la carte du dessus de votre deck puis la laisser dessus ou la placer dessous ;</li><li>dépenser <strong>2 jetons</strong> pour faire passer à <strong>60 ft</strong> la portée d'un sort de portée Touch lancé ce tour ;</li><li>dépenser <strong>3 jetons</strong> pour piocher jusqu'à 3 cartes, puis remettre 3 cartes dans le deck et le mélanger.</li></ul>
-    <p>Vous pouvez aussi vous <strong>coucher</strong> par une Bonus Action : défaussez une carte de votre main et récupérez <strong>2 jetons</strong>, sans dépasser votre réserve maximale. Cette aptitude ne prévoit pas de récupération automatique des jetons lors d'un repos.</p>`, {
+    <p>Vous pouvez aussi vous <strong>coucher</strong> par une Bonus Action : défaussez une carte de votre main et récupérez <strong>2 jetons</strong>, sans dépasser votre réserve maximale.</p>
+    <p>Vous récupérez tous vos jetons dépensés lorsque vous terminez un Long Rest.</p>`, {
       requirements: "Deck du Parieur 3",
       identifier: "miser-sa-vie",
       img: ASSETS.subclass,
-      uses: itemUses("floor(@classes.cartomancien.levels / 2)", []),
+      uses: itemUses("floor(@classes.cartomancien.levels / 2)", [{ period: "lr", type: "recoverAll" }]),
       activities: [
         utilityActivity("PariActMiserTop1", "1 jeton — Regarder le dessus", {
           activation: "bonus", consumeItemUses: 1,
@@ -513,6 +534,16 @@ const FEATURES = [
     })
 ];
 
+// Class features show the level that grants them, as the Parieur's ("Deck du Parieur 3") and the Héliarque's do
+const CLASS_FEATURE_LEVELS = {
+  [IDS.spellcasting]: 1, [IDS.tarots]: 1, [IDS.mainMagique]: 1, [IDS.lancerCartes]: 2,
+  [IDS.styleDeck]: 3, [IDS.influx]: 3, [IDS.coupEclat]: 18, [IDS.carteDivine]: 20
+};
+for (const feature of FEATURES) {
+  const level = CLASS_FEATURE_LEVELS[feature._id];
+  if (level && !feature.system.requirements) feature.system.requirements = `Cartomancien ${level}`;
+}
+
 function subclassAdvancement(id, level, name = "Style de deck") {
   return {
     _id: documentId(id),
@@ -525,7 +556,7 @@ function subclassAdvancement(id, level, name = "Style de deck") {
   };
 }
 
-function itemGrant(id, level, itemIds, name = "Features") {
+function itemGrant(id, level, itemIds, name = "Aptitudes de classe") {
   return {
     _id: documentId(id),
     type: "ItemGrant",
@@ -580,13 +611,13 @@ const CLASS_ADVANCEMENTS = [
       type: "feat", spell: null
     }, value: {}, flags: { [MODULE_ID]: { cartomancien: { generated: true } } }
   },
-  trait("CrtmAdvSaves0010", 1, { grants: ["saves:int", "saves:wis"] }, { name: "Saving Throw Proficiencies" }),
-  trait("CrtmAdvArmor0010", 1, { grants: ["armor:lgt"] }, { name: "Armor Training" }),
-  trait("CrtmAdvWeapon010", 1, { grants: ["weapon:sim"] }, { name: "Weapon Proficiencies" }),
-  trait("CrtmAdvTools0010", 1, { grants: ["tool:card", "tool:dice"] }, { name: "Tool Proficiencies" }),
+  trait("CrtmAdvSaves0010", 1, { grants: ["saves:int", "saves:wis"] }, { name: "Maîtrises des Saving Throws" }),
+  trait("CrtmAdvArmor0010", 1, { grants: ["armor:lgt"] }, { name: "Formation aux armures" }),
+  trait("CrtmAdvWeapon010", 1, { grants: ["weapon:sim"] }, { name: "Maîtrises d'armes" }),
+  trait("CrtmAdvTools0010", 1, { grants: ["tool:card", "tool:dice"] }, { name: "Maîtrises d'outils" }),
   trait("CrtmAdvSkills001", 1, {
     choices: [{ count: 1, pool: ["skills:arc", "skills:dec", "skills:his", "skills:ins", "skills:inv", "skills:prc", "skills:prf", "skills:per", "skills:slt"] }]
-  }, { name: "Skill Proficiencies" }),
+  }, { name: "Maîtrises de compétences" }),
   itemGrant("CrtmAdvFeatLvl01", 1, [IDS.spellcasting, IDS.tarots, IDS.mainMagique]),
   itemGrant("CrtmAdvFeatLvl02", 2, [IDS.lancerCartes]),
   itemGrant("CrtmAdvFeatLvl03", 3, [IDS.styleDeck, IDS.influx]),
@@ -596,10 +627,10 @@ const CLASS_ADVANCEMENTS = [
 ].map(advancement => ({ ...advancement, _id: documentId(advancement._id) }));
 
 const PARIEUR_ADVANCEMENTS = [
-  itemGrant("PariAdvFeatLvl03", 3, [IDS.parieurMain, IDS.parieurSuite, IDS.parieurMiser]),
-  itemGrant("PariAdvFeatLvl06", 6, [IDS.parieurContre, IDS.parieurDouble]),
-  itemGrant("PariAdvFeatLvl10", 10, [IDS.parieurJackpot]),
-  itemGrant("PariAdvFeatLvl14", 14, [IDS.parieurDestin])
+  itemGrant("PariAdvFeatLvl03", 3, [IDS.parieurMain, IDS.parieurSuite, IDS.parieurMiser], "Aptitudes de sous-classe"),
+  itemGrant("PariAdvFeatLvl06", 6, [IDS.parieurContre, IDS.parieurDouble], "Aptitudes de sous-classe"),
+  itemGrant("PariAdvFeatLvl10", 10, [IDS.parieurJackpot], "Aptitudes de sous-classe"),
+  itemGrant("PariAdvFeatLvl14", 14, [IDS.parieurDestin], "Aptitudes de sous-classe")
 ];
 
 function cantripAdvancement(sources) {
@@ -906,7 +937,7 @@ async function ensureContentPack(spellListPage, spellSources) {
   if (!cls) {
     cls = await Item.implementation.create({
       _id: IDS.class,
-      name: "Le Cartomancien",
+      name: "Cartomancien",
       type: "class",
       img: ASSETS.class,
       folder: IDS.folderClass,
@@ -918,13 +949,15 @@ async function ensureContentPack(spellListPage, spellSources) {
         primaryAbility: { value: ["int"], all: false },
         spellcasting: { progression: "none", ability: "int" },
         advancement: Object.fromEntries(classAdvancements.map(advancement => [advancement._id, advancement])),
+        startingEquipment: STARTING_EQUIPMENT,
+        wealth: STARTING_WEALTH,
         source: { ...SOURCE }
       },
       flags: { [MODULE_ID]: { cartomancien: { contentKey: "class-cartomancien", contentVersion: CONTENT_VERSION } } }
     }, { pack: pack.metadata.id, keepId: true });
   } else {
     await cls.update({
-      name: "Le Cartomancien",
+      name: "Cartomancien",
       img: ASSETS.class,
       folder: IDS.folderClass,
       "system.description.value": CLASS_DESCRIPTION,
@@ -932,6 +965,8 @@ async function ensureContentPack(spellListPage, spellSources) {
       "system.hd.denomination": "d6",
       "system.primaryAbility": { value: ["int"], all: false },
       "system.spellcasting": { progression: "none", ability: "int" },
+      "system.startingEquipment": STARTING_EQUIPMENT,
+      "system.wealth": STARTING_WEALTH,
       "system.source": { ...SOURCE },
       [`flags.${MODULE_ID}.cartomancien.contentVersion`]: CONTENT_VERSION
     });

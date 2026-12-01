@@ -1,0 +1,205 @@
+{
+  "_id": "A6Ju2izs9LwBTi7l",
+  "name": "Réallumage du noyau",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-reallumage.svg",
+  "folder": "EEwMeKId7BmCvS8P",
+  "sort": 15002,
+  "system": {
+    "description": {
+      "value": "<p>Une fois par Long Rest, lorsque vous devriez tomber à <strong>0 Hit Points</strong>, vous pouvez forcer votre noyau à relancer brutalement sa réaction.</p><p>Vous restez à <strong>1 Hit Point</strong> à la place. Vous récupérez immédiatement un nombre d'Orbitals dépensés égal à votre <strong>niveau d'Héliarque</strong>, sans dépasser votre maximum.</p><p>Chaque créature de votre choix située à <strong>10 ft</strong> ou moins doit effectuer un Dexterity Saving Throw contre votre DD de Fusion. En cas d'échec, elle subit <strong>2 Dés de Fusion de Fire damage + 2 Dés de Fusion de Radiant damage</strong>. En cas de réussite, elle subit la moitié de ces dégâts.</p><p>Vous pouvez ensuite vous déplacer jusqu'à <strong>10 ft</strong> sans provoquer d'Opportunity Attacks. Ce déplacement peut vous propulser verticalement.</p><section class=\"secret\" id=\"secret-K7HcnhoG8kByw3r3\"><p><strong>Note Foundry</strong></p><p>L'activité rend les Orbitals et propose le Saving Throw. Remettez vous-même vos Hit Points à 1.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-reallumage-du-noyau",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 15",
+    "prerequisites": {
+      "level": 15,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "activities": {
+      "IG8ex9Lg6SHA5rUB": {
+        "_id": "IG8ex9Lg6SHA5rUB",
+        "type": "save",
+        "name": "Réallumage du noyau",
+        "img": "",
+        "sort": 100000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "Lorsque vous devriez tomber à 0 Hit Points",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            },
+            {
+              "type": "itemUses",
+              "value": "-@classes.heliarque-refonte.levels",
+              "target": "feat:refonte-orbitals",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "",
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "radius",
+            "size": "10",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "enemy",
+            "choice": true,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "cha",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "fire"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "2d@scale.heliarque-refonte.fusion.faces"
+              },
+              "scaling": {
+                "mode": "",
+                "number": 1,
+                "formula": ""
+              }
+            },
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "radiant"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "2d@scale.heliarque-refonte.fusion.faces"
+              },
+              "scaling": {
+                "mode": "",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-reallumage-du-noyau"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

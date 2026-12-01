@@ -1,0 +1,145 @@
+{
+  "_id": "jfntee8DHXCIaS1X",
+  "name": "Contrôle orbital",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-controle.svg",
+  "folder": "EEwMeKId7BmCvS8P",
+  "sort": 5003,
+  "system": {
+    "description": {
+      "value": "<p>Vos Orbitals n'ont plus besoin de rester immédiatement autour de vous.</p><p>Par une Bonus Action, vous pouvez déplacer jusqu'à votre Proficiency Bonus d'Orbitals libres de <strong>30 ft</strong>. Un Orbital déplacé de cette manière doit rester à <strong>30 ft ou moins de vous</strong>. Si un Orbital termine votre tour au-delà de cette distance, il revient immédiatement dans votre espace orbital.</p><p><strong>Façonnage distant.</strong> Vous pouvez utiliser Façonnage stellaire dans un espace situé à <strong>5 ft ou moins de l'un de vos Orbitals libres</strong>. L'espace doit toujours être visible par vous.</p><section class=\"secret\" id=\"secret-QA6brxnZGs4OT5Js\"><p><strong>Note Foundry</strong></p><p>Le module ne place pas les Orbitals sur la carte : utilisez des marqueurs ou des pions si vous voulez les représenter.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-controle-orbital",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 5",
+    "prerequisites": {
+      "level": 5,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "rZ8c26X33aDTudlF": {
+        "_id": "rZ8c26X33aDTudlF",
+        "type": "utility",
+        "name": "Contrôle orbital",
+        "img": "",
+        "sort": 100000,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "30",
+          "units": "ft",
+          "special": "Orbitals à 30 ft ou moins de vous (120 ft au niveau 9)",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-controle-orbital"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

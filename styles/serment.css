@@ -1,0 +1,235 @@
+/* Serment vivant — the paladin's window (dnd5e2 application), its dialogs and chat cards, in gold and royal blue. */
+
+.owidyn-serment,
+.owidyn-serment-dialog,
+.owidyn-serment-carte {
+  --se-deep: #18213a;
+  --se-royal: #2f3f6b;
+  --se-gold: #d9a83e;
+  --se-sun: #f6d77a;
+  --se-ivory: #fff7e2;
+  --se-green: #4f9a4a;
+  --se-red: #b8483a;
+  --se-line: color-mix(in srgb, var(--se-gold) 45%, transparent);
+}
+
+/* -------------------------------------------- */
+/*  Window and dialogs                          */
+/* -------------------------------------------- */
+
+.application.owidyn-serment { min-width: 420px; max-height: calc(100vh - 1rem); }
+.application.owidyn-serment .window-content { min-height: 0; padding: 0; }
+/* Over dnd5e's own title colours, made for its transparent header */
+.application.owidyn-serment:not(.minimized) .window-header .window-title { color: var(--se-ivory); }
+.application.owidyn-serment:not(.minimized) .window-header .window-icon { --icon-fill: var(--se-sun); color: var(--se-sun); }
+.owidyn-serment .window-header,
+.owidyn-serment-dialog .window-header {
+  background: linear-gradient(90deg, var(--se-deep), var(--se-royal) 60%, #6b5a2e);
+  color: var(--se-ivory);
+  border-bottom: 1px solid var(--se-gold);
+}
+.owidyn-serment .window-header .window-icon,
+.owidyn-serment-dialog .window-header .window-icon { color: var(--se-sun); }
+.owidyn-serment-dialog .form-footer button.default,
+.owidyn-serment .owidyn-serment-primary {
+  background: linear-gradient(180deg, #f8dc8a, var(--se-gold));
+  border-color: #8a6a1c; color: #2b1f05; font-weight: bold;
+}
+.owidyn-serment .owidyn-serment-primary:hover:not(:disabled),
+.owidyn-serment-dialog .form-footer button.default:hover { box-shadow: 0 0 10px rgba(246, 215, 122, 0.6); }
+
+.owidyn-serment-body {
+  flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 14px;
+  background: radial-gradient(ellipse at 50% -10%, color-mix(in srgb, var(--se-sun) 16%, transparent), transparent 50%);
+}
+.owidyn-serment-body h3 {
+  margin: 0 0 6px; display: flex; align-items: center; gap: 6px;
+  font-family: var(--dnd5e-font-roboto-slab, inherit); font-size: var(--font-size-16, 1.1em);
+  border-bottom: 1px solid var(--se-line);
+}
+.owidyn-serment-body h3 > i { color: var(--se-gold); }
+.owidyn-serment-body ul { margin: 0; padding: 0; list-style: none; }
+.owidyn-serment-body small { display: block; opacity: 0.75; font-size: var(--font-size-11, 0.8em); font-weight: normal; }
+.owidyn-serment-hint, .owidyn-serment-empty { margin: 0 0 6px; font-size: var(--font-size-12, 0.9em); opacity: 0.85; }
+.owidyn-serment-empty { font-style: italic; }
+.owidyn-serment .owidyn-serment-actions button, .owidyn-serment .owidyn-serment-depenses button, .owidyn-serment .owidyn-serment-titres .boutons button {
+  flex: 0 0 auto; width: auto; height: auto; min-height: 24px; margin: 0; padding: 2px 10px; white-space: nowrap; border-radius: 6px;
+}
+
+/* -------------------------------------------- */
+/*  Ferveur: a row of flames under a seal       */
+/* -------------------------------------------- */
+
+.owidyn-serment-hero {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 10px 14px; border-radius: 12px;
+  color: var(--se-ivory); border: 1px solid #6b5a2e;
+  background: radial-gradient(circle at 8% 50%, rgba(246, 215, 122, 0.35), transparent 30%),
+              linear-gradient(120deg, var(--se-deep), var(--se-royal));
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.35);
+}
+.owidyn-serment-sceau {
+  flex: 0 0 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; font-size: 1.35rem;
+  background: radial-gradient(circle at 35% 30%, #fff3c4, var(--se-sun) 35%, var(--se-gold));
+  color: #5a3e08; box-shadow: 0 0 14px rgba(246, 215, 122, 0.7), inset 0 0 0 2px rgba(255, 255, 255, 0.4);
+}
+.owidyn-serment-hero.ternie .owidyn-serment-sceau {
+  background: radial-gradient(circle at 35% 30%, #c9c3d9, #6c6782); color: #2b2838; box-shadow: none;
+}
+.owidyn-serment-ferveur { flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.owidyn-serment-ferveur-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.owidyn-serment-ferveur label { font-family: var(--dnd5e-font-roboto-slab, inherit); font-weight: bold; white-space: nowrap; color: var(--se-sun); }
+.owidyn-serment-valeur { white-space: nowrap; font-family: var(--dnd5e-font-roboto-slab, inherit); }
+.owidyn-serment-valeur strong { font-size: 1.2rem; color: var(--se-sun); }
+.owidyn-serment-flammes { display: flex; flex-wrap: wrap; gap: 4px; }
+.owidyn-serment-flamme {
+  width: 14px; height: 18px; border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+  border: 1px solid rgba(246, 215, 122, 0.35); background: rgba(255, 255, 255, 0.04);
+}
+.owidyn-serment-flamme.on {
+  border-color: #ffe9a8;
+  background: radial-gradient(ellipse at 50% 75%, #fff8d8, var(--se-sun) 40%, #e07a2a);
+  box-shadow: 0 0 8px rgba(246, 190, 90, 0.75);
+}
+.owidyn-serment-hero.ternie .owidyn-serment-flamme.on { filter: grayscale(0.85) brightness(0.8); box-shadow: none; }
+.owidyn-serment-hero .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.owidyn-serment-hero .pill { gap: 6px; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--se-line); color: var(--se-ivory); }
+.owidyn-serment-hero .pill i { color: var(--se-sun); }
+.owidyn-serment-hero .owidyn-serment-ternie { border-color: var(--se-red); }
+.owidyn-serment-hero .owidyn-serment-ternie i { color: #e38a7c; }
+
+/* -------------------------------------------- */
+/*  Vows                                        */
+/* -------------------------------------------- */
+
+.owidyn-serment-voeux { display: flex; flex-direction: column; gap: 6px; }
+.owidyn-serment-voeu {
+  position: relative; padding: 6px 10px; border-radius: 10px;
+  border: 1px solid var(--se-line); border-left: 3px solid var(--se-line);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--se-gold) 8%, transparent), transparent 70%);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.owidyn-serment-voeu > label, .owidyn-serment-voeu .ligne { display: flex; align-items: center; gap: 10px; cursor: default; }
+.owidyn-serment-voeu > label { cursor: var(--cursor-pointer, pointer); }
+.owidyn-serment-voeu > label input { position: absolute; opacity: 0; pointer-events: none; }
+.owidyn-serment-voeu .texte { flex: 1; }
+.owidyn-serment-voeu.majeur { border-left-color: var(--se-gold); border-left-width: 4px; }
+.owidyn-serment-medaillon {
+  flex: 0 0 32px; height: 32px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--se-gold); color: var(--se-gold);
+  background: color-mix(in srgb, var(--se-gold) 12%, transparent);
+}
+.owidyn-serment-voeu.majeur .owidyn-serment-medaillon { box-shadow: 0 0 0 2px color-mix(in srgb, var(--se-gold) 30%, transparent); }
+/* Pronouncing: the chosen vows glow, those beyond the day's number fade */
+.owidyn-serment-voeu:has(> label):hover { border-color: var(--se-gold); }
+.owidyn-serment-voeu:has(input:checked) {
+  border-color: var(--se-gold);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--se-sun) 26%, transparent), color-mix(in srgb, var(--se-gold) 6%, transparent));
+  box-shadow: 0 0 0 1px var(--se-gold), 0 0 12px rgba(246, 215, 122, 0.45);
+}
+.owidyn-serment-voeu:has(input:checked) .owidyn-serment-medaillon {
+  background: radial-gradient(circle at 35% 30%, #fff3c4, var(--se-sun) 40%, var(--se-gold)); color: #5a3e08;
+}
+.owidyn-serment-voeu:has(input:disabled:not(:checked)) { opacity: 0.55; }
+.owidyn-serment-voeu:has(input:disabled:not(:checked)) > label { cursor: default; }
+.owidyn-serment-voeu:has(input:focus-visible) { outline: 2px solid var(--se-gold); outline-offset: 1px; }
+.owidyn-serment-voeu.tenu {
+  border-color: color-mix(in srgb, var(--se-green) 60%, transparent); border-left-color: var(--se-green);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--se-green) 14%, transparent), transparent 70%);
+}
+.owidyn-serment-voeu.tenu .owidyn-serment-medaillon { border-color: var(--se-green); color: var(--se-green); }
+.owidyn-serment-voeu.rompu {
+  border-color: color-mix(in srgb, var(--se-red) 60%, transparent); border-left-color: var(--se-red);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--se-red) 12%, transparent), transparent 70%);
+}
+.owidyn-serment-voeu.rompu .texte { opacity: 0.75; }
+.owidyn-serment-voeu.rompu .owidyn-serment-medaillon { border-color: var(--se-red); color: var(--se-red); background: none; }
+.owidyn-serment-badge {
+  flex: 0 0 auto; padding: 1px 8px; border-radius: 10px; white-space: nowrap;
+  font-size: var(--font-size-11, 0.8em); border: 1px solid var(--se-line);
+}
+.owidyn-serment-voeu.majeur .owidyn-serment-badge { background: color-mix(in srgb, var(--se-gold) 18%, transparent); font-weight: bold; }
+.owidyn-serment-badge.porte { background: linear-gradient(180deg, #f8dc8a, var(--se-gold)); color: #2b1f05; border-color: #8a6a1c; font-weight: bold; }
+.owidyn-serment-etat { font-size: var(--font-size-12, 0.9em); font-weight: bold; }
+.owidyn-serment-voeu.tenu .owidyn-serment-etat { color: var(--se-green); }
+.owidyn-serment-voeu.rompu .owidyn-serment-etat { color: var(--se-red); }
+.owidyn-serment-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 4px; }
+.owidyn-serment .owidyn-serment-tenir { border-color: var(--se-green); }
+.owidyn-serment .owidyn-serment-tenir:hover { box-shadow: 0 0 8px color-mix(in srgb, var(--se-green) 60%, transparent); }
+.owidyn-serment .owidyn-serment-rompre { border-color: var(--se-red); }
+.owidyn-serment .owidyn-serment-rompre:hover { box-shadow: 0 0 8px color-mix(in srgb, var(--se-red) 60%, transparent); }
+
+/* -------------------------------------------- */
+/*  Spends: a gold coin with their cost         */
+/* -------------------------------------------- */
+
+.owidyn-serment-depenses { display: flex; flex-direction: column; gap: 4px; }
+.owidyn-serment-depenses li {
+  display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px;
+  border: 1px solid transparent; transition: border-color 0.15s, background 0.15s;
+}
+.owidyn-serment-depenses li:hover { border-color: var(--se-line); background: color-mix(in srgb, var(--se-gold) 7%, transparent); }
+.owidyn-serment-depenses li.impossible .texte { opacity: 0.7; }
+.owidyn-serment-depenses .cout {
+  flex: 0 0 30px; height: 30px; display: grid; place-content: center; border-radius: 50%; font-weight: bold;
+  font-family: var(--dnd5e-font-roboto-slab, inherit); color: #4a3205;
+  background: radial-gradient(circle at 35% 30%, #fff3c4, var(--se-sun) 40%, var(--se-gold));
+  border: 1px solid #8a6a1c; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.owidyn-serment-depenses li.impossible .cout { filter: grayscale(0.7); opacity: 0.7; }
+.owidyn-serment-depenses .texte { flex: 1; }
+.owidyn-serment-body .fa-leaf { color: var(--se-green); }
+
+/* -------------------------------------------- */
+/*  Deeds and titles                            */
+/* -------------------------------------------- */
+
+.owidyn-serment-titres { display: flex; flex-direction: column; gap: 8px; }
+.owidyn-serment-titre {
+  padding: 8px 10px; border-radius: 10px; border: 1px solid var(--color-border-light-tertiary, rgba(128, 128, 128, 0.35));
+  background: color-mix(in srgb, var(--se-royal) 6%, transparent);
+}
+.owidyn-serment-titre:not(.debloque) .bonus, .owidyn-serment-titre:not(.debloque) > .ligne strong { opacity: 0.7; }
+.owidyn-serment-titre.debloque { border-color: var(--se-line); background: linear-gradient(120deg, color-mix(in srgb, var(--se-gold) 10%, transparent), transparent 70%); }
+.owidyn-serment-titre.porte {
+  border-color: var(--se-gold);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--se-sun) 22%, transparent), color-mix(in srgb, var(--se-gold) 5%, transparent));
+  box-shadow: 0 0 0 1px var(--se-gold), 0 0 12px rgba(246, 215, 122, 0.4);
+}
+.owidyn-serment-titre .ligne { display: flex; align-items: center; gap: 8px; }
+.owidyn-serment-blason {
+  flex: 0 0 26px; height: 26px; display: grid; place-items: center; border-radius: 6px; font-size: 0.8rem;
+  border: 1px solid var(--color-border-light-tertiary, rgba(128, 128, 128, 0.45)); opacity: 0.7;
+}
+.owidyn-serment-titre.debloque .owidyn-serment-blason { opacity: 1; border-color: var(--se-gold); color: var(--se-gold); }
+.owidyn-serment-titre.porte .owidyn-serment-blason { background: linear-gradient(180deg, #f8dc8a, var(--se-gold)); color: #4a3205; }
+.owidyn-serment-titre .boutons { margin-left: auto; display: flex; gap: 6px; }
+.owidyn-serment-titre .progression { display: flex; align-items: center; gap: 8px; margin: 6px 0 2px; font-size: var(--font-size-12, 0.9em); }
+.owidyn-serment-meter { flex: 1; --bar-color: linear-gradient(90deg, #b8860b, #f2c14e); }
+/* Over dnd5e's own meter colours (blue to maroon) */
+.owidyn-serment .owidyn-serment-meter.meter.progress::before { background: var(--bar-color); border-right-color: #8a6a1c; }
+.owidyn-serment-meter.small { height: 8px; min-width: 120px; flex: 0 1 160px; }
+.owidyn-serment-titre .mj { margin-left: auto; display: flex; gap: 2px; }
+.owidyn-serment-titre .mj button { width: 20px; height: 20px; display: inline-grid; place-content: center; }
+.owidyn-serment-titre .bonus { margin: 0; font-size: var(--font-size-12, 0.9em); opacity: 0.85; }
+
+/* -------------------------------------------- */
+/*  Chat cards                                  */
+/* -------------------------------------------- */
+
+.owidyn-serment-carte {
+  padding: 8px 10px 8px 12px; border-radius: 8px;
+  border: 1px solid var(--se-line); border-left: 3px solid var(--se-gold);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--se-sun) 14%, transparent), transparent 70%);
+}
+.owidyn-serment-carte::before {
+  content: "Serment vivant"; display: block; margin: -2px 0 6px;
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8;
+}
+.owidyn-serment-carte p { margin: 0.3em 0; }
+.owidyn-serment-carte ul { margin: 4px 0; padding-left: 18px; }
+.owidyn-serment-carte .owidyn-serment-gain { font-weight: bold; }
+.owidyn-serment-carte.tenu { border-left-color: var(--se-green); }
+.owidyn-serment-carte.tenu .owidyn-serment-gain { color: var(--se-green); }
+.owidyn-serment-carte.rompu { border-left-color: var(--se-red); }
+.owidyn-serment-carte.rompu .owidyn-serment-gain { color: var(--se-red); }
+.owidyn-serment-carte button[data-action="owidynSermentAnnuler"] { width: 100%; margin-top: 4px; border-radius: 6px; }

@@ -67,7 +67,71 @@
       "conditions": ""
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Unmatched Destruction",
+      "img": "icons/equipment/finger/ring-band-engraved-scrolls-gold.webp",
+      "_id": "6iV9WrD843WQ8pBq",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.msak.attack",
+            "value": "3",
+            "priority": null,
+            "type": "add",
+            "phase": "initial",
+            "_id": "FiF3khEObxWaApiw"
+          },
+          {
+            "key": "system.bonuses.rsak.attack",
+            "value": "3",
+            "priority": null,
+            "type": "add",
+            "phase": "initial",
+            "_id": "Zqp1z52gMHxlWyC7"
+          },
+          {
+            "key": "system.bonuses.spell.dc",
+            "value": "3",
+            "priority": null,
+            "type": "add",
+            "phase": "initial",
+            "_id": "fTcI1enKJPC1XONg"
+          }
+        ],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "createdTime": 1796083200000,
+        "modifiedTime": 1796083200000,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ],
   "ownership": {
     "default": 0
   },

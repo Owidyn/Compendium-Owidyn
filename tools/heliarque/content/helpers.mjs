@@ -88,9 +88,9 @@ export function change(key, value, type = 'add') {
  * @param {string} key  Stable key, unique within the parent item.
  */
 export function effect(key, name, { changes = [], img = 'icons/svg/aura.svg', transfer = false, statuses = [],
-  rounds = null, expiry = null, description = '', disabled = false, flags = {} } = {}) {
+  rounds = null, expiry = null, description = '', disabled = false, flags = {}, type = 'base' } = {}) {
   return {
-    _id: id(`effect:${key}`), name, img, type: 'base',
+    _id: id(`effect:${key}`), name, img, type,
     system: { changes },
     disabled,
     duration: rounds ? { value: rounds, units: 'rounds', expiry: expiry ?? 'sourceStart', expired: false }
@@ -105,10 +105,14 @@ export function effect(key, name, { changes = [], img = 'icons/svg/aura.svg', tr
 /*  Activities                                  */
 /* -------------------------------------------- */
 
-export function damagePart(formula, types = ['force']) {
+/**
+ * Damage or healing part with a custom formula.
+ * @param {boolean} [scale]  One more die per consumption scaling step (Surcharge): the formula must start with "Nd…".
+ */
+export function damagePart(formula, types = ['force'], scale = false) {
   return {
     number: null, denomination: null, bonus: '', types,
-    custom: { enabled: true, formula }, scaling: { mode: '', number: 1, formula: '' }
+    custom: { enabled: true, formula }, scaling: { mode: scale ? 'whole' : '', number: 1, formula: '' }
   };
 }
 
@@ -128,11 +132,16 @@ export function activity(key, type, name, o = {}) {
   if (o.cost) targets.push({ type: 'itemUses', value: String(o.cost), target: 'feat:orbitals', scaling: {} });
   if (o.restore) targets.push({ type: 'itemUses', value: String(-o.restore), target: 'feat:orbitals', scaling: {} });
   if (o.uses) targets.push({ type: 'itemUses', value: '1', target: '', scaling: {} });
+  if (o.activityUses) targets.push({ type: 'activityUses', value: '1', target: '', scaling: {} });
+  // Other item uses: { target: 'feat:identifier', value, scale } (scale: one more per scaling step).
+  for (const c of o.consume ?? []) {
+    targets.push({ type: 'itemUses', value: String(c.value ?? 1), target: c.target ?? '', scaling: c.scale ? { mode: 'amount', formula: '' } : {} });
+  }
   const data = {
     _id: id(`activity:${key}`), type, name, img: o.img ?? '', sort: o.sort ?? 0,
     activation: { type: ACTIVATIONS[o.activation ?? 'none'] ?? o.activation, value: o.activationValue ?? null,
       condition: o.condition ?? '', override: false },
-    consumption: { targets, scaling: { allowed: false, max: '' }, spellSlot: false },
+    consumption: { targets, scaling: { allowed: !!o.scaling, max: o.scaling?.max ?? '' }, spellSlot: false },
     description: { chatFlavor: o.chatFlavor ?? '' },
     duration: { value: o.duration?.value ?? '', units: o.duration?.units ?? 'inst', special: o.duration?.special ?? '',
       concentration: false, override: false },
@@ -147,8 +156,8 @@ export function activity(key, type, name, o = {}) {
         choice: o.affects?.choice ?? false, special: o.affects?.special ?? '' },
       prompt: o.template?.type ? true : false, override: false
     },
-    uses: { spent: 0, recovery: [], max: '' },
-    visibility: { identifier: 'heliarque', level: { min: o.level ?? null, max: o.maxLevel ?? null },
+    uses: { spent: 0, recovery: o.activityUses?.recovery ?? [], max: o.activityUses?.max ?? '' },
+    visibility: { identifier: o.identifier ?? 'heliarque', level: { min: o.level ?? null, max: o.maxLevel ?? null },
       requireAttunement: false, requireIdentification: false, requireMagic: false },
     behaviors: [],
     flags: o.heliarque ? { [MODULE_ID]: { heliarque: o.heliarque } } : {}
@@ -156,7 +165,7 @@ export function activity(key, type, name, o = {}) {
   switch (type) {
     case 'attack':
       data.attack = { ability: o.attack?.ability ?? '', bonus: o.attack?.bonus ?? '', critical: { threshold: null },
-        flat: o.attack?.flat ?? false, type: { value: o.attack?.type ?? 'ranged', classification: 'spell' } };
+        flat: o.attack?.flat ?? false, type: { value: o.attack?.type ?? 'ranged', classification: o.attack?.classification ?? 'spell' } };
       data.damage = { critical: { bonus: '' }, includeBase: false, parts: o.damage ?? [] };
       break;
     case 'save':
@@ -164,7 +173,16 @@ export function activity(key, type, name, o = {}) {
       data.damage = { onSave: o.onSave ?? 'half', parts: o.damage ?? [] };
       break;
     case 'heal':
-      data.healing = { ...damagePart(o.healing.formula, o.healing.types ?? ['healing']) };
+      data.healing = { ...damagePart(o.healing.formula, o.healing.types ?? ['healing'], o.healing.scale) };
+      break;
+    case 'enchant':
+      // Effects: { key, riders: [effect keys] } — riders are added to the enchanted item and follow it.
+      data.effects = (o.effects ?? []).map(e => ({
+        _id: id(`effect:${e.key ?? e}`), level: { min: null, max: null },
+        riders: { activity: [], effect: (e.riders ?? []).map(r => id(`effect:${r}`)), item: [] }
+      }));
+      data.enchant = { identifier: '' };
+      data.restrictions = { allowMagical: true, categories: o.restrictions?.categories ?? [], properties: [], type: o.restrictions?.type ?? '' };
       break;
     case 'damage':
       data.damage = { critical: { allow: false, bonus: '' }, parts: o.damage ?? [] };
@@ -197,12 +215,16 @@ const STATS = {
   systemId: 'dnd5e', systemVersion: '6.0.6', createdTime: null, modifiedTime: null, lastModifiedBy: null
 };
 
+/** GM-only « Note Foundry » section, as in the rest of the compendium. */
+export const foundryNote = (key, markdown) => (markdown
+  ? `<section class="secret" id="secret-${id(`secret:${key}`)}"><p><strong>Note Foundry</strong></p>${html(markdown)}</section>` : '');
+
 /** Common item envelope. */
-export function baseItem(key, type, name, { img, description = '', system = {}, effects = [], flags = {}, folder = null, sort = 0 }) {
+export function baseItem(key, type, name, { img, description = '', note = '', system = {}, effects = [], flags = {}, folder = null, sort = 0 }) {
   return {
     _id: id(`item:${key}`), name, type, img, folder, sort,
     system: {
-      description: { value: html(description), chat: '' },
+      description: { value: html(description) + foundryNote(key, note), chat: '' },
       source: { custom: '', rules: '2024', revision: 1, license: '', book: 'OSC' },
       identifier: key,
       ...system
@@ -223,8 +245,8 @@ export function baseItem(key, type, name, { img, description = '', system = {}, 
 export function feature(key, name, o = {}) {
   const activities = Object.fromEntries((o.activities ?? []).map((a, i) => [a._id, { ...a, sort: a.sort || (i + 1) * 100000 }]));
   return baseItem(key, 'feat', name, {
-    img: o.img ?? icon(key), description: o.description ?? '', effects: o.effects ?? [], flags: o.flags ?? {}, folder: o.folder ?? null,
-    sort: o.sort ?? 0,
+    img: o.img ?? icon(key), description: o.description ?? '', note: o.note ?? '', effects: o.effects ?? [], flags: o.flags ?? {},
+    folder: o.folder ?? null, sort: o.sort ?? 0,
     system: {
       type: { value: o.featType ?? 'class', subtype: o.subtype ?? '' },
       requirements: o.requirements ?? '',
@@ -297,7 +319,7 @@ export const TECHNIQUE_SPELL_CONFIG = {
 
 export function grant(key, level, uuids, title = 'Aptitudes de classe', { spell = null } = {}) {
   return {
-    _id: id(`advancement:${key}`), type: 'ItemGrant', level, title,
+    _id: id(`advancement:${key}`), type: 'ItemGrant', level, name: title,
     configuration: { items: uuids.map(uuid => ({ uuid, optional: false })), optional: false, spell },
     value: {}
   };
@@ -309,24 +331,24 @@ export function scale(key, title, type, values, { units = '' } = {}) {
     return { value };
   };
   return {
-    _id: id(`advancement:scale:${key}`), type: 'ScaleValue', title, hint: '',
+    _id: id(`advancement:scale:${key}`), type: 'ScaleValue', name: title, hint: '',
     configuration: { identifier: key, type, distance: { units }, scale: Object.fromEntries(Object.entries(values).map(([l, v]) => [l, entry(v)])) },
     value: {}
   };
 }
 
-export function trait(key, title, { grants = [], choices = [], primary = false }) {
+export function trait(key, title, { grants = [], choices = [], primary = false, secondary = false, mode = 'default', level = 1 }) {
   return {
-    _id: id(`advancement:${key}`), type: 'Trait', level: 1, title, hint: '',
-    configuration: { mode: 'default', allowReplacements: false, grants, choices },
+    _id: id(`advancement:${key}`), type: 'Trait', level, name: title, hint: '',
+    configuration: { mode, allowReplacements: false, grants, choices },
     value: { chosen: [] },
-    ...(primary ? { classRestriction: 'primary' } : {})
+    ...(primary ? { classRestriction: 'primary' } : secondary ? { classRestriction: 'secondary' } : {})
   };
 }
 
 export function asi(level, { title = '', recommendation = null } = {}) {
   return {
-    _id: id(`advancement:asi:${level}`), type: 'AbilityScoreImprovement', level, title, hint: '',
+    _id: id(`advancement:asi:${level}`), type: 'AbilityScoreImprovement', level, name: title, hint: '',
     configuration: { points: 2, fixed: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 }, cap: 2, locked: [], recommendation, max: null },
     value: {}
   };

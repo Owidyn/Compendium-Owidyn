@@ -1,0 +1,191 @@
+/* Gardien des ombres — the reserve window (dnd5e2 application, members like dnd5e's group sheet), its dialogs and
+   chat cards, in violet and shadow. */
+
+.owidyn-ombres,
+.owidyn-ombres-dialog,
+.owidyn-ombres-card,
+.owidyn-ombres-extraction {
+  --om-void: #120d1f;
+  --om-night: #2a1f4a;
+  --om-violet: #7b5cd6;
+  --om-ghost: #b9a6ff;
+  --om-mist: #e4dcff;
+  --om-line: color-mix(in srgb, var(--om-violet) 40%, transparent);
+}
+
+/* -------------------------------------------- */
+/*  Window and dialogs                          */
+/* -------------------------------------------- */
+
+.application.owidyn-ombres { min-width: 480px; max-height: calc(100vh - 1rem); }
+.application.owidyn-ombres .window-content { min-height: 0; padding: 0; }
+/* Over dnd5e's own title colours, made for its transparent header */
+.application.owidyn-ombres:not(.minimized) .window-header .window-title { color: var(--om-mist); }
+.application.owidyn-ombres:not(.minimized) .window-header .window-icon { --icon-fill: var(--om-ghost); color: var(--om-ghost); }
+.owidyn-ombres .window-header,
+.owidyn-ombres-dialog .window-header {
+  background: linear-gradient(90deg, var(--om-void), var(--om-night) 60%, #4a2f6e);
+  color: var(--om-mist);
+  border-bottom: 1px solid var(--om-violet);
+}
+.owidyn-ombres .window-header .window-icon,
+.owidyn-ombres-dialog .window-header .window-icon { color: var(--om-ghost); filter: drop-shadow(0 0 4px var(--om-violet)); }
+.owidyn-ombres-dialog .form-footer button.default,
+.owidyn-ombres .owidyn-ombres-primary {
+  background: linear-gradient(180deg, #9b80f0, var(--om-violet));
+  border-color: #4b3596; color: #fff;
+}
+.owidyn-ombres .owidyn-ombres-primary:hover:not(:disabled),
+.owidyn-ombres-dialog .form-footer button.default:hover { box-shadow: 0 0 10px rgba(155, 128, 240, 0.6); }
+
+.owidyn-ombres-body {
+  flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px;
+  background: radial-gradient(ellipse at 50% -10%, color-mix(in srgb, var(--om-violet) 18%, transparent), transparent 55%);
+}
+.owidyn-ombres-body h3 {
+  margin: 0 0 6px; display: flex; align-items: center; gap: 6px;
+  font-family: var(--dnd5e-font-roboto-slab, inherit); font-size: var(--font-size-16, 1.1em);
+  border-bottom: 1px solid var(--om-line);
+}
+.owidyn-ombres-body h3 > i { color: var(--om-violet); }
+.owidyn-ombres-empty { margin: 0; opacity: 0.75; font-style: italic; }
+
+/* Reserve and uses: a row of ghosts and orbs */
+.owidyn-ombres-hero { display: flex; flex-wrap: wrap; gap: 10px; }
+.owidyn-ombres-gauge {
+  flex: 1 1 240px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 12px;
+  border-radius: 10px; border: 1px solid #3d2e6b; color: var(--om-mist);
+  background: linear-gradient(135deg, var(--om-void), var(--om-night));
+  box-shadow: inset 0 0 18px rgba(123, 92, 214, 0.25);
+}
+.owidyn-ombres-gauge-label { font-family: var(--dnd5e-font-roboto-slab, inherit); font-weight: bold; white-space: nowrap; }
+.owidyn-ombres-gauge-label i { color: var(--om-ghost); }
+.owidyn-ombres-gauge > strong { margin-left: auto; font-family: var(--dnd5e-font-roboto-slab, inherit); }
+.owidyn-ombres-gauge small { flex-basis: 100%; opacity: 0.7; font-size: var(--font-size-11, 0.8em); }
+.owidyn-ombres-pips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.owidyn-ombres-pips .fa-ghost { font-size: 1rem; color: rgba(185, 166, 255, 0.22); }
+.owidyn-ombres-pips .fa-ghost.filled { color: var(--om-ghost); filter: drop-shadow(0 0 5px var(--om-violet)); }
+.owidyn-ombres-orb { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(185, 166, 255, 0.4); }
+.owidyn-ombres-orb.filled {
+  border-color: var(--om-ghost);
+  background: radial-gradient(circle at 35% 30%, #fff, var(--om-ghost) 40%, var(--om-violet));
+  box-shadow: 0 0 6px var(--om-violet);
+}
+
+/* -------------------------------------------- */
+/*  A shadow: vitals card and stats side by     */
+/*  side, then its details and actions          */
+/* -------------------------------------------- */
+
+.owidyn-ombres-members { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; }
+.owidyn-ombres-member {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 10px; border-radius: 10px;
+  border: 1px solid var(--om-line);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--om-violet) 10%, transparent), transparent 60%);
+}
+.owidyn-ombres-member.present {
+  border-color: var(--om-ghost);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--om-ghost) 50%, transparent), 0 0 16px rgba(123, 92, 214, 0.45);
+  animation: owidyn-ombres-aura 3.5s ease-in-out infinite;
+}
+@keyframes owidyn-ombres-aura {
+  50% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--om-ghost) 70%, transparent), 0 0 26px rgba(123, 92, 214, 0.7); }
+}
+@media (prefers-reduced-motion: reduce) { .owidyn-ombres-member.present { animation: none; } }
+.owidyn-ombres-member .vitals { position: relative; display: flex; gap: 8px; padding: 8px; min-height: 77px; }
+.owidyn-ombres-member .vitals > * { position: relative; }
+.owidyn-ombres-member .vitals::before {
+  content: ""; position: absolute; inset: 0; border-radius: 3px;
+  background: var(--underlay, var(--dnd5e-color-card)) top center / cover;
+  mask-image: linear-gradient(155deg, transparent 35%, black);
+  opacity: var(--group-underlay-opacity, 0.4); filter: var(--group-underlay-filter, none);
+}
+.owidyn-ombres-member .portrait { flex: 0 0 64px; }
+.owidyn-ombres-member .portrait img {
+  width: 64px; height: 64px; object-fit: contain; border: none; transform: scale(1.25); margin-top: -10px;
+  filter: drop-shadow(0 0 6px rgba(123, 92, 214, 0.75)) saturate(0.75);
+}
+.owidyn-ombres-member .bars { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.owidyn-ombres-member .name { font-family: var(--dnd5e-font-roboto-slab, inherit); font-size: var(--font-size-14, 1em); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-right: 40px; }
+.owidyn-ombres-member .name a { cursor: var(--cursor-pointer, pointer); }
+.owidyn-ombres-tag {
+  padding: 0 6px; border-radius: 8px; font-family: var(--dnd5e-font-roboto, inherit); font-size: var(--font-size-11, 0.8em); font-weight: normal;
+  background: var(--om-night); color: var(--om-mist); border: 1px solid var(--om-violet);
+}
+.owidyn-ombres-member .pills { margin: 0; padding: 0; }
+.owidyn-ombres-member .bar .values { flex: 0 0 auto; min-width: 48px; }
+.owidyn-ombres-member .bar .values .temp { color: var(--dnd5e-color-blue, #4a7ab8); }
+.owidyn-ombres-member .controls { position: absolute; inset: -6px 0 auto auto; display: flex; gap: 4px; padding-inline: 4px; }
+.owidyn-ombres-member .controls button { width: 22px; height: 22px; display: inline-grid; place-content: center; background: var(--dnd5e-background-card, transparent); border-radius: 4px; }
+.owidyn-ombres-member .controls button.danger { color: var(--dnd5e-color-red, #b23a3a); }
+
+.owidyn-ombres-member .stats { display: flex; justify-content: center; border: 1px solid var(--om-line); border-radius: 6px; padding-block: 8px; }
+.owidyn-ombres-member .stats .info { display: flex; justify-content: space-evenly; }
+.owidyn-ombres-member .stats .info:first-child { flex: 2; gap: 8px; border-right: 1px solid var(--om-line); }
+.owidyn-ombres-member .stats .info:last-child { flex: 3; }
+.owidyn-ombres-member .stats .info > div { display: flex; flex-direction: column; justify-content: space-around; align-items: stretch; text-align: center; }
+.owidyn-ombres-member .stats .info i { font-size: var(--font-size-12, 0.85em); color: var(--om-violet); }
+.owidyn-ombres-member .stats .info .value { font-family: var(--dnd5e-font-roboto-slab, inherit); font-weight: bold; font-size: var(--font-size-16, 1.1em); }
+.owidyn-ombres-member .stats .info .skill { display: flex; gap: 6px; align-items: center; justify-content: center; font-family: var(--dnd5e-font-roboto-slab, inherit); font-weight: bold; font-size: var(--font-size-14, 1em); }
+.owidyn-ombres-member .stats .info .skill .passive { color: var(--color-text-tertiary, inherit); font-size: var(--font-size-13, 0.9em); }
+
+.owidyn-ombres-details { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 4px; }
+.owidyn-ombres-details p { margin: 0; font-size: var(--font-size-12, 0.9em); }
+.owidyn-ombres-details p i { width: 16px; color: var(--om-violet); }
+.owidyn-ombres-abilities { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.owidyn-ombres-abilities a {
+  display: flex; flex-direction: column; align-items: center; padding: 2px 0; border-radius: 6px;
+  border: 1px solid var(--om-line); background: color-mix(in srgb, var(--om-violet) 8%, transparent);
+}
+.owidyn-ombres-abilities a:hover { border-color: var(--om-violet); box-shadow: 0 0 6px rgba(123, 92, 214, 0.45); }
+.owidyn-ombres-abilities .abbr { font-size: var(--font-size-10, 0.7em); text-transform: uppercase; opacity: 0.8; }
+.owidyn-ombres-abilities .mod { font-family: var(--dnd5e-font-roboto-slab, inherit); font-weight: bold; }
+
+.owidyn-ombres-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.owidyn-ombres .owidyn-ombres-actions button { flex: 0 0 auto; width: auto; height: auto; min-height: 26px; margin: 0; padding: 2px 10px; white-space: nowrap; border-radius: 6px; }
+.owidyn-ombres .owidyn-ombres-actions button small { opacity: 0.8; }
+
+@media (max-width: 640px) { .owidyn-ombres-member { grid-template-columns: 1fr; } }
+
+/* -------------------------------------------- */
+/*  Full reserve dialog                         */
+/* -------------------------------------------- */
+
+.owidyn-ombres-choices { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.owidyn-ombres-choice {
+  position: relative; display: flex; align-items: center; gap: 10px; margin: 0; padding: 6px 10px; cursor: pointer;
+  border-radius: 10px; border: 1px solid var(--om-line);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--om-violet) 8%, transparent), transparent 70%);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.owidyn-ombres-choice:hover { border-color: var(--om-violet); }
+.owidyn-ombres-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.owidyn-ombres-choice img { width: 36px; height: 36px; object-fit: cover; border: none; border-radius: 50%; filter: drop-shadow(0 0 4px var(--om-violet)); }
+.owidyn-ombres-choice small { display: block; opacity: 0.8; }
+.owidyn-ombres-choice:has(input:checked) {
+  border-color: var(--om-ghost);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--om-violet) 26%, transparent), transparent);
+  box-shadow: 0 0 0 1px var(--om-ghost), 0 0 12px rgba(123, 92, 214, 0.5);
+}
+.owidyn-ombres-choice:has(input:focus-visible) { outline: 2px solid var(--om-ghost); outline-offset: 1px; }
+
+/* -------------------------------------------- */
+/*  Chat cards                                  */
+/* -------------------------------------------- */
+
+.owidyn-ombres-card {
+  padding: 8px 10px 8px 12px; border-radius: 8px;
+  border: 1px solid var(--om-line); border-left: 3px solid var(--om-violet);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--om-violet) 14%, transparent), transparent 70%);
+}
+.owidyn-ombres-card-title {
+  display: flex; align-items: center; gap: 6px; margin: -2px 0 6px;
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8;
+}
+.owidyn-ombres-card-title i { color: var(--om-violet); }
+.owidyn-ombres-card p { margin: 0.3em 0; }
+.owidyn-ombres-extraction button[data-action="owidynOmbreExtraire"] {
+  width: 100%; margin-top: 4px; border-radius: 6px;
+  background: linear-gradient(180deg, #9b80f0, var(--om-violet)); border-color: #4b3596; color: #fff;
+}
+.owidyn-ombres-extraction button[data-action="owidynOmbreExtraire"]:hover:not(:disabled) { box-shadow: 0 0 10px rgba(155, 128, 240, 0.6); }

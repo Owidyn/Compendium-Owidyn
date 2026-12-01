@@ -1,0 +1,359 @@
+{
+  "_id": "TdojKqjE0gdhWTBU",
+  "name": "Remodelage stellaire",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-remodelage.svg",
+  "folder": "EEwMeKId7BmCvS8P",
+  "sort": 13000,
+  "system": {
+    "description": {
+      "value": "<p>Vous n'êtes plus limité à la matière produite par votre noyau. Vous pouvez imposer les principes du Façonnage stellaire à de la matière existante.</p><p>Par une <strong>Action</strong>, choisissez un objet ou une section de structure non magique situé à 5 ft ou moins de vous ou de l'un de vos Orbitals libres. Pour chaque Orbital utilisé, vous pouvez affecter jusqu'à <strong>un cube de matière de 5 ft de côté</strong>. Vous ne pouvez pas utiliser Remodelage stellaire sur une créature, un Magic Item ou un objet porté ou transporté par une créature non consentante.</p><p>Choisissez <strong>Modelage</strong> ou <strong>Refonte</strong>.</p><p><strong>Modelage.</strong> Engagez les Orbitals utilisés. Vous pouvez modifier librement la forme de la matière affectée sans modifier sa masse totale, sa composition ni ses propriétés fondamentales : plier, étirer, comprimer, perforer, ouvrir, refermer, séparer, fusionner, courber ou remodeler. La matière peut être déplacée à l'intérieur du volume affecté, ce qui permet par exemple de créer une ouverture dans un mur en repoussant sa matière sur les côtés. Lorsque les Orbitals cessent d'être engagés, la matière retrouve sa forme précédente à la fin de votre prochain tour.</p><p><strong>Refonte.</strong> Au lieu de les engager, vous pouvez <strong>dépenser les Orbitals utilisés</strong>. Le changement de forme devient permanent. Vous pouvez utiliser la Refonte un nombre de fois égal à votre Proficiency Bonus. Vous récupérez toutes les utilisations dépensées lorsque vous terminez un Long Rest. La Refonte ne peut pas créer ou supprimer de matière, changer un matériau en un autre, créer une substance de valeur supérieure à celle de la matière originale ni reproduire les propriétés d'un Magic Item.</p><p><strong>Reproduction précise.</strong> Après avoir étudié un objet non magique pendant au moins <strong>1 minute</strong>, vous pouvez mémoriser sa structure. Façonnage stellaire peut ensuite reproduire cet objet tant que sa taille et la quantité de matière nécessaire respectent les limites de vos Modules : une clé, une serrure, un outil complexe, une pièce mécanique, un mécanisme non magique ou une arme élaborée. Vous ne gagnez aucune connaissance du fonctionnement d'un objet simplement en observant son apparence extérieure.</p><h5>Recomposition matérielle</h5><p>Par une Action, choisissez un objet ou une structure que vous voyez dans votre Réseau orbital et dépensez <strong>1 Orbital</strong>. La cible récupère <strong>2 Dés de Fusion + votre modificateur de Charisma Hit Points</strong>.</p><p><strong>Surcharge.</strong> Pour chaque Orbital supplémentaire dépensé, ajoutez <strong>1 Dé de Fusion</strong> aux Hit Points restaurés.</p><p>Recomposition matérielle ne peut pas restaurer un objet totalement détruit ou dont des parties importantes sont absentes.</p><section class=\"secret\" id=\"secret-L5UDrAQgsb5eIzzK\"><p><strong>Note Foundry</strong></p><p>Modelage et Refonte demandent combien d'Orbitals utiliser (un cube de 5 ft par Orbital). Les Orbitals du Modelage restent engagés : libérez-les avec l'activité des Orbitals lorsque la matière doit reprendre sa forme.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-remodelage-stellaire",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 13",
+    "prerequisites": {
+      "level": 13,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "h12O9z36HYSDT6i2": {
+        "_id": "h12O9z36HYSDT6i2",
+        "type": "utility",
+        "name": "Modelage",
+        "img": "",
+        "sort": 100000,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:refonte-orbitals",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": true,
+            "max": "@classes.heliarque-refonte.levels + 5"
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "spec",
+          "special": "Tant que les Orbitals restent engagés",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "5",
+          "units": "ft",
+          "special": "De vous ou de l'un de vos Orbitals libres",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "object",
+            "choice": false,
+            "special": "Un cube de 5 ft par Orbital"
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "0jQFlsyacMe5ziCj": {
+        "_id": "0jQFlsyacMe5ziCj",
+        "type": "utility",
+        "name": "Refonte",
+        "img": "",
+        "sort": 200000,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "activityUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            },
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:refonte-orbitals",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": true,
+            "max": "@classes.heliarque-refonte.levels + 5"
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "perm",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "5",
+          "units": "ft",
+          "special": "De vous ou de l'un de vos Orbitals libres",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "object",
+            "choice": false,
+            "special": "Un cube de 5 ft par Orbital"
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [
+            {
+              "period": "lr",
+              "type": "recoverAll"
+            }
+          ],
+          "max": "@prof"
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "Is3WXxvqlaJ1Eb5N": {
+        "_id": "Is3WXxvqlaJ1Eb5N",
+        "type": "heal",
+        "name": "Recomposition matérielle",
+        "img": "",
+        "sort": 300000,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:refonte-orbitals",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": true,
+            "max": "@scale.heliarque-refonte.surcharge"
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "",
+          "units": "spec",
+          "special": "Dans votre Réseau orbital",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "1",
+            "type": "object",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "healing": {
+          "number": null,
+          "denomination": null,
+          "bonus": "",
+          "types": [
+            "healing"
+          ],
+          "custom": {
+            "enabled": true,
+            "formula": "2d@scale.heliarque-refonte.fusion.faces + @abilities.cha.mod"
+          },
+          "scaling": {
+            "mode": "whole",
+            "number": 1,
+            "formula": ""
+          }
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-remodelage-stellaire"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

@@ -2,7 +2,7 @@
   "_id": "kXWIyFuLADYXBbOJ",
   "name": "Flumph",
   "type": "npc",
-  "img": "icons/environment/creatures/fish-jellyfish-teal.webp",
+  "img": "modules/compendium-owidyn/image/creatures/flumph.webp",
   "system": {
     "identifier": "flumph",
     "currency": {
@@ -638,7 +638,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "icons/environment/creatures/fish-jellyfish-teal.webp",
+      "src": "modules/compendium-owidyn/image/creatures/flumph.webp",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -950,7 +950,7 @@
           "max": ""
         },
         "description": {
-          "value": "<p>If the [[lookup @name lowercase]]{flumph} receives the &amp;Reference[Prone] condition, roll a die. On an odd number, it has the &amp;Reference[Incapacitated] condition. At the end of each of its turns, the [[lookup @name lowercase]]{flumph} makes a DC 10 Dexterity saving throw, ending the Incapacitated condition on a success.</p><section class=\"secret\" id=\"secret-8XJsmO9ytpuGV8aC\"><p><strong>Foundry Note</strong></p><p><em>Roll a die</em> lance 1d6 : sur un résultat impair, appliquez l’effet <em>Prone Deficiency</em> (Incapacitated) au flumph. À la fin de chacun de ses tours, <em>End Incapacitated</em> lance le Dexterity saving throw DC 10 ; retirez l’effet sur une réussite.</p></section>",
+          "value": "<p>If the [[lookup @name lowercase]]{flumph} receives the &amp;Reference[Prone] condition, roll a die. On an odd number, it has the &amp;Reference[Incapacitated] condition. At the end of each of its turns, the [[lookup @name lowercase]]{flumph} makes a DC 10 Dexterity saving throw, ending the Incapacitated condition on a success.</p><section class=\"secret\" id=\"secret-8XJsmO9ytpuGV8aC\"><p><strong>Note Foundry</strong></p><p><em>Roll a die</em> lance 1d6 : sur un résultat impair, appliquez l'effet <em>Prone Deficiency</em> (Incapacitated) au flumph. À la fin de chacun de ses tours, <em>End Incapacitated</em> lance le Dexterity saving throw DC 10 ; retirez l'effet sur une réussite.</p></section>",
           "chat": ""
         },
         "identifier": "prone-deficiency",
@@ -1404,7 +1404,7 @@
           ]
         },
         "description": {
-          "value": "<p class=\"feature\"><em>Dexterity Saving Throw:</em> DC [[lookup @save.dc.value activity=raCgBtHIqk0an7OF]], one creature the [[lookup @name lowercase]]{flumph} can see within 15 feet. <em>Failure:</em> The target is coated in a foul-smelling liquid, exudes a stench for 1d4 hours, and has the &amp;Reference[Poisoned] condition while the stench lasts. Other creatures have the Poisoned condition while in a 5-foot Emanation originating from the coated target. The target can remove the stench on itself if it bathes during a Short or Long Rest.</p><section class=\"secret\" id=\"secret-KEG4Ku1Sq4jsJ0Qy\"><p><strong>Foundry Note</strong></p><p>Sur un échec, appliquez l’effet <em>Stench</em> (Poisoned) à la cible et lancez sa durée depuis la carte ([[/r 1d4]] heures). L’Emanation de 5 ft qui empoisonne les autres créatures n’est pas automatisée.</p></section>",
+          "value": "<p class=\"feature\"><em>Dexterity Saving Throw:</em> DC [[lookup @save.dc.value activity=raCgBtHIqk0an7OF]], one creature the [[lookup @name lowercase]]{flumph} can see within 15 feet. <em>Failure:</em> The target is coated in a foul-smelling liquid, exudes a stench for 1d4 hours, and has the &amp;Reference[Poisoned] condition while the stench lasts. Other creatures have the Poisoned condition while in a 5-foot Emanation originating from the coated target. The target can remove the stench on itself if it bathes during a Short or Long Rest.</p><section class=\"secret\" id=\"secret-KEG4Ku1Sq4jsJ0Qy\"><p><strong>Note Foundry</strong></p><p>Sur un échec, appliquez l'effet <em>Stench</em> (Poisoned) à la cible et lancez sa durée depuis la carte ([[/r 1d4]] heures). L'Emanation de 5 ft qui empoisonne les autres créatures n'est pas automatisée.</p></section>",
           "chat": ""
         },
         "identifier": "stench-spray",

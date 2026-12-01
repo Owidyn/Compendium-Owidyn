@@ -1,0 +1,185 @@
+{
+  "_id": "KBGpdFa3tnq5zxSH",
+  "name": "Façonnage stellaire",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-faconnage.svg",
+  "folder": "EEwMeKId7BmCvS8P",
+  "sort": 1002,
+  "system": {
+    "description": {
+      "value": "<p>Vous pouvez transformer un Orbital en matière stellaire stable. Par une <strong>Action</strong>, engagez 1 Orbital libre. Vous créez un <strong>Module stellaire</strong> dans un espace que vous voyez à 5 ft ou moins de vous. Choisissez sa forme.</p><p><strong>Objet.</strong> Vous créez un objet non magique de taille Medium ou inférieure. Il peut notamment reproduire une arme, un Shield, un outil, un récipient, un objet d'Adventuring Gear ou une pièce mécanique simple. Si vous reproduisez un équipement existant, il utilise les statistiques normales de cet équipement. Créer un outil ne vous accorde pas Proficiency avec cet outil.</p><p><strong>Surface.</strong> Vous créez une surface rigide mesurant jusqu'à <strong>5 ft × 5 ft</strong> et jusqu'à <strong>1 inch d'épaisseur</strong> : une plaque, un panneau, une marche ou une structure similaire.</p><p><strong>Filament.</strong> Vous créez jusqu'à <strong>20 ft</strong> de corde, câble, chaîne ou filament similaire.</p><p><strong>Mécanisme.</strong> Vous créez un assemblage mécanique simple tenant entièrement dans un cube de 5 ft. Il peut contenir plusieurs composants seulement si ceux-ci forment ensemble un <strong>objet fonctionnel unique</strong> : charnières, axes, poulies, ressorts simples, engrenages ou attaches.</p><h5>Limites du Façonnage</h5><p>Un Module ne peut pas être un bloc massif remplissant un cube de 5 ft. La matière stellaire produite ne peut pas infliger de dégâts simplement grâce à son poids, sa chute ou son apparition. Une création ne peut apparaître dans l'espace occupé par une créature ou un objet.</p><p>Façonnage stellaire ne peut pas créer :</p><ul><li>une créature ;</li><li>un Magic Item ;</li><li>une armure (un Shield reste possible) ;</li><li>de la nourriture ou une boisson ;</li><li>une substance consommable ;</li><li>une monnaie, une gemme ou un matériau précieux ;</li><li>un composant matériel possédant un coût indiqué.</li></ul><p>Une création possède <strong>0 GP de valeur marchande</strong>.</p><h5>Solidité d'un Module</h5><p>Un Module possède <strong>AC 18</strong> et des Hit Points égaux à <strong>5 + cinq fois votre Proficiency Bonus</strong>. Il est immunisé aux Poison et Psychic damage. Un Module utilisé comme structure peut supporter jusqu'à <strong>500 × votre Proficiency Bonus lb</strong>.</p><section class=\"secret\" id=\"secret-EYUCD9vqLEAvtqrF\"><p><strong>Note Foundry</strong></p><p>L'activité place un pion <strong>Module stellaire</strong> (AC 18, Hit Points calculés selon votre Proficiency Bonus) et retire l'Orbital engagé du compteur. Pour un objet tenu en main (arme, Shield, outil), supprimez le pion et ajoutez l'objet à la fiche.</p><p>À partir du niveau 5 (Assemblage stellaire), la fenêtre d'utilisation permet d'engager plusieurs Orbitals : un Module par Orbital. Lorsqu'un Module est détruit, son Orbital reste dépensé ; si vous le dissipez volontairement, utilisez <strong>Libérer un Orbital engagé</strong>.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-faconnage-stellaire",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 1",
+    "prerequisites": {
+      "level": 1,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "RZHpxE2gjCeuukm5": {
+        "_id": "RZHpxE2gjCeuukm5",
+        "type": "summon",
+        "name": "Créer un Module",
+        "img": "modules/compendium-owidyn/assets/heliarque/refonte-module.svg",
+        "sort": 100000,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:refonte-orbitals",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": true,
+            "max": "@scale.heliarque-refonte.assemblage"
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "spec",
+          "special": "Tant que l'Orbital reste engagé",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "5",
+          "units": "ft",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "1",
+            "type": "space",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "bonuses": {
+          "ac": "",
+          "hd": "",
+          "hp": "5 * @prof",
+          "attackDamage": "",
+          "saveDamage": "",
+          "healing": ""
+        },
+        "creatureSizes": [],
+        "creatureTypes": [],
+        "match": {
+          "ability": "cha",
+          "proficiency": false,
+          "attacks": false,
+          "saves": false,
+          "disposition": true
+        },
+        "profiles": [
+          {
+            "_id": "DqoyJHf4ZvAyXZ2M",
+            "name": "Module stellaire",
+            "uuid": "Compendium.compendium-owidyn.creatures.Actor.KN6Ek83IS6t5jFGP",
+            "count": "@scaling",
+            "cr": "",
+            "types": [],
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "tempHP": ""
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-faconnage-stellaire"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

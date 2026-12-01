@@ -3,8 +3,12 @@ import assert from 'node:assert/strict';
 import { allContent } from '../../tools/heliarque/content/index.mjs';
 import { MODULE_ID, itemUuid, techniqueTier } from '../../tools/heliarque/content/helpers.mjs';
 
-const { items, actors } = allContent();
 const meta = doc => doc.flags[MODULE_ID]?.heliarque;
+// The Forms version only: the refonte (keys "refonte-…", class "heliarque-refonte") has its own tests.
+const isRefonte = doc => !!meta(doc)?.refonte || !!meta(doc)?.key?.startsWith('refonte-') || meta(doc)?.key === 'heliarque-refonte';
+const content = allContent();
+const items = content.items.filter(i => !isRefonte(i));
+const actors = content.actors.filter(a => !isRefonte(a));
 const byKey = key => items.find(i => meta(i).key === key);
 const cls = byKey('heliarque');
 const advancements = type => cls.system.advancement.filter(a => a.type === type);

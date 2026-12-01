@@ -1,0 +1,194 @@
+{
+  "_id": "MdR7hoyOrepNeUgY",
+  "name": "ZENITH",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-zenith.svg",
+  "folder": "sG0GCYt1y3uYG7Xq",
+  "sort": 14000,
+  "system": {
+    "description": {
+      "value": "<p>Lorsque vous utilisez CRUEL SUN, vous pouvez déclarer <strong>ZENITH</strong>. CRUEL SUN se résout normalement, puis ZENITH persiste pendant <strong>1 minute</strong>.</p><p><strong>Relentless Fusion.</strong> Une fois pendant chacun de vos tours, après avoir utilisé Impact orbital ou Lancer orbital, vous pouvez effectuer un Lancer orbital sans utiliser votre Action. Vous devez toujours dépenser les Orbitals normalement.</p><p><strong>Cruel Radiance.</strong> Les dégâts supplémentaires de Cruel Radiance deviennent <strong>1 Dé de Fusion + votre Proficiency Bonus</strong>.</p><p><strong>No Shelter.</strong> Les Fire et Force damage de vos aptitudes d'Héliarque ignorent Resistance.</p><p>Après avoir utilisé ZENITH, vous devez terminer un <strong>Long Rest</strong> avant de pouvoir le déclarer de nouveau. Vous pouvez toujours utiliser CRUEL SUN normalement après un Short ou Long Rest.</p><section class=\"secret\" id=\"secret-Bl3l6YKhdsErQueF\"><p><strong>Note Foundry</strong></p><p>Pendant ZENITH, utilisez l'activité Cruel Radiance (ZENITH). No Shelter n'est pas automatisé : appliquez les dégâts sans Resistance.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-zenith",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 14 (Cruel Sun)",
+    "prerequisites": {
+      "level": 14,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "activities": {
+      "uqwRthK7ZIdqAi3Y": {
+        "_id": "uqwRthK7ZIdqAi3Y",
+        "type": "utility",
+        "name": "ZENITH",
+        "img": "",
+        "sort": 100000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "Lorsque vous utilisez CRUEL SUN",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "I1VZtXXvKGj8UNx0",
+            "onSave": false
+          }
+        ],
+        "range": {
+          "value": "",
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "I1VZtXXvKGj8UNx0",
+      "name": "ZENITH",
+      "img": "modules/compendium-owidyn/assets/heliarque/refonte-zenith.svg",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": 10,
+        "units": "rounds",
+        "expiry": "turnEnd",
+        "expired": false
+      },
+      "description": "<p>Relentless Fusion, Cruel Radiance renforcée (1 Dé de Fusion + Proficiency Bonus) et No Shelter.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "compendium-owidyn": {
+          "heliarque": {
+            "key": "refonte-zenith:etat"
+          }
+        }
+      },
+      "start": null,
+      "showIcon": 1
+    }
+  ],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-zenith"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

@@ -196,7 +196,7 @@ async function harness() {
       },
       async deleteEmbeddedDocuments(type, ids) { for (const id of ids) (type === "ActiveEffect" ? this.effects : this.items).delete(id); }
     };
-    actor.items.set("class", { id: "class", type: "class", name: "Le Cartomancien", parent: actor, system: { identifier: "cartomancien", levels: level } });
+    actor.items.set("class", { id: "class", type: "class", name: "Cartomancien", parent: actor, system: { identifier: "cartomancien", levels: level } });
     return actor;
   }
 

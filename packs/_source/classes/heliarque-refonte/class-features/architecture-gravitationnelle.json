@@ -1,0 +1,152 @@
+{
+  "_id": "NeX0Trifpo0sSyXf",
+  "name": "Architecture gravitationnelle",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-architecture.svg",
+  "folder": "EEwMeKId7BmCvS8P",
+  "sort": 11002,
+  "system": {
+    "description": {
+      "value": "<p>Votre contrôle vectoriel vous permet de soutenir directement vos propres créations. Une création de matière stellaire située dans votre Réseau orbital ne nécessite plus de support physique. Elle peut rester suspendue dans l'espace tant qu'au moins un Orbital engagé la maintient.</p><p><strong>Télémanipulation structurelle.</strong> Lorsque vous utilisez Contrôle orbital, vous pouvez également choisir <strong>une construction stellaire</strong> située entièrement dans votre Réseau orbital. Vous pouvez la déplacer jusqu'à <strong>30 ft</strong> et la faire pivoter dans n'importe quelle orientation. Les créatures consentantes et les objets posés sur la construction sont déplacés avec elle.</p><p>Une créature non consentante qui devrait être transportée ou déplacée par la construction peut effectuer un Dexterity Saving Throw contre votre DD de Fusion. En cas de réussite, elle se place dans l'espace inoccupé le plus proche avant le déplacement. En cas d'échec, elle est déplacée avec la construction. Le déplacement ou la rotation d'une construction ne peut pas infliger directement de dégâts en l'écrasant contre une créature.</p><p><strong>Fusion supérieure.</strong> Votre Dé de Fusion devient un <strong>d10</strong>.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-architecture-gravitationnelle",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 11",
+    "prerequisites": {
+      "level": 11,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "Z40t1rlvvvv86lbp": {
+        "_id": "Z40t1rlvvvv86lbp",
+        "type": "save",
+        "name": "Télémanipulation structurelle",
+        "img": "",
+        "sort": 100000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "Lorsque vous utilisez Contrôle orbital",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "",
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "creature",
+            "choice": false,
+            "special": "Créatures non consentantes transportées par la construction"
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "cha",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-architecture-gravitationnelle"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

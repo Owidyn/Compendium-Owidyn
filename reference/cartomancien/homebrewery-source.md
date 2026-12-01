@@ -49,7 +49,10 @@ En tant que Cartomancien, vous gagnez les aptitudes de classe suivantes.
 
 ### Équipement de départ
 
-deck de tarot, Gaming Set (Playing Cards), Gaming Set (Dice)
+Choisissez l'une des options suivantes :
+
+- **(A)** Leather Armor, Dagger, deck de tarot, Gaming Set (Playing Cards), Gaming Set (Dice), Explorer's Pack et **15 GP** ;
+- **(B)** **50 GP**.
 
 Votre deck de tarot sert également de Spellcasting Focus pour vos sorts de Cartomancien.
 

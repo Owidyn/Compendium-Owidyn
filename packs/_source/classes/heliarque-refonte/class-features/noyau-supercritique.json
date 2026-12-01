@@ -1,0 +1,110 @@
+{
+  "_id": "wI33rVZR7018JSSn",
+  "name": "Noyau supercritique",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-noyau.svg",
+  "folder": "EEwMeKId7BmCvS8P",
+  "sort": 15000,
+  "system": {
+    "description": {
+      "value": "<p>Votre réaction stellaire produit désormais une matière et une énergie dont les propriétés dépassent les limites physiques ordinaires.</p><p>Vous gagnez Resistance aux Fire damage et aux Radiant damage.</p><p>De plus, les Fire, Radiant et Force damage infligés par vos aptitudes d'Héliarque ignorent Resistance. Si une créature possède Immunity à l'un de ces types de dégâts, cette Immunity est traitée comme Resistance contre vos aptitudes d'Héliarque. Cette Resistance est ensuite ignorée normalement.</p><section class=\"secret\" id=\"secret-ij1w0E7Ble5eOis6\"><p><strong>Note Foundry</strong></p><p>Les Resistances sont appliquées par un effet passif. Le fait d'ignorer Resistance et Immunity n'est pas automatisé : appliquez les dégâts sans réduction depuis la carte du chat.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-noyau-supercritique",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 15",
+    "prerequisites": {
+      "level": 15,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {},
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "f38zaKlZRXh2X48H",
+      "name": "Noyau supercritique",
+      "img": "modules/compendium-owidyn/assets/heliarque/refonte-noyau.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.dr.value",
+            "value": "fire",
+            "type": "add",
+            "phase": "initial",
+            "priority": null
+          },
+          {
+            "key": "system.traits.dr.value",
+            "value": "radiant",
+            "type": "add",
+            "phase": "initial",
+            "priority": null
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "compendium-owidyn": {
+          "heliarque": {
+            "key": "refonte-noyau:resistance"
+          }
+        }
+      },
+      "start": null,
+      "showIcon": 1
+    }
+  ],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-noyau-supercritique"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

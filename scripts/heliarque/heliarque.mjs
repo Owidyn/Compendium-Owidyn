@@ -14,6 +14,9 @@ import { MODULE_ID, TECHNIQUE_METHOD, formKey, summonerOf, techniqueTier } from 
 
 Hooks.once('init', () => {
   registerTechniqueSpellcasting();
+  // Héliarque (refonte): its Imprégnations stellaires are class features of their own kind, like Eldritch Invocations.
+  const subtypes = CONFIG.DND5E.featureTypes.class.subtypes;
+  if (subtypes) subtypes.impregnation = 'Imprégnation stellaire';
   registerOrbitals();
   registerForms();
   registerPresences();

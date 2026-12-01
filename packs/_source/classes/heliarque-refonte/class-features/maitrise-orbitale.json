@@ -1,0 +1,345 @@
+{
+  "_id": "PZ1cb32AcFbpHYQb",
+  "name": "Maîtrise orbitale",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-maitrise.svg",
+  "folder": "EEwMeKId7BmCvS8P",
+  "sort": 2000,
+  "system": {
+    "description": {
+      "value": "<p>Vous apprenez à condenser plusieurs Orbitals dans une même réaction. Vous pouvez désormais utiliser les options <strong>Surcharge</strong> de vos aptitudes d'Héliarque.</p><p><strong>Surcharge orbitale.</strong> Lorsqu'une aptitude possède une option Surcharge, vous pouvez investir jusqu'à un nombre d'<strong>Orbitals supplémentaires égal à votre Proficiency Bonus</strong>. Tous les Orbitals sont dépensés simultanément.</p><h5>Égide orbitale</h5><p>Lorsque vous subissez des dégâts, vous pouvez utiliser votre Reaction et dépenser <strong>1 Orbital</strong>. Réduisez les dégâts de <strong>1 Dé de Fusion + votre modificateur de Charisma + votre Proficiency Bonus</strong>.</p><p><strong>Surcharge.</strong> Pour chaque Orbital supplémentaire dépensé, ajoutez <strong>1 Dé de Fusion</strong> à la réduction.</p><h5>Impulsion stellaire</h5><p>Par une Bonus Action, dépensez <strong>1 Orbital</strong>. Vous vous propulsez jusqu'à <strong>10 ft</strong> dans une direction de votre choix. Ce déplacement ne provoque pas d'Opportunity Attacks.</p><p><strong>Surcharge.</strong> Pour chaque Orbital supplémentaire dépensé, augmentez la distance de <strong>10 ft</strong>.</p><h5>Recomposition orbitale</h5><p>Par une Bonus Action, vous récupérez <strong>1d4 Orbitals dépensés</strong>. Vous pouvez utiliser Recomposition orbitale un nombre de fois égal à votre Proficiency Bonus. Vous récupérez toutes les utilisations dépensées lorsque vous terminez un Long Rest.</p><section class=\"secret\" id=\"secret-wtSklIbI4lM4r8nq\"><p><strong>Note Foundry</strong></p><p>Égide orbitale lance le montant de la réduction : retirez-le des dégâts avant de les appliquer. Recomposition orbitale rend les Orbitals directement au compteur.</p></section>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-maitrise-orbitale",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 2",
+    "prerequisites": {
+      "level": 2,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "Voi7um6AxxTi33Kr": {
+        "_id": "Voi7um6AxxTi33Kr",
+        "type": "utility",
+        "name": "Égide orbitale",
+        "img": "modules/compendium-owidyn/assets/heliarque/refonte-egide.svg",
+        "sort": 100000,
+        "activation": {
+          "type": "reaction",
+          "value": null,
+          "condition": "Lorsque vous subissez des dégâts",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:refonte-orbitals",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": true,
+            "max": "@scale.heliarque-refonte.surcharge"
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "",
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "roll": {
+          "formula": "(@scaling)d@scale.heliarque-refonte.fusion.faces + @abilities.cha.mod + @prof",
+          "name": "Réduction des dégâts",
+          "prompt": false,
+          "visible": true
+        }
+      },
+      "FIplC5lz4mHdkLPC": {
+        "_id": "FIplC5lz4mHdkLPC",
+        "type": "utility",
+        "name": "Impulsion stellaire",
+        "img": "modules/compendium-owidyn/assets/heliarque/refonte-impulsion.svg",
+        "sort": 200000,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:refonte-orbitals",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": true,
+            "max": "@scale.heliarque-refonte.surcharge"
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "",
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "roll": {
+          "formula": "10 * @scaling",
+          "name": "Distance (ft)",
+          "prompt": false,
+          "visible": true
+        }
+      },
+      "YCva3vSC1Uy39va1": {
+        "_id": "YCva3vSC1Uy39va1",
+        "type": "utility",
+        "name": "Recomposition orbitale",
+        "img": "modules/compendium-owidyn/assets/heliarque/refonte-recomposition.svg",
+        "sort": 300000,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "activityUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            },
+            {
+              "type": "itemUses",
+              "value": "-1d4",
+              "target": "feat:refonte-orbitals",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "",
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [
+            {
+              "period": "lr",
+              "type": "recoverAll"
+            }
+          ],
+          "max": "@prof"
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-maitrise-orbitale"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}

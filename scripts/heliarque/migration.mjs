@@ -1,4 +1,4 @@
-/** Keep the Héliarque features and spells already on characters in step with the module compendium. */
+/** Keep the Héliarque features and spells (Forms version and refonte) already on characters in step with the module compendium. */
 import { HELIARQUE_VERSION, ITEM_PACK, MODULE_ID, flagsOf, isActiveGM } from './util.mjs';
 
 /** Spell fields set on the character by advancements (spell configuration), kept as they are. */
@@ -11,7 +11,7 @@ const CHARACTER_FIELDS = ['ability', 'method', 'prepared', 'sourceItem'];
  */
 export async function refreshCharacterItems() {
   if (!isActiveGM()) return;
-  for (const actor of game.actors.filter(a => a.classes?.heliarque)) {
+  for (const actor of game.actors.filter(a => a.classes?.heliarque || a.classes?.['heliarque-refonte'])) {
     for (const item of actor.items) {
       const uuid = item._stats?.compendiumSource;
       if (!['feat', 'spell'].includes(item.type) || !uuid?.startsWith(`Compendium.${ITEM_PACK}.`) || !flagsOf(item).key) continue;

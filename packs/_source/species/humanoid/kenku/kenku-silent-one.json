@@ -1,0 +1,176 @@
+{
+  "name": "Kenku, Silent One",
+  "type": "race",
+  "_id": "DYHBbyTDwVHHBOCj",
+  "img": "modules/compendium-owidyn/image/species/kenku.webp",
+  "folder": "vCZMdTFJQpY7vpRR",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Kenku are feathered folk who resemble ravens, gifted with keen powers of observation and an uncanny memory. No kenku remembers how the first of their kind came to be, and they like to joke that there are as many origin stories as there are kenku. Some describe their beginning as a curse that left them flightless and bound to echo the works of others; others recite strange, beautiful poems telling how they were sent across the multiverse to witness and record its wonders.</p><h3>Kenku Traits</h3><p><strong>Creature Type:</strong> Humanoid</p><p><strong>Size:</strong> Medium (about 4–5 feet tall) or Small (about 2–3 feet tall), chosen when you select this species</p><p><strong>Speed:</strong> 30 feet</p><p><strong>@UUID[Compendium.compendium-owidyn.species.Item.jE51GQRW3bijLpLt]{Expert Duplication}.</strong> You have Advantage on ability checks you make to produce an exact copy of writing or craftwork, whether it is your own or someone else's.</p><p><strong>@UUID[Compendium.compendium-owidyn.species.Item.IqNjapOMnCysDvkx]{Kenku Recall}.</strong> Your memory is supernaturally precise. You gain proficiency in two skills of your choice. When you make an ability check with a skill you're proficient in, you can give yourself Advantage on it before rolling the d20. You can do so a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.</p><p><strong>@UUID[Compendium.compendium-owidyn.species.Item.kKGJleRnNEsES04X]{Mimicry}.</strong> You can perfectly imitate sounds you have heard, voices included. A creature that hears your imitation realizes it is fake only with a successful Wisdom (Insight) check against a DC equal to 8 plus your Charisma modifier and Proficiency Bonus.</p><p><strong>@UUID[Compendium.compendium-owidyn.species.Item.1XQvMlulNM310Gz1]{Kenku Silence}.</strong> Your only spoken tongue is Kenku, beyond the sounds you reproduce with Mimicry. You can read and write Common but can't speak it. You also know Sign Language and one other language of your choice. You can speak any language you learn later. You understand every spoken language you hear, except those the DM chooses.</p><p><em>A variant of the kenku for those who keep to their own tongue (Owidyn).</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC",
+      "page": ""
+    },
+    "identifier": "kenku-silent-one",
+    "type": {
+      "value": "humanoid",
+      "custom": "",
+      "subtype": ""
+    },
+    "movement": {
+      "speeds": {
+        "walk": "30",
+        "burrow": "",
+        "climb": "",
+        "fly": "",
+        "jump": "",
+        "swim": ""
+      },
+      "units": "ft",
+      "hover": false,
+      "ignoredDifficultTerrain": []
+    },
+    "senses": {
+      "ranges": {
+        "blindsight": null,
+        "darkvision": null,
+        "tremorsense": null,
+        "truesight": null
+      },
+      "units": "ft",
+      "special": ""
+    },
+    "advancement": {
+      "wkRP3486YY5w6djI": {
+        "_id": "wkRP3486YY5w6djI",
+        "type": "Size",
+        "configuration": {
+          "sizes": [
+            "med",
+            "sm"
+          ]
+        },
+        "value": {},
+        "level": 0,
+        "name": "Size",
+        "title": "Size",
+        "hint": "Medium (about 4–5 feet tall) or Small (about 2–3 feet tall), chosen when you select this species",
+        "flags": {}
+      },
+      "ZE80U7ByGyflXfYh": {
+        "_id": "ZE80U7ByGyflXfYh",
+        "type": "ItemGrant",
+        "level": 0,
+        "name": "Kenku Traits",
+        "title": "Kenku Traits",
+        "hint": "",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.compendium-owidyn.species.Item.jE51GQRW3bijLpLt",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.species.Item.IqNjapOMnCysDvkx",
+              "optional": false,
+              "sort": 1
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.species.Item.kKGJleRnNEsES04X",
+              "optional": false,
+              "sort": 2
+            },
+            {
+              "uuid": "Compendium.compendium-owidyn.species.Item.1XQvMlulNM310Gz1",
+              "optional": false,
+              "sort": 3
+            }
+          ],
+          "optional": false,
+          "sorting": "m",
+          "spell": null
+        },
+        "value": {},
+        "flags": {}
+      },
+      "TCxowyjbrE4RCFGB": {
+        "_id": "TCxowyjbrE4RCFGB",
+        "type": "Trait",
+        "level": 0,
+        "name": "Kenku Recall",
+        "title": "Kenku Recall",
+        "hint": "Two skills of your choice.",
+        "configuration": {
+          "mode": "default",
+          "allowReplacements": false,
+          "grants": [],
+          "choices": [
+            {
+              "count": 2,
+              "pool": [
+                "skills:*"
+              ]
+            }
+          ]
+        },
+        "value": {
+          "chosen": []
+        },
+        "flags": {}
+      },
+      "8nTvCLkn9OWpt9ZM": {
+        "_id": "8nTvCLkn9OWpt9ZM",
+        "type": "Trait",
+        "level": 0,
+        "name": "Languages",
+        "title": "Languages",
+        "hint": "Kenku, Common (read and write only), Sign Language and one other language.",
+        "configuration": {
+          "mode": "default",
+          "allowReplacements": false,
+          "grants": [
+            "languages:exotic:kenkunien",
+            "languages:standard:common",
+            "languages:standard:sign"
+          ],
+          "choices": [
+            {
+              "count": 1,
+              "pool": [
+                "languages:*"
+              ]
+            }
+          ]
+        },
+        "value": {
+          "chosen": []
+        },
+        "flags": {}
+      }
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": 1794787200000,
+    "modifiedTime": 1794787200000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

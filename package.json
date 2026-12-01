@@ -9,10 +9,10 @@
     "migrate-world": "node tools/migrate-world.mjs",
     "test": "npm run test:heliarque && npm run test:cartomancien && npm run test:boutiques && npm run test:cuisine && npm run test:owidyn",
     "test:cuisine": "node tests/cuisine/regles.test.mjs",
-    "test:heliarque": "node tests/heliarque/content.test.mjs && node tests/heliarque/rules.test.mjs",
+    "test:heliarque": "node tests/heliarque/content.test.mjs && node tests/heliarque/refonte.test.mjs && node tests/heliarque/rules.test.mjs",
     "test:cartomancien": "node --experimental-vm-modules tests/cartomancien/deck.test.mjs && node --experimental-vm-modules tests/cartomancien/content.test.mjs && node --experimental-vm-modules tests/cartomancien/features.test.mjs",
     "test:boutiques": "node tests/boutiques/catalogue.test.mjs && node --experimental-vm-modules tests/boutiques/boutiques.test.mjs",
-    "test:owidyn": "node --experimental-vm-modules tests/owidyn/migration.test.mjs"
+    "test:owidyn": "node --experimental-vm-modules tests/owidyn/migration.test.mjs && node tests/owidyn/ombres.test.mjs && node tests/owidyn/serment.test.mjs"
   },
   "devDependencies": {
     "classic-level": "1.4.1"

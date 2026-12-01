@@ -16,7 +16,7 @@ const SCHOOLS = {
   'effondrement-de-constellation': 'evo', 'reecriture-vectorielle': 'trs', 'reconfiguration-instantanee': 'trs'
 };
 
-const STOPPED = (key, name = 'Vitesse nulle, aucune réaction') => effect(key, name, {
+const STOPPED = (key, name = 'Vitesse nulle, aucune Reaction') => effect(key, name, {
   img: icon('compression-gravitationnelle'), rounds: 1,
   changes: ['walk', 'fly', 'swim', 'climb', 'burrow'].map(m => ({
     key: `system.attributes.movement.${m}`, value: '0', type: 'override', phase: 'final', priority: 50
@@ -72,7 +72,7 @@ const egide = technique('egide-vectorielle', 'Égide vectorielle', {
     heliarque: { reduction: true }
   })],
   description: `
-Lorsqu'une créature située à 15 ft ou moins de vous ou de l'une de vos Formes subit des dégâts, choisissez une de vos Formes située à 30 ft ou moins de cette créature, ou choisissez-vous vous-même. Réduisez les dégâts de **2 Dés de Fusion + votre modificateur de Charisma**.`
+Lorsqu'une créature située à 15 ft ou moins de vous ou de l'une de vos Formes subit des dégâts, choisissez une de vos Formes située à 30 ft ou moins de cette créature, ou vous-même. Réduisez les dégâts de **2 Dés de Fusion + votre modificateur de Charisma**.`
 });
 
 const impact = technique('impact-vectoriel', 'Impact vectoriel', {

@@ -1,0 +1,191 @@
+{
+  "_id": "BRvqvZ63jEniDCxf",
+  "name": "Domination vectorielle",
+  "type": "feat",
+  "img": "modules/compendium-owidyn/assets/heliarque/refonte-domination.svg",
+  "folder": "EEwMeKId7BmCvS8P",
+  "sort": 11000,
+  "system": {
+    "description": {
+      "value": "<p>Votre contrôle gravitationnel n'est plus limité aux relations d'attraction et de répulsion.</p><p>Lorsque l'une de vos aptitudes d'Héliarque devrait déplacer une créature ou un objet directement vers son point d'origine ou directement à l'opposé de celui-ci, vous pouvez choisir à la place <strong>n'importe quelle direction en ligne droite</strong>. De plus, la distance de base de Vecteur de Lancer orbital devient <strong>15 ft</strong>.</p><p><strong>Rupture d'équilibre.</strong> Lorsqu'une aptitude d'Héliarque déplace une créature hostile d'au moins <strong>10 ft contre sa volonté</strong>, vous pouvez lui imposer un Strength Saving Throw contre votre DD de Fusion. En cas d'échec, elle subit la condition <strong>Prone</strong>. Une créature Huge a Advantage à ce Saving Throw. Une créature Gargantuan réussit automatiquement.</p><p><strong>Ancrage gravitationnel.</strong> Vous avez Advantage aux Ability Checks et Saving Throws effectués pour résister à un déplacement forcé ou à la condition Prone. Lorsqu'un effet devrait vous déplacer contre votre volonté, vous pouvez réduire cette distance de <strong>10 ft</strong>.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "license": "",
+      "book": "OSC"
+    },
+    "identifier": "refonte-domination-vectorielle",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Héliarque (refonte) 11",
+    "prerequisites": {
+      "level": 11,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "7npUnyOVfPv9M6Fn": {
+        "_id": "7npUnyOVfPv9M6Fn",
+        "type": "save",
+        "name": "Rupture d'équilibre",
+        "img": "",
+        "sort": 100000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "Une aptitude d'Héliarque déplace une créature hostile d'au moins 10 ft contre sa volonté",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "w8ExxqK7JzTEEFeC",
+            "onSave": false
+          }
+        ],
+        "range": {
+          "value": "",
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": true,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "1",
+            "type": "enemy",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "identifier": "heliarque-refonte",
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {},
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "cha",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        }
+      }
+    },
+    "enchant": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "w8ExxqK7JzTEEFeC",
+      "name": "Prone",
+      "img": "icons/svg/falling.svg",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "prone"
+      ],
+      "sort": 0,
+      "flags": {
+        "compendium-owidyn": {
+          "heliarque": {
+            "key": "refonte-domination:prone"
+          }
+        }
+      },
+      "start": null,
+      "showIcon": 1
+    }
+  ],
+  "flags": {
+    "compendium-owidyn": {
+      "heliarque": {
+        "key": "refonte-domination-vectorielle"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  }
+}
