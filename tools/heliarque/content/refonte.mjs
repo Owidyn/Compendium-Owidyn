@@ -1,5 +1,5 @@
 /**
- * Héliarque (refonte): the class of the Homebrewery brew Fyjwh5_kMeJ5 (reference/heliarque/heliarque-v3-revision.md),
+ * Héliarque (refonte): the class of the Homebrewery brew Fyjwh5_kMeJ5,
  * kept beside the Forms version. Native dnd5e only: uses, activities, scaling, summons, enchantments and effects.
  * Keys are prefixed with "refonte-" so that nothing collides with the Forms version, whose runtime scripts look items
  * up by identifier.

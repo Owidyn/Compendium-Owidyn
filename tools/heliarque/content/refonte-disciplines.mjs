@@ -1,4 +1,4 @@
-/** Disciplines stellaires of the Héliarque (refonte): Soothing Star and Cruel Sun (reference/heliarque/heliarque-v3-revision.md). */
+/** Disciplines stellaires of the Héliarque (refonte): Soothing Star and Cruel Sun. */
 import { activity, baseItem, change, damagePart, effect, feature, grant, icon, itemUuid } from './helpers.mjs';
 import { REFONTE_CLASS, REFONTE_FOLDERS } from './refonte.mjs';
 

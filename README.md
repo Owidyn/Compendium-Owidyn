@@ -20,8 +20,6 @@ https://github.com/Owidyn/Compendium-Owidyn/releases/latest/download/module.json
 
 Foundry propose ensuite chaque nouvelle version (bouton **Update** de la liste des modules). Le module n'utilise que ses propres images et celles de Foundry et de D&D5e.
 
-Détails par classe : [Héliarque](reference/heliarque/README.md) · [Cartomancien](reference/cartomancien/README.md).
-
 ## Compendiums
 
 Les compendiums sont rangés comme ceux de dnd5e, un par type de contenu, dans deux dossiers de l'onglet Compendiums :
@@ -400,7 +398,6 @@ compendium-owidyn/
 │  └─ cartomancien/         icônes SVG
 ├─ image/                   images du contenu Owidyn manuel ; creatures/ et species/ : jetons et portraits des créatures et species
 ├─ packs/                   compendiums LevelDB ; _source/<compendium>/ = leurs sources JSON, rangées comme celles de dnd5e
-├─ reference/               règles d'origine et documentation par classe
 ├─ tools/
 │  ├─ heliarque/            génération du contenu Héliarque
 │  ├─ owidyn/               add.mjs / remove.mjs / export.mjs : ajout, suppression et export des documents Owidyn hors de Foundry ;

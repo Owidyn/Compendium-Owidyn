@@ -29,7 +29,7 @@ jobs:
 
       - name: Archive du module
         run: |
-          zip -r compendium-owidyn.zip module.json README.md assets image packs reference scripts styles templates \
+          zip -r compendium-owidyn.zip module.json README.md assets image packs scripts styles templates \
             -x "packs/_source/*" "packs/*/LOCK" "packs/*/LOG" "packs/*/LOG.old"
 
       - name: Fichiers joints à la Release
