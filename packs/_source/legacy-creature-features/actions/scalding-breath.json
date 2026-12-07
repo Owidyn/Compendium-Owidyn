@@ -1,0 +1,181 @@
+{
+  "_id": "AQG0yBuFeLUUrM6O",
+  "name": "Scalding Breath",
+  "type": "feat",
+  "img": "icons/magic/air/wind-tornado-wall-blue.webp",
+  "system": {
+    "description": {
+      "value": "<p>The [[lookup @name lowercase]]{monster} exhales a [[lookup @labels.description.template activity=oytDXenaNlnZuF5f]] of scalding steam. Each creature in that area must succeed on a [[/save activity=oytDXenaNlnZuF5f]] saving throw, taking [[/damage average activity=oytDXenaNlnZuF5f]] damage on a failed save, or half as much damage on a successful one.</p>",
+      "chat": "<p>The [[lookup @name lowercase]]{monster} exhales a [[lookup @labels.description.template activity=oytDXenaNlnZuF5f]] of scalding steam. Each creature in that area must succeed on a Dexterity saving throw.</p>"
+    },
+    "source": {
+      "custom": "",
+      "book": "OSC",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "uses": {
+      "max": "1",
+      "recovery": [
+        {
+          "period": "recharge",
+          "formula": "6",
+          "type": "recoverAll"
+        }
+      ],
+      "spent": 0
+    },
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    },
+    "requirements": "",
+    "properties": [],
+    "activities": {
+      "oytDXenaNlnZuF5f": {
+        "type": "save",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "cone",
+            "size": "15",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 1,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "fire"
+              ],
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "11"
+          },
+          "visible": true,
+          "bonus": ""
+        },
+        "sort": 100000,
+        "name": "Exhale Steam",
+        "img": "",
+        "flags": {},
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "_id": "oytDXenaNlnZuF5f"
+      }
+    },
+    "enchant": {},
+    "prerequisites": {
+      "level": null
+    },
+    "identifier": "scalding-breath"
+  },
+  "effects": [],
+  "folder": "O9TnXKOiqS6SNpRv",
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "compendium-owidyn": {
+      "creatureFeature": {
+        "actor": "w9LS9yGk9JHeXJiL",
+        "item": "RnLjEUZ0gBxcH2T3"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": 1796601600000,
+    "modifiedTime": 1796601600000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": "Compendium.compendium-owidyn.legacy-creatures.Actor.w9LS9yGk9JHeXJiL.Item.RnLjEUZ0gBxcH2T3",
+    "exportSource": null
+  }
+}
