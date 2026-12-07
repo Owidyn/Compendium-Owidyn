@@ -2,6 +2,17 @@
 
 Évolutions de **Compendium Owidyn** pour Foundry VTT 14 et D&D5e 6.0.6.
 
+## 2.8.0
+
+### Créatures de Dragons of Stormwreck Isle
+
+Deux créatures de *Dragons of Stormwreck Isle* rejoignent le compendium, chacune en deux versions : la fiche du livre (règles 2014) dans **Creatures (Legacy)**, et une adaptation aux règles 2024 dans **Creatures**.
+
+- **Fume Drake** (*Elemental*, FP 1/4) : Bite de feu, Scalding Breath (cône de 15 ft, Recharge 6) et Death Burst, un nuage de fumées toxiques à sa mort (jet de Constitution, DD 11, 1d8 de poison).
+- **Spore Servant Octopus** (*Plant*, FP 1) : un poulpe géant animé par les spores d'un myconide, sans Ink Cloud ni étreinte, avec Blindsight 30 ft et des Tentacles à 15 ft d'allonge.
+- **Adaptation 2024** : les valeurs du livre, présentées comme les fiches du Monster Manual 2024 (*Failure* et *Success*, Emanation, DD calculé sur la Constitution). Le Fume Drake perd *Unusual Nature*, qu'aucune fiche 2024 n'emploie ; le Spore Servant Octopus réunit Hold Breath et Water Breathing en une aptitude, comme le Giant Octopus 2024.
+- **Creature Features** reçoit *Scalding Breath* ; **Creature Features (Legacy)** reçoit *Scalding Breath* et *Unusual Nature*.
+
 ## 2.7.0
 
 ### Nouvelle classe : Héliarque (refonte)

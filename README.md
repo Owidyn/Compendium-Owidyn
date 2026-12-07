@@ -50,8 +50,8 @@ Un contenu que dnd5e a déjà à l'identique n'est pas recopié : on utilise cel
 | Compendium | Type | Contenu |
 | --- | --- | --- |
 | **Classes (Legacy)** | Objets | Paladin › Oath of the Ancients ; Rogue › Revived (Unearthed Arcana) |
-| **Creatures (Legacy)** | Acteurs | *Beast* › Fox (la forme de renard des Kitsune) ; *Undead* › Shadow |
-| **Creature Features (Legacy)** | Objets | Keen Hearing et Strength Drain, absents des Monster Features (SRD) de dnd5e |
+| **Creatures (Legacy)** | Acteurs | *Beast* › Fox (la forme de renard des Kitsune) ; *Elemental* › Fume Drake ; *Plant* › Spore Servant Octopus ; *Undead* › Shadow |
+| **Creature Features (Legacy)** | Objets | Keen Hearing, Scalding Breath, Strength Drain et Unusual Nature, absents des Monster Features (SRD) de dnd5e |
 | **Backgrounds & Feats (Legacy)** | Objets | Strike of the Giants et ses options |
 | **Spells (Legacy)** | Objets | Thorn Whip, Ensnaring Strike (versions 2014) |
 
@@ -130,8 +130,10 @@ Owidyn's Source Compendium Legacy
 │  └─ Rogue
 │     └─ Revived                           sous-classe (Unearthed Arcana)
 │        └─ Subclass Features
-├─ Creatures (Legacy) › Beast, Undead       Fox, Shadow
-├─ Creature Features (Legacy) › Traits, Attacks   Keen Hearing, Strength Drain
+├─ Creatures (Legacy) › Beast, Elemental, Plant, Undead
+│                                         Fox, Fume Drake, Spore Servant Octopus, Shadow
+├─ Creature Features (Legacy) › Traits, Actions, Attacks
+│                                         Keen Hearing, Unusual Nature, Scalding Breath, Strength Drain
 ├─ Backgrounds & Feats (Legacy) › Feats     Strike of the Giants et ses options
 └─ Spells (Legacy) › Cantrips, 1st Level    Thorn Whip, Ensnaring Strike
 ```
@@ -154,18 +156,18 @@ Le compendium **Creatures** contient les créatures absentes de dnd5e ou corrig�
 | *Celestial* | Couatl, Deva, Empyrean, Empyrean Iota, Giant Owl, Guardian Naga, Planetar, Solar, Sphinx of Secrets, Unicorn |
 | *Construct* | Animated Armor, Animated Broom, Animated Rug of Smothering, Brazen Gorgon, Clay Golem, Colossus, Flesh Golem, Gorgon, Helmed Horror, Iron Golem, Scarecrow, Shield Guardian, Stone Golem ; les Formes orbitales de l'Héliarque (Satellite, Bastion, Halo, Ancre gravitationnelle) |
 | *Dragon* | Adult Black Dragon, Adult Blue Dragon, Adult Brass Dragon, Adult Bronze Dragon, Adult Copper Dragon, Adult Gold Dragon, Adult Green Dragon, Adult Red Dragon, Adult Silver Dragon, Adult White Dragon, Ancient Black Dragon, Ancient Blue Dragon, Ancient Brass Dragon, Ancient Bronze Dragon, Ancient Copper Dragon, Ancient Gold Dragon, Ancient Green Dragon, Ancient White Dragon, Blue Dragon Wyrmling, Brass Dragon Wyrmling, Bronze Dragon Wyrmling, Dragon Turtle, Faerie Dragon Adult, Faerie Dragon Youth, Gold Dragon Wyrmling, Green Dragon Wyrmling, Half-Dragon, Juvenile Shadow Dragon, Pseudodragon, Shadow Dragon, White Dragon Wyrmling, Winged Kobold, Young Blue Dragon, Young Brass Dragon, Young Bronze Dragon, Young Red Dragon, Young Silver Dragon |
-| *Elemental* | Aarakocra Aeromancer, Aarakocra Skirmisher, Air Elemental, Azer Pyromancer, Azer Sentinel, Dao, Djinni, Dust Mephit, Fire Elemental, Galeb Duhr, Gargoyle, Ice Mephit, Lizardfolk Geomancer, Lizardfolk Sovereign, Magma Mephit, Marid, Merfolk Skirmisher, Merfolk Wavebender, Mud Mephit, Salamander, Salamander Fire Snake, Salamander Inferno Master, Smoke Mephit, Steam Mephit, Water Weird |
+| *Elemental* | Aarakocra Aeromancer, Aarakocra Skirmisher, Air Elemental, Azer Pyromancer, Azer Sentinel, Dao, Djinni, Dust Mephit, Fire Elemental, Fume Drake, Galeb Duhr, Gargoyle, Ice Mephit, Lizardfolk Geomancer, Lizardfolk Sovereign, Magma Mephit, Marid, Merfolk Skirmisher, Merfolk Wavebender, Mud Mephit, Salamander, Salamander Fire Snake, Salamander Inferno Master, Smoke Mephit, Steam Mephit, Water Weird |
 | *Fey* | Arch-hag, Blink Dog, Bugbear Stalker, Centaur Trooper, Centaur Warden, Dire Worg, Goblin Hexer, Goblin Minion, Goblin Warrior, Green Hag, Hobgoblin Warlord, Pixie, Pixie Wonderbringer, Satyr, Satyr Revelmaster, Sea Hag |
 | *Fiend* | Arcanaloth, Balor, Barbed Devil, Barlgura, Bearded Devil, Bone Devil, Cambion, Chain Devil, Chasme, Dretch, Gnoll Demoniac, Gnoll Fang of Yeenoghu, Gnoll Pack Lord, Gnoll Warrior, Goristro, Horned Devil, Imp, Jackalwere, Larva, Lemure, Manes, Manes Vaporspawn, Mezzoloth, Nycaloth, Pit Fiend, Rakshasa, Sahuagin Baron, Sahuagin Priest, Sahuagin Warrior, Shadow Demon, Spined Devil, Spirit Naga, Succubus, Swarm of Dretches, Swarm of Larvae, Swarm of Lemures, Ultroloth, Yochlol |
 | *Giant* | Cyclops Oracle, Cyclops Sentry, Ettin, Fomorian, Frost Giant, Ogrillon Ogre, Troll Limb |
 | *Humanoid* | Aberrant Cultist, Archmage, Archpriest, Assassin, Bandit Captain, Bandit Crime Lord, Bandit Deceiver, Berserker, Berserker Commander, Cultist, Cultist Fanatic, Cultist Hierophant, Death Cultist, Druid, Elemental Cultist, Fiend Cultist, Knight, Mage Apprentice, Noble Prodigy, Performer, Performer Legend, Performer Maestro, Pirate, Pirate Admiral, Pirate Captain, Priest, Priest Acolyte, Questing Knight, Scout Captain, Spy, Spy Master, Tough Boss, Vampire Familiar, Warrior Commander, Warrior Veteran |
 | *Monstrosity* | Abominable Yeti, Ankheg, Axe Beak, Behir, Bulette, Cockatrice, Cockatrice Regent, Displacer Beast, Flying Snake, Giant Axe Beak, Hook Horror, Kenku, Kraken, Mimic, Peryton, Phase Spider, Purple Worm, Quaggoth, Quaggoth Thonot, Remorhaz, Stirge, Swarm of Stirges, Tarrasque, Thri-kreen Marauder, Thri-kreen Psion, Troglodyte, Umber Hulk, Werebear, Wereboar, Weretiger, Yeti, Young Remorhaz, Yuan-ti Abomination, Yuan-ti Infiltrator, Yuan-ti Malison (Type 1), Yuan-ti Malison (Type 2), Yuan-ti Malison (Type 3) |
 | *Ooze* | Black Pudding, Gray Ooze, Psychic Gray Ooze |
-| *Plant* | Awakened Shrub, Awakened Tree, Gas Spore Fungus, Gulthias Blight, Myconid Adult, Myconid Sovereign, Myconid Spore Servant, Myconid Sprout, Needle Blight, Shambling Mound, Shrieker Fungus, Tree Blight, Twig Blight, Vine Blight, Violet Fungus, Violet Fungus Necrohulk |
+| *Plant* | Awakened Shrub, Awakened Tree, Gas Spore Fungus, Gulthias Blight, Myconid Adult, Myconid Sovereign, Myconid Spore Servant, Myconid Sprout, Needle Blight, Shambling Mound, Shrieker Fungus, Spore Servant Octopus, Tree Blight, Twig Blight, Vine Blight, Violet Fungus, Violet Fungus Necrohulk |
 | *Undead* | Banshee, Beholder Zombie, Bone Naga, Crawling Claw, Death Knight, Death Knight Aspirant, Death Tyrant, Demilich, Dracolich, Flameskull, Flaming Skeleton, Ghast, Ghast Gravecaller, Ghost, Ghoul, Graveyard Revenant, Haunting Revenant, Lacedon Ghoul, Lich, Minotaur Skeleton, Mummy, Mummy Lord, Ogre Zombie, Poltergeist, Revenant, Skeleton, Swarm of Crawling Claws, Vampire Nightbringer, Vampire Umbral Lord, Warhorse Skeleton |
 | *Vehicles* | Lyrandar Air Cruiser, Lyrandar Skyskiff, Strider Airship (Eberron) ; Flying Machine, Goblin Trike, Mechano-Hog, Mekgineer's Chopper (World of Warcraft) |
 
-La Shadow des règles 2014 est dans **Creatures (Legacy)**.
+Les fiches 2014 de la Shadow, du Fume Drake et du Spore Servant Octopus sont dans **Creatures (Legacy)**.
 
 ## Cuisine d'Aldraine
 
