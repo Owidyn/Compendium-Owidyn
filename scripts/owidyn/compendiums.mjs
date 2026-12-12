@@ -24,9 +24,6 @@ export const FOLDERS = Object.freeze({
 
 const MODULE_UUID = `Compendium\\.${MODULE_ID}\\.([\\w-]+)\\.(Item|Actor|JournalEntry)\\.([A-Za-z0-9]{16})`;
 
-/** Whether a text holds a UUID of the module's compendiums. */
-export const hasModuleUuid = text => new RegExp(MODULE_UUID).test(text);
-
 /**
  * Point each UUID of the module at the compendium that now holds its document (embedded documents follow their
  * parent): a former compendium of 2.3, or a compendium the document left (for Legacy). `packOf(documentName, id)` names
@@ -36,5 +33,22 @@ export function remapUuids(text, packOf) {
   return text.replace(new RegExp(MODULE_UUID, 'g'), (uuid, pack, type, id) => {
     const to = packOf(type, id);
     return to && (to !== pack) ? `Compendium.${MODULE_ID}.${to}.${type}.${id}` : uuid;
+  });
+}
+
+/** Pictures of the Héliarque that were never used by its content and were not redrawn. */
+const NOT_REDRAWN = new Set(['discipline-stellaire', 'familiar', 'familier-orbital', 'formes-orbitales', 'heliarque-transform-slot',
+  'invocation', 'long-rest', 'recall-slot']);
+/** Subjects that also have a picture without a background, for their token. */
+const WITH_TOKEN = new Set(['satellite', 'bastion', 'halo', 'anchor', 'refonte-module']);
+
+/**
+ * The Héliarque was redrawn in 2.9 (assets/heliarque, .webp). The former .svg files stay for the chat messages and the
+ * compendiums of the world; its documents, given here as JSON, take the new pictures ("src": the picture of a token).
+ */
+export function remapImages(json) {
+  return json.replace(new RegExp(`("src":")?(modules/${MODULE_ID}/assets/heliarque/)([\\w-]+)\\.svg`, 'g'), (path, src = '', folder, name) => {
+    if (NOT_REDRAWN.has(name)) return path;
+    return `${src}${folder}${name}${src && WITH_TOKEN.has(name) ? '-jeton' : ''}.webp`;
   });
 }

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
-import { hasModuleUuid, remapUuids } from '../../scripts/owidyn/compendiums.mjs';
+import { remapImages, remapUuids } from '../../scripts/owidyn/compendiums.mjs';
 
 const MODULE_ID = 'compendium-owidyn';
 const former = (pack, type, id) => `Compendium.${MODULE_ID}.${pack}.${type}.${id}`;
@@ -15,16 +15,27 @@ const check = (name, run) => checks.push({ name, run });
 check('the UUIDs of the former compendiums point at the new ones, embedded documents included', () => {
   const text = `@UUID[${former('compendium-owidyn', 'Item', 'HeliarqueClass01')}.ActiveEffect.effect0000000001]{Classe}`
     + ` ${former('formes-orbitales', 'Actor', 'FormSatellite001')} ${former('compendium-owidyn', 'Item', 'Missing000000001')}`;
-  assert.ok(hasModuleUuid(text));
   assert.equal(remapUuids(text, packOf), `@UUID[${former('classes', 'Item', 'HeliarqueClass01')}.ActiveEffect.effect0000000001]{Classe}`
     + ` ${former('creatures', 'Actor', 'FormSatellite001')} ${former('compendium-owidyn', 'Item', 'Missing000000001')}`,
     'a document found in no compendium keeps its UUID');
-  assert.ok(!hasModuleUuid('Compendium.dnd5e.spells24.Item.abcdefghijklmnop'));
+  const other = 'Compendium.dnd5e.spells24.Item.abcdefghijklmnop';
+  assert.equal(remapUuids(other, packOf), other);
 });
 
 check('a document that left for a Legacy compendium is followed, a UUID already right is kept', () => {
   const current = `${former('classes', 'Item', 'HeliarqueClass01')} ${former('backgrounds-feats', 'Item', 'StrikeGiants0001')}`;
   assert.equal(remapUuids(current, packOf), `${former('classes', 'Item', 'HeliarqueClass01')} ${former('legacy-backgrounds-feats', 'Item', 'StrikeGiants0001')}`);
+});
+
+const picture = name => `modules/${MODULE_ID}/assets/heliarque/${name}`;
+
+check('the world takes the new pictures of the Héliarque, the tokens the ones without a background', () => {
+  const remap = value => JSON.parse(remapImages(JSON.stringify(value)));
+  assert.deepEqual(remap({ img: picture('satellite.svg'), prototypeToken: { texture: { src: picture('satellite.svg') } } }),
+    { img: picture('satellite.webp'), prototypeToken: { texture: { src: picture('satellite-jeton.webp') } } });
+  assert.deepEqual(remap({ texture: { src: picture('orbitals.svg') } }), { texture: { src: picture('orbitals.webp') } }, 'a subject without a token picture');
+  const kept = { img: 'icons/svg/aura.svg', other: 'modules/compendium-owidyn/assets/cartomancien/deck.svg', former: picture('long-rest.svg'), now: picture('halo.webp') };
+  assert.deepEqual(remap(kept), kept);
 });
 
 /** A world with one Héliarque, run through the ready hook of scripts/owidyn/migration.mjs. */
@@ -50,6 +61,7 @@ async function world({ layout = '' } = {}) {
           { _id: 'hp', configuration: {} }] } },
       { _id: 'manifestation01', name: 'Manifestation orbitale', effects: [], _stats: stats(null),
         system: { activities: { summon: { profiles: [{ uuid: former('formes-orbitales', 'Actor', 'FormSatellite001'), count: '1' }] } } } },
+      { _id: 'orbitals0000001', name: 'Orbitals', img: picture('orbitals.svg'), effects: [], _stats: stats(null), system: {} },
       { _id: 'dagger000000001', name: 'Dagger', effects: [], _stats: stats('Compendium.dnd5e.equipment24.Item.abcdefghijklmnop'), system: {} },
       { _id: 'strikeFeat00001', name: 'Strike of the Giants', effects: [], _stats: stats(former('backgrounds-feats', 'Item', 'StrikeGiants0001')), system: {} },
       { _id: 'deleted00000001', name: 'Gone', effects: [], _stats: stats(null),
@@ -97,17 +109,18 @@ check('the first load by the GM updates only the changed items of a character, t
   // Plain data: the objects made in the vm context have its own prototypes
   const { changes, options } = JSON.parse(JSON.stringify(heliarque.updates[0]));
   assert.deepEqual(Object.keys(changes), ['items']);
-  assert.deepEqual(changes.items.map(item => item._id), ['classItem000001', 'manifestation01', 'strikeFeat00001'],
+  assert.deepEqual(changes.items.map(item => item._id), ['classItem000001', 'manifestation01', 'orbitals0000001', 'strikeFeat00001'],
     'the other items, including one pointing at a document found nowhere, are left out');
-  const [cls, manifestation, strike] = changes.items;
+  const [cls, manifestation, orbitals, strike] = changes.items;
   assert.deepEqual(cls._stats, { compendiumSource: former('classes', 'Item', 'HeliarqueClass01') }, 'only the source changes, not the dates');
   assert.equal(cls.system.advancement.length, 2, 'an array of the system data is written whole');
   assert.equal(cls.system.advancement[0].configuration.items[0].uuid, former('classes', 'Item', 'FeatureOrbital01'));
   assert.deepEqual(manifestation.system, { activities: { summon: { profiles: [{ uuid: former('creatures', 'Actor', 'FormSatellite001'), count: '1' }] } } });
+  assert.deepEqual(orbitals, { _id: 'orbitals0000001', img: picture('orbitals.webp') });
   assert.deepEqual(strike._stats, { compendiumSource: former('legacy-backgrounds-feats', 'Item', 'StrikeGiants0001') }, 'a feat moved to Legacy is followed');
   assert.equal(options.render, false);
-  assert.equal(settings.get(`${MODULE_ID}.packLayout`), '5.5+legacy');
-  assert.deepEqual(notices, ['Owidyn : 1 document(s) du monde pointent maintenant vers les nouveaux compendiums.']);
+  assert.equal(settings.get(`${MODULE_ID}.packLayout`), '5.5+legacy+webp');
+  assert.deepEqual(notices, ["Owidyn : 1 document(s) du monde mis à jour (liens vers les compendiums, images de l'Héliarque)."]);
 });
 
 check('the 5.5 folder takes over the former one, and the emptied folders of 2.3 are deleted', async () => {
@@ -118,7 +131,7 @@ check('the 5.5 folder takes over the former one, and the emptied folders of 2.3 
 });
 
 check('a world already migrated is left untouched', async () => {
-  const { heliarque, notices, folders } = await world({ layout: '5.5+legacy' });
+  const { heliarque, notices, folders } = await world({ layout: '5.5+legacy+webp' });
   assert.equal(heliarque.updates.length, 0);
   assert.equal(folders.renamed.updates.length, 0);
   assert.deepEqual(notices, []);

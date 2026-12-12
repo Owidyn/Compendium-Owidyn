@@ -2,13 +2,13 @@
  * Worlds made with 2.3 or before point at the former compendiums of the module (Compendium Owidyn, Owidyn — Bestiaire…),
  * and documents of the 2014 rules have since left for the Legacy compendiums. On the first load by the GM, every UUID
  * of the module in the world's documents is pointed at the compendium that now holds the document: characters keep
- * their advancements and their Forms, links in journals keep working. The sidebar folders follow (tidyFolders). The
- * other scripts wait for it (`migrated`) before their own updates.
+ * their advancements and their Forms, links in journals keep working. The pictures of the Héliarque follow too
+ * (remapImages), and the sidebar folders (tidyFolders). The other scripts wait for it (`migrated`) before their own updates.
  */
-import { FOLDERS, MODULE_ID, hasModuleUuid, remapUuids } from './compendiums.mjs';
+import { FOLDERS, MODULE_ID, remapImages, remapUuids } from './compendiums.mjs';
 
-/** Layout of the compendiums the world was last migrated to. */
-const LAYOUT = '5.5+legacy';
+/** Layout of the compendiums and pictures the world was last migrated to. */
+const LAYOUT = '5.5+legacy+webp';
 /** World collections updated; chat messages keep their history. */
 const COLLECTIONS = ['actors', 'items', 'journal', 'scenes', 'tables', 'macros', 'cards'];
 
@@ -42,8 +42,7 @@ async function migrateWorld() {
     for (const doc of game[name] ?? []) {
       const source = doc.toObject();
       const text = JSON.stringify(source);
-      if (!hasModuleUuid(text)) continue;
-      const remapped = remapUuids(text, packOf);
+      const remapped = remapImages(remapUuids(text, packOf));
       if (remapped === text) continue;
       const changes = changesOf(doc.constructor, source, JSON.parse(remapped));
       if (foundry.utils.isEmpty(changes)) continue;
@@ -53,7 +52,7 @@ async function migrateWorld() {
   }
   await tidyFolders();
   await game.settings.set(MODULE_ID, 'packLayout', LAYOUT);
-  if (updated) ui.notifications.info(`Owidyn : ${updated} document(s) du monde pointent maintenant vers les nouveaux compendiums.`);
+  if (updated) ui.notifications.info(`Owidyn : ${updated} document(s) du monde mis à jour (liens vers les compendiums, images de l'Héliarque).`);
 }
 
 /**
