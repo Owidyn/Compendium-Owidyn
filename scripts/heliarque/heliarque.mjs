@@ -10,7 +10,8 @@ import { migrated } from '../owidyn/migration.mjs';
 import { registerPresences, scheduleRefresh } from './presences.mjs';
 import { addMoveButton, executeMove } from './movement.mjs';
 import { addUseButtons, registerActions } from './actions.mjs';
-import { MODULE_ID, TECHNIQUE_METHOD, formKey, summonerOf, techniqueTier } from './util.mjs';
+import { registerWindows } from './windows.mjs';
+import { MODULE_ID, TECHNIQUE_METHOD, formKey, image, summonerOf, techniqueTier } from './util.mjs';
 
 Hooks.once('init', () => {
   registerTechniqueSpellcasting();
@@ -21,6 +22,7 @@ Hooks.once('init', () => {
   registerForms();
   registerPresences();
   registerActions();
+  registerWindows();
 });
 
 /**
@@ -31,7 +33,7 @@ function registerTechniqueSpellcasting() {
   CONFIG.DND5E.spellcasting[TECHNIQUE_METHOD] = {
     label: 'Techniques stellaires',
     order: -40,
-    img: `modules/${MODULE_ID}/assets/heliarque/techniques-stellaires.svg`
+    img: image('techniques-stellaires')
   };
 
   // The class has no spell slots, so "available" spell levels follow the Technique tiers: Héliarque 1, 5, 9, 13, 17 → 1–5.

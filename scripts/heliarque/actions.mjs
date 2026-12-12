@@ -8,7 +8,7 @@ import { hasEffect, orbitalsItem, restore, spend } from './orbitals.mjs';
 import { formsInUse, reconfigureFlow } from './forms.mjs';
 import { messageTargets, moveToken } from './movement.mjs';
 import { centerOf, feetToUnits, pickDestination, pointDistance, tokensOnPath, within } from './geometry.mjs';
-import { FORMS, MODULE_ID, card, choose, confirm, escape, featureItem, formKey, formTokens, levelOf, meta, notify,
+import { FORMS, MODULE_ID, WINDOW_CLASSES, card, choose, confirm, escape, featureItem, formKey, formTokens, levelOf, meta, notify,
   ownersOf, scaleOf, summonerOf, tokenOf, turnKey } from './util.mjs';
 
 /* -------------------------------------------- */
@@ -371,9 +371,9 @@ async function derivation(summoner, message) {
   const id = forms.length === 1 ? forms[0].id : await choose('Dérivation structurelle — Forme', forms.map(formOption));
   const form = id && canvas.scene.tokens.get(id);
   if (!form) return;
-  const content = '<p>Dégâts effectivement prévenus (la Forme les subit, sans réduction) :</p><input type="number" name="amount" min="0" value="0" autofocus>';
+  const content = '<p class="heliarque-prompt">Dégâts effectivement prévenus (la Forme les subit, sans réduction) :</p><input type="number" name="amount" min="0" value="0" autofocus>';
   const amount = await foundry.applications.api.DialogV2.prompt({
-    classes: ['heliarque-window'], window: { title: 'Dérivation structurelle', icon: 'fa-solid fa-sun' }, content, rejectClose: false,
+    classes: [...WINDOW_CLASSES], window: { title: 'Dérivation structurelle', icon: 'fa-solid fa-sun' }, content, rejectClose: false,
     ok: { label: 'Appliquer', callback: (event, button) => Number(button.form.elements.amount.value) || 0 }
   });
   if (amount > 0) await asGM('damageForm', { tokenUuid: form.uuid, amount });

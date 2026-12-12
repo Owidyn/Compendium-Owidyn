@@ -1,103 +1,221 @@
-/* Héliarque — choice dialogs (Forms, Orbitals, targets), confirmations and chat cards, in the colours of its badges. */
+/* Héliarque — windows and chat cards: a window on deep space, its stars and a sun. Always dark, so every colour is set here. */
 
 .heliarque-window,
 .heliarque-card,
-.chat-message .heliarque-card {
-  --hl-night: #101522;
-  --hl-dusk: #28374b;
-  --hl-sun: #ffb347;
-  --hl-gold: #ffc65c;
-  --hl-ember: #e0782f;
-  --hl-pale: #fff4d6;
+[data-heliarque-move] {
+  --hl-night: #060918;
+  --hl-deep: rgba(6, 9, 26, 0.68);
+  --hl-line: rgba(150, 180, 255, 0.3);
+  --hl-glow: rgba(110, 150, 255, 0.35);
+  --hl-star: #ffd98a;
+  --hl-flare: #fff4d6;
+  --hl-text: #e8edff;
+  --hl-mist: #a9b4d8;
+  --hl-sky: url("../assets/heliarque/fenetre-ciel.webp");
 }
 
-/* A small glowing orb, used where an option has no picture and in card titles. */
-.heliarque-orb {
-  display: inline-block; flex: 0 0 auto; width: 14px; height: 14px; border-radius: 50%;
-  background: radial-gradient(circle at 33% 28%, #fff4d6, #ffb347 45%, #e0782f);
-  box-shadow: 0 0 8px rgba(255, 179, 71, 0.7);
+/* The sun: in the middle of the orbits, beside a question, in the title of a card. */
+.heliarque-star {
+  display: inline-block; flex: 0 0 auto; aspect-ratio: 1; pointer-events: none;
+  background: url("../assets/heliarque/fenetre-soleil.webp") center / contain no-repeat;
 }
 
 /* -------------------------------------------- */
 /*  Windows                                     */
 /* -------------------------------------------- */
 
-.heliarque-window .window-header {
-  background: linear-gradient(90deg, var(--hl-night), var(--hl-dusk) 60%, #4a3a35);
-  color: var(--hl-pale);
-  border-bottom: 1px solid var(--hl-ember);
+.application.heliarque-window {
+  color: var(--hl-text);
+  background: linear-gradient(rgba(4, 6, 20, 0.35), rgba(4, 6, 20, 0.55)), var(--hl-night) var(--hl-sky) center / cover;
+  border: 1px solid var(--hl-line);
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 28px var(--hl-glow), 0 12px 32px rgba(0, 0, 0, 0.65);
 }
-.heliarque-window .window-header .window-icon { color: var(--hl-gold); }
-.heliarque-window .heliarque-prompt { margin: 0 0 8px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.heliarque-limit { opacity: 0.7; font-size: 0.8em; }
-.heliarque-window .form-footer button.default,
-.heliarque-window .form-footer button[data-action="yes"],
-.heliarque-window .form-footer button[data-action="ok"] {
-  background: linear-gradient(180deg, #ffcf73, var(--hl-sun));
-  border-color: var(--hl-ember);
-  color: #2b1a08;
+.application.heliarque-window .window-header { padding: 4px 12px 0 14px; background: none; border-bottom: 1px solid rgba(150, 180, 255, 0.14); color: var(--hl-text); }
+.application.heliarque-window .window-header .window-icon { color: var(--hl-star); }
+.application.heliarque-window .window-header .window-title { font-size: 1.05rem; font-weight: 600; letter-spacing: 0.06em; text-shadow: 0 0 8px rgba(130, 170, 255, 0.6), 0 1px 2px #000; }
+.application.heliarque-window .window-content { background: none; color: var(--hl-text); }
+
+.heliarque-window .heliarque-prompt { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0; color: var(--hl-text); }
+.heliarque-window .heliarque-limit { color: var(--hl-mist); font-size: 0.8em; white-space: nowrap; }
+
+/* Buttons: glass over the night; the one that acts burns like a star */
+.heliarque-window :is(.form-footer, footer) button,
+.heliarque-window .dialog-buttons button,
+.heliarque-card button,
+[data-heliarque-move] {
+  border: 1px solid var(--hl-line); border-radius: 6px; color: var(--hl-text);
+  background: linear-gradient(180deg, rgba(40, 52, 110, 0.55), rgba(12, 16, 44, 0.8));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-size: 0.95rem; letter-spacing: 0.03em; text-shadow: 0 1px 2px #000;
+  transition: box-shadow 0.15s, border-color 0.15s, filter 0.15s;
 }
+.heliarque-window :is(.form-footer, footer) button:hover,
+.heliarque-card button:hover,
+[data-heliarque-move]:hover { border-color: rgba(190, 210, 255, 0.8); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 14px var(--hl-glow); }
+.heliarque-window :is(.form-footer, footer) button:focus-visible,
+.heliarque-card button:focus-visible { outline: 2px solid var(--hl-flare); outline-offset: 2px; }
+.heliarque-window :is(.form-footer, footer) button:is([data-action="ok"], [data-action="yes"], [data-action="use"]) {
+  border-color: rgba(255, 214, 140, 0.9); color: #2a1404; font-weight: bold; text-shadow: 0 1px 0 rgba(255, 246, 214, 0.6);
+  background: radial-gradient(120% 160% at 50% 0%, #fff5d6, #ffd27a 40%, #f19a35 85%);
+  box-shadow: 0 0 16px rgba(255, 180, 80, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.heliarque-window :is(.form-footer, footer) button:is([data-action="ok"], [data-action="yes"], [data-action="use"]):hover { filter: brightness(1.08); box-shadow: 0 0 24px rgba(255, 190, 90, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.heliarque-window :is(.form-footer, footer) button:is([data-action="ok"], [data-action="yes"], [data-action="use"]) i { color: inherit; }
 
-.heliarque-dialog { display: flex; flex-direction: column; }
-.heliarque-choices { display: flex; flex-direction: column; gap: 6px; max-height: 60vh; overflow-y: auto; padding: 2px; }
+/* -------------------------------------------- */
+/*  Orrery: one choice among a few bodies       */
+/* -------------------------------------------- */
 
+.heliarque-orrery {
+  --rx: 150px; --ry: 92px; --body: 68px; --centre: 142px; --start: -90deg;
+  position: relative; height: 278px; margin: 0; isolation: isolate;
+}
+.heliarque-orrery.has-hints { height: 318px; }
+.heliarque-orrery:is([data-bodies="1"], [data-bodies="3"], [data-bodies="5"]) { --start: 90deg; }
+.heliarque-orrery[data-bodies="2"] { --start: 180deg; --ry: 58px; --centre: 98px; height: 196px; }
+.heliarque-orrery.has-hints[data-bodies="2"] { height: 236px; }
+.heliarque-orrery[data-bodies="4"] { --start: -135deg; }
+.heliarque-orrery[data-bodies="6"] { --start: -120deg; }
+.heliarque-orrery:is([data-bodies="5"], [data-bodies="6"]) { --rx: 188px; --ry: 104px; --centre: 154px; height: 302px; }
+.heliarque-orrery.has-hints:is([data-bodies="5"], [data-bodies="6"]) { height: 342px; }
+
+/* The orbit, a thin line of light; a wider one of dust further out */
+.heliarque-orrery::before,
+.heliarque-orrery::after {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: var(--centre); translate: -50% -50%; border-radius: 50%;
+}
+.heliarque-orrery::before {
+  width: calc(var(--rx) * 2); height: calc(var(--ry) * 2); border: 1.5px solid rgba(190, 210, 255, 0.55);
+  box-shadow: 0 0 10px var(--hl-glow), inset 0 0 10px var(--hl-glow);
+}
+.heliarque-orrery::after {
+  width: calc(var(--rx) * 2 + 64px); height: calc(var(--ry) * 2 + 44px); border: 1px dashed rgba(170, 190, 255, 0.16);
+}
+.heliarque-orrery > .heliarque-star { position: absolute; left: 50%; top: var(--centre); width: 150px; translate: -50% -50%; filter: drop-shadow(0 0 14px rgba(255, 180, 80, 0.5)); animation: heliarque-breath 6s ease-in-out infinite; }
+
+.heliarque-body {
+  --a: calc(var(--start) + var(--i) * 360deg / var(--n));
+  --dx: calc(cos(var(--a)) * var(--rx)); --dy: calc(sin(var(--a)) * var(--ry));
+  --width: 122px;
+  position: absolute; left: calc(50% + var(--dx)); top: calc(var(--centre) + var(--dy)); translate: -50% calc(var(--body) / -2);
+  width: var(--width); margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; text-align: center;
+}
+.heliarque-body input { position: absolute; opacity: 0; pointer-events: none; }
+.heliarque-body img {
+  position: relative; width: var(--body); height: var(--body); flex: 0 0 auto; object-fit: cover; object-view-box: inset(5%); border-radius: 50%;
+  border: 1px solid rgba(190, 210, 255, 0.5); background: var(--hl-night);
+  box-shadow: 0 0 10px rgba(100, 140, 255, 0.3), 0 5px 12px rgba(0, 0, 0, 0.7); filter: brightness(0.7) saturate(0.85);
+  scale: calc(1 + sin(var(--a)) * 0.06);
+  transition: scale 0.18s, filter 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+/* The glow of the chosen body */
+.heliarque-body::before {
+  content: ""; position: absolute; left: 50%; top: calc(var(--body) / 2); width: calc(var(--body) * 2); aspect-ratio: 1; translate: -50% -50%; opacity: 0; scale: 0.7;
+  background: radial-gradient(closest-side, rgba(255, 226, 170, 0.5), rgba(140, 170, 255, 0.18) 60%, transparent);
+  transition: opacity 0.25s, scale 0.25s;
+}
+.heliarque-body strong {
+  position: relative; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  padding: 0 6px; line-height: 1.15; font-size: 0.92rem; font-weight: 600; color: var(--hl-mist); text-shadow: 0 0 4px #04051a, 0 1px 3px #04051a, 0 0 8px #04051a;
+}
+/* A beam of light, from the sun to the chosen body */
+.heliarque-ray {
+  position: absolute; left: 50%; top: calc(var(--body) / 2); height: 2px; margin-top: -1px; opacity: 0;
+  width: hypot(var(--dx), var(--dy)); transform-origin: 0 50%; rotate: atan2(calc(var(--dy) * -1), calc(var(--dx) * -1));
+  background: linear-gradient(90deg, rgba(255, 244, 214, 0.9), rgba(255, 217, 138, 0.5) 60%, transparent);
+  box-shadow: 0 0 6px rgba(255, 210, 130, 0.7); transition: opacity 0.2s;
+}
+/* The hint of the chosen body, under the orbit whatever its place on it */
+.heliarque-body small {
+  position: absolute; left: calc(50% - var(--dx)); top: calc(var(--body) / 2 - var(--dy) + var(--ry) + 70px); translate: -50% 0;
+  width: 380px; color: var(--hl-text); font-size: 0.86rem; line-height: 1.2; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.heliarque-body:hover img { filter: none; border-color: rgba(220, 230, 255, 0.85); }
+.heliarque-body:hover strong { color: var(--hl-text); }
+.heliarque-body:has(input:checked) { z-index: 1; }
+.heliarque-body:has(input:checked) img {
+  scale: 1.1; filter: none; border-color: var(--hl-flare);
+  box-shadow: 0 0 0 2px rgba(255, 244, 214, 0.8), 0 0 24px 6px rgba(255, 210, 140, 0.45);
+}
+.heliarque-body:has(input:checked)::before { opacity: 1; scale: 1; }
+.heliarque-body:has(input:checked) strong { margin-top: 8px; color: var(--hl-star); }
+.heliarque-body:has(input:checked) :is(.heliarque-ray, small) { opacity: 1; }
+.heliarque-body:has(input:focus-visible) img { outline: 2px solid var(--hl-flare); outline-offset: 6px; }
+
+@keyframes heliarque-breath { 50% { scale: 1.03; filter: drop-shadow(0 0 24px rgba(255, 180, 80, 0.75)); } }
+@media (prefers-reduced-motion: reduce) { .heliarque-star { animation: none !important; } }
+
+/* -------------------------------------------- */
+/*  List: several choices, or a long list       */
+/* -------------------------------------------- */
+
+.heliarque-choices { display: flex; flex-direction: column; gap: 6px; max-height: 60vh; overflow-y: auto; padding: 2px; scrollbar-color: rgba(150, 180, 255, 0.5) transparent; }
 .heliarque-choice {
-  position: relative; display: flex; align-items: center; gap: 10px; margin: 0; padding: 6px 10px; cursor: pointer;
-  border-radius: 10px; border: 1px solid color-mix(in srgb, var(--hl-sun) 35%, transparent);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--hl-sun) 8%, transparent), transparent 70%);
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; margin: 0; padding: 5px 12px 5px 7px; cursor: pointer;
+  border-radius: 6px; border: 1px solid rgba(150, 180, 255, 0.22); background: var(--hl-deep);
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
-.heliarque-choice:hover { border-color: var(--hl-sun); box-shadow: 0 0 10px rgba(255, 179, 71, 0.3); }
+.heliarque-choice:not(:has(img)) { padding-left: 16px; }
+.heliarque-choice:hover { border-color: rgba(190, 210, 255, 0.6); }
 .heliarque-choice input { position: absolute; opacity: 0; pointer-events: none; }
-.heliarque-choice img { width: 36px; height: 36px; border: none; border-radius: 8px; object-fit: contain; }
-.heliarque-choice-text { display: flex; flex-direction: column; min-width: 0; }
-.heliarque-choice-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.heliarque-choice-text small { opacity: 0.75; line-height: 1.2; }
+.heliarque-choice img {
+  flex: 0 0 auto; width: 38px; height: 38px; object-fit: cover; border-radius: 50%; background: var(--hl-night);
+  border: 1px solid rgba(190, 210, 255, 0.45); box-shadow: 0 0 8px rgba(100, 140, 255, 0.3);
+}
+.heliarque-choice-text { display: flex; flex-direction: column; flex: 1; min-width: 0; color: var(--hl-text); }
+.heliarque-choice-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; font-weight: 600; }
+.heliarque-choice-text small { color: var(--hl-mist); line-height: 1.2; }
+/* A star still dim; lit once chosen */
+.heliarque-choice .heliarque-orb {
+  position: relative; flex: 0 0 auto; width: 18px; height: 18px; margin: 0 4px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #8a94bd, #3a4270 55%, #161a38);
+  box-shadow: 0 0 0 1px rgba(150, 180, 255, 0.25);
+  transition: background 0.15s, box-shadow 0.15s, scale 0.15s;
+}
 .heliarque-choice:has(input:checked) {
-  border-color: var(--hl-sun);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--hl-sun) 26%, transparent), color-mix(in srgb, var(--hl-ember) 8%, transparent));
-  box-shadow: 0 0 0 1px var(--hl-sun), 0 0 14px rgba(255, 179, 71, 0.4);
+  border-color: rgba(255, 214, 150, 0.75); background: linear-gradient(90deg, rgba(255, 200, 120, 0.06), rgba(255, 200, 120, 0.2)), var(--hl-deep);
+  box-shadow: 0 0 14px rgba(255, 190, 110, 0.22);
 }
-.heliarque-choice:has(input:checked)::after {
-  content: ""; position: absolute; top: 8px; right: 8px; width: 10px; height: 10px; border-radius: 50%;
-  background: radial-gradient(circle at 33% 28%, #fff4d6, #ffb347 45%, #e0782f); box-shadow: 0 0 8px #ffb347;
-}
-.heliarque-choice:has(input:focus-visible) { outline: 2px solid var(--hl-sun); outline-offset: 1px; }
+.heliarque-choice:has(input:checked) .heliarque-orb { scale: 1.15; background: radial-gradient(circle at 40% 40%, #fff, #ffe2a0 35%, #f6a23a 70%, #c2551a); box-shadow: 0 0 10px 3px rgba(255, 190, 90, 0.7); }
+.heliarque-choice:has(input:focus-visible) { outline: 2px solid var(--hl-flare); outline-offset: 1px; }
 
-/* Tiles: a few options with a picture (Forms, Orbitals, bearers) */
-.heliarque-dialog.is-grid .heliarque-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-.heliarque-dialog.is-grid .heliarque-choice { flex-direction: column; text-align: center; padding: 12px 8px 10px; gap: 8px; }
-.heliarque-dialog.is-grid .heliarque-choice img { width: 64px; height: 64px; border-radius: 14px; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4)); }
-.heliarque-dialog.is-grid .heliarque-choice:hover { transform: translateY(-2px); }
-.heliarque-dialog.is-grid .heliarque-choice-text { align-items: center; }
-.heliarque-dialog.is-grid .heliarque-choice-text strong { white-space: normal; }
+/* A question, with the sun beside it */
+.heliarque-question { display: flex; align-items: center; gap: 12px; }
+.heliarque-question .heliarque-star { width: 84px; margin: -4px 0; }
+.heliarque-question p { flex: 1; margin: 0; color: var(--hl-text); font-size: 1rem; line-height: 1.35; }
+
+/* -------------------------------------------- */
+/*  dnd5e's usage windows                       */
+/* -------------------------------------------- */
+
+.heliarque-window.activity-usage fieldset { background: var(--hl-deep); border: 1px solid rgba(150, 180, 255, 0.25); border-radius: 6px; }
+.heliarque-window.activity-usage legend { color: var(--hl-star); font-weight: 600; letter-spacing: 0.04em; }
+.heliarque-window.activity-usage :is(label, .window-subtitle, .window-title) { color: var(--hl-text); }
+.heliarque-window.activity-usage .hint { color: var(--hl-mist); }
+.heliarque-window.activity-usage select { background: #10153a; color: var(--hl-text); border-color: rgba(150, 180, 255, 0.4); }
+.heliarque-window.activity-usage .heliarque-orrery { margin: 4px 0 6px; }
 
 /* -------------------------------------------- */
 /*  Chat cards                                  */
 /* -------------------------------------------- */
 
 .heliarque-card {
-  position: relative; padding: 8px 10px 8px 12px; border-radius: 8px;
-  border: 1px solid color-mix(in srgb, var(--hl-sun) 40%, transparent);
-  border-left: 3px solid var(--hl-sun);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--hl-sun) 12%, transparent), transparent 65%);
+  position: relative; padding: 10px 14px 13px; border-radius: 8px; overflow: hidden; color: var(--hl-text);
+  border: 1px solid var(--hl-line); box-shadow: 0 0 14px rgba(110, 150, 255, 0.2);
+  background: linear-gradient(rgba(4, 6, 20, 0.35), rgba(4, 6, 20, 0.5)), var(--hl-night) var(--hl-sky) 30% 40% / 420px;
 }
 .heliarque-card-title {
-  display: flex; align-items: center; gap: 6px; margin: -2px 0 6px;
-  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75;
+  display: flex; align-items: center; gap: 7px; margin: 0 0 8px; padding: 0 0 5px 4px; min-height: 30px;
+  border-bottom: 1px solid rgba(150, 180, 255, 0.25);
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hl-star);
 }
-.heliarque-card h3 { margin: 0 0 6px; border: none; font-size: 1.05rem; }
-.heliarque-card p { margin: 0.3em 0; }
+.heliarque-card-title .heliarque-star { width: 38px; margin: -4px 0; }
+.heliarque-card :is(h3, h4) { margin: 0 0 6px; border: none; font-size: 1.15rem; color: var(--hl-text); }
+.heliarque-card :is(p, li) { margin: 0.3em 0; color: var(--hl-text); }
+.heliarque-card strong { color: var(--hl-star); }
 .heliarque-card ul { margin: 0.3em 0; padding-left: 1.2em; }
-.heliarque-buttons { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-.heliarque-buttons button,
+.heliarque-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .heliarque-card button,
-[data-heliarque-move] {
-  flex: 1 1 45%; border-radius: 6px;
-  border: 1px solid color-mix(in srgb, var(--hl-ember, #e0782f) 60%, transparent);
-  background: linear-gradient(180deg, color-mix(in srgb, #ffb347 22%, transparent), color-mix(in srgb, #e0782f 12%, transparent));
-}
-.heliarque-buttons button:hover,
-.heliarque-card button:hover,
-[data-heliarque-move]:hover { border-color: #ffb347; box-shadow: 0 0 8px rgba(255, 179, 71, 0.45); }
+[data-heliarque-move] { position: relative; z-index: 2; flex: 1 1 45%; min-height: 32px; }
 [data-heliarque-move] { margin-top: 0.25rem; width: 100%; }
