@@ -2,6 +2,23 @@
 
 Évolutions de **Compendium Owidyn** pour Foundry VTT 14 et D&D5e 6.0.6.
 
+## 2.9.0
+
+### Héliarque : nouvelles images et nouvelles fenêtres
+
+- **Images** : la classe, sa refonte, les Techniques et les Formes sont entièrement redessinées en vues de l'espace : nébuleuses, étoiles, planètes, trous noirs, comètes et galaxies. Les armes, les armures et les personnages sont faits de matière stellaire. La couleur indique le rôle : or pour le noyau et la matière, cyan pour le Satellite et les déplacements, bleu pour le Bastion et la protection, violet pour la gravité, vert pour Soothing Star, rouge pour Cruel Sun.
+- **Jetons** : les quatre Formes et le Module stellaire ont un jeton détouré, à la taille de leur espace.
+- **Choix d'une Forme, d'un Orbital ou d'une créature** : les options sont placées sur une orbite autour d'un soleil, qui éclaire votre choix d'un rayon de lumière. La fenêtre de *Manifestation orbitale* montre ainsi les Formes au lieu d'une liste déroulante.
+- **Autres fenêtres et cartes du chat** : listes de cibles, questions et utilisation des Techniques prennent le même ciel étoilé, lisibles dans les deux thèmes de Foundry.
+- **Mondes existants** : les personnages, les Orbitals, les jetons et les objets prennent les nouvelles images au premier chargement par le MJ. Les anciennes restent dans le module pour les messages déjà dans le chat.
+
+### Corrections
+
+- **Jeton du Bastion** : un Orbital qui devenait un Bastion, ou cessait de l'être, perdait l'image, le nom et le lien de son jeton, remplacé par une silhouette grise. Les jetons déjà placés sont réparés au premier chargement et gardent leurs Hit Points.
+- **Taille d'une Forme** : après un changement de forme, un mur proche pouvait empêcher le jeton de changer de taille. Il la prend maintenant toujours, autour de son centre et calé sur la grille.
+- **Mise à jour des personnages** : une aptitude ou une Technique déjà mise à jour une fois par le module ne l'était plus aux versions suivantes.
+- **Rappel** : le message d'erreur « Region does not exist » n'apparaît plus quand une Forme quitte la scène.
+
 ## 2.8.0
 
 ### Créatures de Dragons of Stormwreck Isle

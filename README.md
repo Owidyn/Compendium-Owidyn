@@ -344,6 +344,10 @@ Les compendiums sont lus à chaque création ou nouveau stock : un module d'obje
 
 ## Mettre à jour un monde
 
+### Depuis une version 2.8 ou plus ancienne
+
+Au premier chargement d'un monde par le MJ, les personnages, les Orbitals, les jetons et les objets de l'Héliarque prennent ses nouvelles images. Les jetons d'Orbitals qui avaient perdu leur image et leur nom les retrouvent, avec leurs Hit Points. Les anciennes images (`assets/heliarque/*.svg`) restent dans le module : les messages du chat les affichent encore.
+
 ### Depuis une version 2.3 ou plus ancienne
 
 Jusqu'à la 2.3, le contenu était dans quatre compendiums (Compendium Owidyn, Héliarque — Formes orbitales, Owidyn — Journaux, Owidyn — Bestiaire). Au premier chargement d'un monde par le MJ, le module :
@@ -396,12 +400,12 @@ compendium-owidyn/
 │  ├─ ombres/               fenêtre « Réserve d'ombres »
 │  └─ serment/              fenêtre « Serment vivant »
 ├─ assets/
-│  ├─ heliarque/            icônes SVG
+│  ├─ heliarque/            images de l'Héliarque, de ses jetons et de ses fenêtres (.webp) ; .svg : celles d'avant la 2.9
 │  └─ cartomancien/         icônes SVG
 ├─ image/                   images du contenu Owidyn manuel ; creatures/ et species/ : jetons et portraits des créatures et species
 ├─ packs/                   compendiums LevelDB ; _source/<compendium>/ = leurs sources JSON, rangées comme celles de dnd5e
 ├─ tools/
-│  ├─ heliarque/            génération du contenu Héliarque
+│  ├─ heliarque/            génération du contenu Héliarque (build.mjs, content/) et de ses images (images.mjs, images/)
 │  ├─ owidyn/               add.mjs / remove.mjs / export.mjs : ajout, suppression et export des documents Owidyn hors de Foundry ;
 │  │                        creature-features.mjs : construction de Creature Features (et Legacy) ; pack.mjs : aides communes
 │  └─ migrate-world.mjs     migration d'un monde fait avec une ancienne version ou les anciens modules
@@ -437,6 +441,7 @@ Fermez Foundry avant toute commande qui écrit dans les compendiums.
 npm install                 # classic-level, pour lire et écrire les compendiums
 npm test                    # tests Héliarque, Cartomancien, boutiques, cuisine et migration des compendiums
 npm run build:heliarque     # régénère le contenu Héliarque
+npm run images:heliarque    # redessine ses images (Edge ou Chrome) ; -- <nom> pour une seule, -- --planche x.png pour les voir ensemble
 node tools/owidyn/add.mjs packs/_source/<compendium>/<chemin>.json   # ajoute ou remplace ce document, ou tout un répertoire, dans son compendium
 node tools/owidyn/remove.mjs [--check] <id>...                       # supprime ces documents et leurs sources, quel que soit leur compendium
 node tools/owidyn/export.mjs [--check] [--pack <compendium>]         # réécrit les sources depuis les compendiums, après des modifications dans Foundry
