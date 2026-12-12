@@ -6,7 +6,7 @@
  */
 import {
   MODULE_ID, activity, actorUuid, asi, baseItem, change, damagePart, effect, feature, grant, html, icon, id, itemUuid,
-  scale, trait
+  scale, token, trait
 } from './helpers.mjs';
 
 export const REFONTE_CLASS = 'heliarque-refonte';
@@ -652,7 +652,7 @@ Si le Module est détruit, son Orbital devient dépensé.`), public: '' }
     name: 'Module stellaire', actorLink: false, appendNumber: true, prependAdjective: false,
     width: 1, height: 1, lockRotation: false, rotation: 0, alpha: 1,
     disposition: 1, displayName: 20, displayBars: 20, bar1: { attribute: 'attributes.hp' }, bar2: { attribute: null },
-    texture: { src: icon('refonte-module'), scaleX: 1, scaleY: 1, fit: 'contain', tint: '#ffffff' },
+    texture: { src: token('refonte-module'), scaleX: 1, scaleY: 1, fit: 'contain', tint: '#ffffff' },
     sight: { enabled: false, range: 0, visionMode: 'basic' },
     flags: { [MODULE_ID]: { heliarque: { refonte: 'module' } } }
   },

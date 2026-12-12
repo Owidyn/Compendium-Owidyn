@@ -21,7 +21,9 @@ export const actorUuid = key => `Compendium.${MODULE_ID}.${ACTOR_PACK}.Actor.${i
 /** Module metadata of a generated document (flags.compendium-owidyn.heliarque), created when missing. */
 export const meta = doc => ((doc.flags ??= {})[MODULE_ID] ??= {}).heliarque ??= {};
 
-export const icon = name => `modules/${MODULE_ID}/assets/heliarque/${name}.svg`;
+export const icon = name => `modules/${MODULE_ID}/assets/heliarque/${name}.webp`;
+/** The same subject without a background, for the tokens. */
+export const token = name => icon(`${name}-jeton`);
 
 /* -------------------------------------------- */
 /*  Formulas                                    */

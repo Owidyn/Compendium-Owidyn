@@ -1,5 +1,5 @@
 /** The four Form actors summoned by "Formes orbitales → Manifestation". */
-import { CHA, DF, MODULE_ID, PB, S, activity, damagePart, effect, feature, html, icon, id, meta, scaledDF } from './helpers.mjs';
+import { CHA, DF, MODULE_ID, PB, S, activity, damagePart, effect, feature, html, icon, id, meta, scaledDF, token } from './helpers.mjs';
 
 const ATTACK = { ability: '', bonus: `${CHA(S)} + ${PB(S)}`, flat: true };
 const DC = `8 + ${CHA(S)} + ${PB(S)}`;
@@ -299,7 +299,7 @@ function formActor(key, name, { size, ac, items, img, sight = false, dr = [], dv
       name, actorLink: false, appendNumber: false, prependAdjective: false,
       width: SIZE_TOKEN[size], height: SIZE_TOKEN[size], lockRotation: true, rotation: 0, alpha: 1,
       disposition: 1, displayName: 20, displayBars: 20, bar1: { attribute: 'attributes.hp' }, bar2: { attribute: null },
-      texture: { src: img, scaleX: 1, scaleY: 1, fit: 'contain', tint: '#ffffff' },
+      texture: { src: token(key === 'ancre' ? 'anchor' : key), scaleX: 1, scaleY: 1, fit: 'contain', tint: '#ffffff' },
       sight: { enabled: sight, range: 0, visionMode: 'basic' },
       flags: { [MODULE_ID]: { heliarque: { form: key } } }
     },
