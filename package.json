@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build:heliarque": "node tools/heliarque/build.mjs",
+    "images:heliarque": "node tools/heliarque/images.mjs",
     "check:heliarque": "node tools/heliarque/build.mjs --check",
     "migrate-world": "node tools/migrate-world.mjs",
     "test": "npm run test:heliarque && npm run test:cartomancien && npm run test:boutiques && npm run test:cuisine && npm run test:owidyn",
