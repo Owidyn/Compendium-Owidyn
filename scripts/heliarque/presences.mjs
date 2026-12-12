@@ -5,26 +5,25 @@
  */
 import { meets } from './forms.mjs';
 import { feetToUnits, centerOf, within } from './geometry.mjs';
-import { MODULE_ID, formKey, isActiveGM, itemKey, levelOf, scaleOf, summonerOf, turnKey } from './util.mjs';
+import { MODULE_ID, formKey, image, isActiveGM, itemKey, levelOf, scaleOf, summonerOf, turnKey } from './util.mjs';
 
 const SOOTHING = { subclass: 'soothing-star', level: 6 };
-const ICON = name => `modules/${MODULE_ID}/assets/heliarque/${name}.svg`;
 const change = (key, value, type = 'add') => ({ key, value: String(value), type, phase: 'initial', priority: null });
 
 /** Auras granted to allied creatures near a Form. */
 const AURAS = {
   'etoile-guide': {
-    form: 'satellite', requires: SOOTHING, radius: () => 10, label: 'Étoile guide', img: ICON('presences-apaisantes'),
+    form: 'satellite', requires: SOOTHING, radius: () => 10, label: 'Étoile guide', img: image('presences-apaisantes'),
     changes: () => [change('system.skills.prc.roll.mode', 1)],
     description: 'Advantage aux Wisdom (Perception) checks ; ne peut pas être Surprised tant que le Satellite est perçu.'
   },
   refuge: {
-    form: 'bastion', requires: SOOTHING, radius: () => 5, label: 'Refuge', img: ICON('bastion'),
+    form: 'bastion', requires: SOOTHING, radius: () => 5, label: 'Refuge', img: image('bastion'),
     changes: () => [change('system.attributes.ac.bonus', '+1')],
     description: '+1 AC à 5 ft ou moins du Bastion.'
   },
   stabilite: {
-    form: 'ancre', requires: SOOTHING, radius: s => scaleOf(s, 'champ') ?? 10, label: 'Stabilité', img: ICON('anchor'),
+    form: 'ancre', requires: SOOTHING, radius: s => scaleOf(s, 'champ') ?? 10, label: 'Stabilité', img: image('anchor'),
     changes: () => [],
     description: 'Advantage aux Saving Throws contre Charmed, Frightened et les déplacements forcés.'
   }
@@ -53,14 +52,14 @@ function auraEffect(key, { label, img, changes, description }, source) {
 function bearerEffects(halo, summoner) {
   const faces = scaleOf(summoner, 'fusion')?.faces ?? 4;
   const effects = [['couronne', {
-    name: 'Halo — Couronne incendiaire', img: ICON('halo'), type: 'base', system: { changes: [] }, transfer: false,
+    name: 'Halo — Couronne incendiaire', img: image('halo'), type: 'base', system: { changes: [] }, transfer: false,
     description: `<p>Une fois par tour, le premier jet de dégâts ajoute 1d${faces} Fire damage.</p>`,
     flags: { [MODULE_ID]: { heliarque: { aura: 'couronne', faces, halo: halo.id } } }
   }]];
   if (levelOf(summoner) >= 13) {
     const walk = halo.parent.tokens.get(halo.getFlag(MODULE_ID, 'heliarque.bearer'))?.actor?.system.attributes.movement.walk ?? 30;
     effects.push(['ascension', {
-      name: 'Halo — Ascension coronaire', img: ICON('transcendance-des-formes'), type: 'base', transfer: false,
+      name: 'Halo — Ascension coronaire', img: image('transcendance-des-formes'), type: 'base', transfer: false,
       system: { changes: [change('system.attributes.movement.fly', Math.floor(walk / 10) * 5, 'upgrade'), change('system.attributes.movement.hover', 'true', 'override')] },
       description: '<p>Fly Speed égale à la moitié de la Speed, et Hover.</p>',
       flags: { [MODULE_ID]: { heliarque: { aura: 'ascension' } } }
@@ -159,11 +158,6 @@ async function syncRegions(token) {
     try { await scene.createEmbeddedDocuments('Region', create); }
     catch (err) { console.warn(`${MODULE_ID} | Zone non créée pour ${token.name}`, err); }
   }
-}
-
-async function removeRegions(scene, tokenId) {
-  const ids = scene.regions.filter(r => r.getFlag(MODULE_ID, 'heliarque.form') === tokenId).map(r => r.id);
-  if (ids.length) await scene.deleteEmbeddedDocuments('Region', ids);
 }
 
 /** Corps orbital — Incarnation gravitationnelle: Difficult Terrain around the Héliarque. */
@@ -286,7 +280,7 @@ export function registerPresences() {
   });
   Hooks.on('deleteToken', async token => {
     if (!isActiveGM()) return;
-    if (formKey(token.actor)) await removeRegions(token.parent, token.id);
+    // Its regions are attached to it: Foundry deletes them with the token.
     const actor = token.actor;
     if (actor && !actor.isToken) await syncAuras(actor, new Map());
     scheduleRefresh(token.parent);

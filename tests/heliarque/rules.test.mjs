@@ -28,6 +28,8 @@ globalThis.foundry = {
 
 const { gapBetween, straightDestination, tokensOnPath } = await import('../../scripts/heliarque/geometry.mjs');
 const { clampRecovery, onPreRest } = await import('../../scripts/heliarque/orbitals.mjs');
+const { applyForm } = await import('../../scripts/heliarque/forms.mjs');
+const { actors } = (await import('../../tools/heliarque/content/index.mjs')).allContent();
 
 /* -------------------------------------------- */
 /*  Geometry                                    */
@@ -119,4 +121,39 @@ test('a Short Rest recovers only Dépensés: destroyed Orbitals wait for the Lon
   onPreRest(actor, result);
   assert.equal(result.updateItems[0]['system.uses.spent'], 3);
 });
+/** An Orbital as dnd5e updates it: a new size brings the token's dimensions along (TraitsField.preUpdateSize). */
+function orbital() {
+  const merge = (to, from) => { for (const [k, v] of Object.entries(from)) to[k] = v && to[k] && typeof v === 'object' && !Array.isArray(v) ? merge({ ...to[k] }, v) : v; return to; };
+  return {
+    id: 'orbital', items: [], effects: [], flags: {}, img: '', prototypeToken: {}, system: { attributes: { hp: { value: 0, max: 0 } }, traits: { size: 'tiny' } },
+    getFlag(scope, key) { return getProperty(this.flags[scope] ?? {}, key); },
+    async setFlag(scope, key, value) { setProperty(this.flags, `${scope}.${key}`, value); },
+    async update(data, { recursive = true } = {}) {
+      const changes = {}; for (const [k, v] of Object.entries(data)) setProperty(changes, k, v);
+      const size = changes.system?.traits?.size;
+      if (size && (size !== this.system.traits.size) && (changes.prototypeToken?.width === undefined)) Object.assign(changes.prototypeToken ??= {}, { width: 1, height: 1 });
+      if (recursive) merge(this, changes); else Object.assign(this, changes);
+    },
+    async deleteEmbeddedDocuments() {}, async createEmbeddedDocuments() {}
+  };
+}
+
+test('an Orbital that changes size keeps the picture, the name and the link of its token', async () => {
+  const names = { satellite: 'Satellite', bastion: 'Bastion' };
+  const template = form => actors.find(a => a.name === names[form]);
+  globalThis.fromUuid = async form => ({ toObject: () => JSON.parse(JSON.stringify(template(form))) });
+  const profiles = Object.entries(names).map(([form, name]) => ({ name, uuid: form }));
+  const items = [{ system: { identifier: 'manifestation-orbitale', activities: [{ type: 'summon', profiles }] } }];
+  const summoner = { uuid: 'Actor.helia', items, classes: { heliarque: { system: { levels: 11 } } },
+    system: { abilities: { cha: { mod: 4 } }, attributes: { prof: 4 }, scale: { heliarque: { taille: { value: 10 } } } } };
+  const actor = orbital();
+  for (const [form, width] of [['satellite', 0.5], ['bastion', 2], ['satellite', 0.5]]) {
+    await applyForm(actor, form, summoner);
+    const { name, width: w, height, actorLink, texture } = actor.prototypeToken;
+    assert.deepEqual({ name, w, height, actorLink, src: texture?.src }, { name: names[form], w: width, height: width, actorLink: true,
+      src: `modules/compendium-owidyn/assets/heliarque/${form}-jeton.webp` }, form);
+    assert.equal(actor.img, `modules/compendium-owidyn/assets/heliarque/${form}.webp`);
+  }
+});
+
 run();

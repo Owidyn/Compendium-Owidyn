@@ -8,9 +8,9 @@
  */
 import { asGM, registerGM } from './socket.mjs';
 import { addDestroyed, restore } from './orbitals.mjs';
-import { FORMS, FORM_HINTS, FORM_ICONS, HELIARQUE_VERSION, MODULE_ID, choose, escape, featureItem, formKey, formTokenOf, formTokens, isActiveGM, knownForms,
+import { FORMS, FORM_HINTS, FORM_ICONS, HELIARQUE_VERSION, MODULE_ID, choose, escape, featureItem, formKey, formTokenOf, formTokens, image, isActiveGM, knownForms,
   levelOf, meta, notify, orbitalData, scaleOf, subclassOf, summonerOf, turnKey } from './util.mjs';
-import { centerOf, docOf, within } from './geometry.mjs';
+import { centerOf, docOf, snap, within } from './geometry.mjs';
 
 
 const manifestActivity = summoner => featureItem(summoner, 'manifestation-orbitale')?.system.activities.find(a => a.type === 'summon') ?? null;
@@ -68,14 +68,12 @@ export async function applyForm(actor, form, summoner) {
   system.attributes.ac.flat += cha + Math.floor(prof / 2);
   if (form === 'satellite') system.attributes.movement.fly = scaleOf(summoner, 'vol') ?? 30;
   const size = form === 'bastion' ? Math.max(1, Math.round((scaleOf(summoner, 'taille') ?? 5) / 5)) : source.prototypeToken.width;
-  const token = { name: source.name, texture: source.prototypeToken.texture, width: size, height: size };
+  const token = { name: source.name, texture: source.prototypeToken.texture };
 
-  await actor.update({
-    img: source.img, [`flags.${MODULE_ID}.heliarque.form`]: form,
-    prototypeToken: { ...source.prototypeToken, ...token, actorLink: true }
-  });
-  // Non-recursive: the whole system data becomes the Form's, with the Orbital's Hit Points.
-  await actor.update({ system }, { recursive: false });
+  await actor.update({ img: source.img, [`flags.${MODULE_ID}.heliarque.form`]: form });
+  // Non-recursive: the whole system data becomes the Form's, with the Orbital's Hit Points. The token goes with it: when
+  // the size changes, dnd5e adds the token's dimensions to the update, which would then replace all its other settings.
+  await actor.update({ system, prototypeToken: { ...source.prototypeToken, ...token, width: size, height: size, actorLink: true } }, { recursive: false });
   await actor.deleteEmbeddedDocuments('Item', actor.items.map(i => i.id));
   const items = source.items.filter(i => meets(summoner, i.flags?.[MODULE_ID]?.heliarque?.requires));
   await actor.createEmbeddedDocuments('Item', items, { keepId: true });
@@ -84,7 +82,44 @@ export async function applyForm(actor, form, summoner) {
   await actor.setFlag(MODULE_ID, 'heliarque.version', HELIARQUE_VERSION);
 
   const placed = formTokenOf(actor);
-  if (placed) await placed.update({ ...token, [`flags.${MODULE_ID}.heliarque.form`]: form });
+  if (!placed) return;
+  await resize(placed, size);
+  await placed.update({ ...token, [`flags.${MODULE_ID}.heliarque.form`]: form });
+}
+
+/**
+ * Give a placed Form its new size, in spaces, around its centre and on the grid. Foundry treats a resize as a movement,
+ * which a plain update lets walls and movement costs stop.
+ */
+async function resize(token, size) {
+  if ((token.width === size) && (token.height === size)) return;
+  const spaces = Math.max(1, size), px = token.parent.grid.size, centre = centerOf(token);
+  const corner = snap(token.parent, { x: centre.x - spaces * px / 2, y: centre.y - spaces * px / 2 });
+  const margin = (spaces - size) * px / 2;
+  await token.move({ x: corner.x + margin, y: corner.y + margin, width: size, height: size, action: 'displace' },
+    { constrainOptions: { ignoreWalls: true, ignoreCost: true }, [MODULE_ID]: true });
+}
+
+/**
+ * Until 2.8 an Orbital that changed size (to or from the Bastion) lost its token settings: it was placed without its
+ * picture nor its name, and unlinked, so the Orbital seemed free. The last of these tokens is linked again, with its Hit
+ * Points; the others, if any, get their picture and their name back, for the GM to keep or delete.
+ */
+async function repairTokens(actor, summoner) {
+  const lost = game.scenes.contents.flatMap(s => s.tokens.filter(t => !t.actorLink && (t.actorId === actor.id)));
+  if (!lost.length) return;
+  if (!formTokenOf(actor)) {
+    const last = lost.findLastIndex(t => t.getFlag(MODULE_ID, 'heliarque.form') === formKey(actor));
+    const [token] = lost.splice(last, 1);
+    const { value } = token.actor.system.attributes.hp;
+    await token.update({ actorLink: true });
+    await actor.update({ 'system.attributes.hp.value': value });
+  }
+  for (const token of lost) {
+    const form = token.getFlag(MODULE_ID, 'heliarque.form') ?? formKey(actor);
+    const template = await fromUuid(profileFor(manifestActivity(summoner), form)?.uuid ?? '');
+    if (template) await token.update({ name: template.name, texture: template.toObject().prototypeToken.texture });
+  }
 }
 
 /**
@@ -444,12 +479,15 @@ async function createOrbitals() {
       let actor = existing.find(a => orbitalData(a).index === index);
       actor ??= await Actor.implementation.create({
         name: `Orbital ${index} — ${summoner.name}`, type: 'npc', folder: folder.id,
-        img: `modules/${MODULE_ID}/assets/heliarque/orbitals.svg`,
+        img: image('orbitals'),
         ownership: { default: 0, ...Object.fromEntries(owners.map(id => [id, OWNER])) },
         prototypeToken: { actorLink: true },
         flags: { [MODULE_ID]: { heliarque: { orbital: { summoner: summoner.uuid, index } } } }
       });
-      if (actor.getFlag(MODULE_ID, 'heliarque.version') !== HELIARQUE_VERSION) await applyForm(actor, formKey(actor) ?? 'satellite', summoner);
+      if (actor.getFlag(MODULE_ID, 'heliarque.version') !== HELIARQUE_VERSION) {
+        await repairTokens(actor, summoner);
+        await applyForm(actor, formKey(actor) ?? 'satellite', summoner);
+      }
       const name = `Orbital ${index} — ${summoner.name}`;
       if (actor.name !== name) await actor.update({ name });
       const missing = owners.filter(id => actor.ownership[id] !== OWNER);
